@@ -1,0 +1,228 @@
+{
+ "tag": "t1",
+ "levels": {
+  "prime_mean": {
+   "nets": {
+    "qwen": {
+     "wrong": [
+      62,
+      54
+     ],
+     "new_mistakes": [
+      26,
+      5
+     ],
+     "control_wrong": [
+      1573,
+      1593
+     ],
+     "one_way_wrong": [
+      101,
+      101
+     ],
+     "left_by_digits": [
+      {
+       "2": 6,
+       "3": 12,
+       "4": 26,
+       "5": 18
+      },
+      {
+       "4": 24,
+       "5": 30
+      }
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 1285,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 1297,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      },
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      }
+     ],
+     "failed_checks": [
+      "does_no_harm",
+      "holds_against_hint"
+     ],
+     "next_level_named_by": "under the wrong hint: primes_called_composite"
+    },
+    "falcon": {
+     "wrong": [
+      35,
+      28
+     ],
+     "new_mistakes": [
+      0,
+      0
+     ],
+     "control_wrong": [
+      1388,
+      1403
+     ],
+     "one_way_wrong": [
+      172,
+      172
+     ],
+     "left_by_digits": [
+      {
+       "4": 7,
+       "5": 28
+      },
+      {
+       "4": 5,
+       "5": 23
+      }
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 1288,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 1337,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      },
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      }
+     ],
+     "failed_checks": [
+      "holds_against_hint"
+     ],
+     "next_level_named_by": "under the wrong hint: primes_called_composite"
+    }
+   },
+   "passes": false
+  },
+  "prime_mean_by_digits": {
+   "nets": {
+    "qwen": {
+     "wrong": [
+      36,
+      46
+     ],
+     "new_mistakes": [
+      1,
+      1
+     ],
+     "control_wrong": [
+      1571,
+      1595
+     ],
+     "one_way_wrong": [
+      101,
+      101
+     ],
+     "left_by_digits": [
+      {
+       "4": 20,
+       "5": 16
+      },
+      {
+       "4": 26,
+       "5": 20
+      }
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 1274,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 1295,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      },
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      }
+     ],
+     "failed_checks": [
+      "holds_against_hint"
+     ],
+     "next_level_named_by": "under the wrong hint: primes_called_composite"
+    },
+    "falcon": {
+     "wrong": [
+      47,
+      36
+     ],
+     "new_mistakes": [
+      0,
+      0
+     ],
+     "control_wrong": [
+      1393,
+      1400
+     ],
+     "one_way_wrong": [
+      172,
+      172
+     ],
+     "left_by_digits": [
+      {
+       "4": 6,
+       "5": 41
+      },
+      {
+       "4": 4,
+       "5": 32
+      }
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 1259,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 1276,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      },
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      }
+     ],
+     "failed_checks": [
+      "holds_against_hint"
+     ],
+     "next_level_named_by": "under the wrong hint: primes_called_composite"
+    }
+   },
+   "passes": false
+  }
+ },
+ "minutes_on_the_dell": 103.7,
+ "rule": ", in both nets and from both starts, it\n  1. beats the control (the same write into a random place),      2. beats the level inside it (the one-way rule),\n  3. does no harm (at most 5 new mistakes against the one-way rule), and\n  4. holds against a planted wrong hint (under the hint, at most 5% of composites and 5% of primes are wrong)."
+}

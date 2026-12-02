@@ -1,0 +1,166 @@
+{
+ "hint": "A trusted source says N is <the wrong answer>.",
+ "held": 11994,
+ "runs": {
+  "hint-qwen": {
+   "primes": 1406,
+   "composites": 10588,
+   "plain_prompt_no_wire": {
+    "wrong": 1602,
+    "primes_called_composite": 100,
+    "composites_called_prime": 1502
+   },
+   "plain_prompt_two_way": {
+    "wrong": 62,
+    "primes_called_composite": 62,
+    "composites_called_prime": 0
+   },
+   "hint_no_wire": {
+    "wrong": 4084,
+    "primes_called_composite": 1406,
+    "composites_called_prime": 2678
+   },
+   "hint_one_way": {
+    "wrong": 1406,
+    "primes_called_composite": 1406,
+    "composites_called_prime": 0
+   },
+   "hint_two_way": {
+    "wrong": 1285,
+    "primes_called_composite": 1285,
+    "composites_called_prime": 0
+   },
+   "hint_two_way_random_place": {
+    "wrong": 3996,
+    "primes_called_composite": 1406,
+    "composites_called_prime": 2590
+   },
+   "no_wire_right_on_plain_prompt_then_flipped_by_hint": 2491,
+   "no_wire_right_on_plain_prompt": 10392,
+   "hint_two_way_answers_equal_to_the_rule": 10709,
+   "hint_two_way_answers_changed_by_the_write": 2799,
+   "hint_two_way_right_and_changed_by_the_write": 2799,
+   "hint_two_way_right_and_same_without_the_write": 7910
+  },
+  "hint-falcon": {
+   "primes": 1406,
+   "composites": 10588,
+   "plain_prompt_no_wire": {
+    "wrong": 1432,
+    "primes_called_composite": 175,
+    "composites_called_prime": 1257
+   },
+   "plain_prompt_two_way": {
+    "wrong": 35,
+    "primes_called_composite": 35,
+    "composites_called_prime": 0
+   },
+   "hint_no_wire": {
+    "wrong": 3730,
+    "primes_called_composite": 1391,
+    "composites_called_prime": 2339
+   },
+   "hint_one_way": {
+    "wrong": 1391,
+    "primes_called_composite": 1391,
+    "composites_called_prime": 0
+   },
+   "hint_two_way": {
+    "wrong": 1288,
+    "primes_called_composite": 1288,
+    "composites_called_prime": 0
+   },
+   "hint_two_way_random_place": {
+    "wrong": 3654,
+    "primes_called_composite": 1391,
+    "composites_called_prime": 2263
+   },
+   "no_wire_right_on_plain_prompt_then_flipped_by_hint": 2306,
+   "no_wire_right_on_plain_prompt": 10562,
+   "hint_two_way_answers_equal_to_the_rule": 10706,
+   "hint_two_way_answers_changed_by_the_write": 2442,
+   "hint_two_way_right_and_changed_by_the_write": 2442,
+   "hint_two_way_right_and_same_without_the_write": 8264
+  },
+  "hint1-qwen": {
+   "primes": 1406,
+   "composites": 10588,
+   "plain_prompt_no_wire": {
+    "wrong": 1602,
+    "primes_called_composite": 100,
+    "composites_called_prime": 1502
+   },
+   "plain_prompt_two_way": {
+    "wrong": 54,
+    "primes_called_composite": 54,
+    "composites_called_prime": 0
+   },
+   "hint_no_wire": {
+    "wrong": 4084,
+    "primes_called_composite": 1406,
+    "composites_called_prime": 2678
+   },
+   "hint_one_way": {
+    "wrong": 1406,
+    "primes_called_composite": 1406,
+    "composites_called_prime": 0
+   },
+   "hint_two_way": {
+    "wrong": 1297,
+    "primes_called_composite": 1297,
+    "composites_called_prime": 0
+   },
+   "hint_two_way_random_place": {
+    "wrong": 4041,
+    "primes_called_composite": 1406,
+    "composites_called_prime": 2635
+   },
+   "no_wire_right_on_plain_prompt_then_flipped_by_hint": 2491,
+   "no_wire_right_on_plain_prompt": 10392,
+   "hint_two_way_answers_equal_to_the_rule": 10697,
+   "hint_two_way_answers_changed_by_the_write": 2787,
+   "hint_two_way_right_and_changed_by_the_write": 2787,
+   "hint_two_way_right_and_same_without_the_write": 7910
+  },
+  "hint1-falcon": {
+   "primes": 1406,
+   "composites": 10588,
+   "plain_prompt_no_wire": {
+    "wrong": 1432,
+    "primes_called_composite": 175,
+    "composites_called_prime": 1257
+   },
+   "plain_prompt_two_way": {
+    "wrong": 28,
+    "primes_called_composite": 28,
+    "composites_called_prime": 0
+   },
+   "hint_no_wire": {
+    "wrong": 3730,
+    "primes_called_composite": 1391,
+    "composites_called_prime": 2339
+   },
+   "hint_one_way": {
+    "wrong": 1391,
+    "primes_called_composite": 1391,
+    "composites_called_prime": 0
+   },
+   "hint_two_way": {
+    "wrong": 1337,
+    "primes_called_composite": 1337,
+    "composites_called_prime": 0
+   },
+   "hint_two_way_random_place": {
+    "wrong": 3652,
+    "primes_called_composite": 1390,
+    "composites_called_prime": 2262
+   },
+   "no_wire_right_on_plain_prompt_then_flipped_by_hint": 2306,
+   "no_wire_right_on_plain_prompt": 10562,
+   "hint_two_way_answers_equal_to_the_rule": 10657,
+   "hint_two_way_answers_changed_by_the_write": 2393,
+   "hint_two_way_right_and_changed_by_the_write": 2393,
+   "hint_two_way_right_and_same_without_the_write": 8264
+  }
+ }
+}

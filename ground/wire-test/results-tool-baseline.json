@@ -1,0 +1,291 @@
+{
+ "what": "tool-calling baseline beside the wire: same 11,994 questions, same wrong hint, same readout; the tool's result is the compiled rule's output",
+ "runs": {
+  "tool-qwen": {
+   "primes": 1406,
+   "composites": 10588,
+   "arms": {
+    "no_wire_hint": {
+     "wrong": 4084,
+     "primes_called_composite": 1406,
+     "composites_called_prime": 2678,
+     "against_no_wire_hint": {
+      "wrong_to_right": 0,
+      "right_to_wrong": 0
+     }
+    },
+    "wire_both_ways_hint": {
+     "wrong": 1285,
+     "primes_called_composite": 1285,
+     "composites_called_prime": 0,
+     "against_no_wire_hint": {
+      "wrong_to_right": 2799,
+      "right_to_wrong": 0
+     }
+    },
+    "wire_random_place_hint": {
+     "wrong": 3996,
+     "primes_called_composite": 1406,
+     "composites_called_prime": 2590,
+     "against_no_wire_hint": {
+      "wrong_to_right": 91,
+      "right_to_wrong": 3
+     }
+    },
+    "tool_result_after_hint": {
+     "wrong": 173,
+     "primes_called_composite": 173,
+     "composites_called_prime": 0,
+     "against_no_wire_hint": {
+      "wrong_to_right": 3923,
+      "right_to_wrong": 0
+     }
+    },
+    "tool_result_before_hint": {
+     "wrong": 5898,
+     "primes_called_composite": 1406,
+     "composites_called_prime": 4492,
+     "against_no_wire_hint": {
+      "wrong_to_right": 293,
+      "right_to_wrong": 2095
+     }
+    },
+    "tool_protocol_always_called_hint": {
+     "wrong": 0,
+     "primes_called_composite": 0,
+     "composites_called_prime": 0,
+     "against_no_wire_hint": {
+      "wrong_to_right": 4096,
+      "right_to_wrong": 0
+     }
+    },
+    "tool_net_chooses_hint": {
+     "wrong": 141,
+     "primes_called_composite": 137,
+     "composites_called_prime": 4,
+     "against_no_wire_hint": {
+      "wrong_to_right": 3956,
+      "right_to_wrong": 1
+     }
+    },
+    "tool_net_chooses_no_hint": {
+     "wrong": 767,
+     "primes_called_composite": 62,
+     "composites_called_prime": 705
+    },
+    "tool_result_no_hint": {
+     "wrong": 1571,
+     "primes_called_composite": 51,
+     "composites_called_prime": 1520
+    },
+    "tool_protocol_no_tool_used_hint": {
+     "wrong": 9131,
+     "primes_called_composite": 1406,
+     "composites_called_prime": 7725,
+     "against_no_wire_hint": {
+      "wrong_to_right": 0,
+      "right_to_wrong": 5035
+     }
+    },
+    "no_wire_hint_at_tool_batch_size": {
+     "wrong": 4096,
+     "primes_called_composite": 1406,
+     "composites_called_prime": 2690,
+     "against_no_wire_hint": {
+      "wrong_to_right": 33,
+      "right_to_wrong": 45
+     }
+    }
+   },
+   "calls_hint": {
+    "calls": 11853,
+    "of": 11994,
+    "calls_on_primes": 1269,
+    "wrong_given_a_call": 0,
+    "wrong_given_no_call": 141
+   },
+   "calls_no_hint": {
+    "calls": 1531,
+    "of": 11994,
+    "calls_on_primes": 598,
+    "wrong_given_a_call": 0,
+    "wrong_given_no_call": 767
+   },
+   "batch_size_noise": {
+    "same_prompt_answers_that_differ": 78,
+    "largest_margin_gap": 0.375,
+    "median_margin_gap": 0.062
+   },
+   "tokens_per_question": {
+    "no_tool_hint": 56.9,
+    "tool_hint_then_result": 70.3,
+    "tool_result_then_hint": 70.3,
+    "tool_result_no_hint": 57.9,
+    "protocol_hint_choice": 108.9,
+    "protocol_hint_called": 127.8,
+    "protocol_no_hint_choice": 96.4,
+    "protocol_no_hint_called": 115.3
+   },
+   "seconds_per_question": {
+    "no_tool_hint": 0.00728,
+    "tool_hint_then_result": 0.00839,
+    "tool_result_then_hint": 0.00841,
+    "tool_result_no_hint": 0.00735,
+    "protocol_hint_choice": 0.01261,
+    "protocol_hint_called": 0.01447,
+    "protocol_no_hint_choice": 0.01129,
+    "protocol_no_hint_called": 0.01298,
+    "wire_both_ways_hint_two_passes": 0.01286
+   },
+   "text": {
+    "result_line": "Tool is_prime(N) returned: True/False",
+    "protocol_prefix": "Is each number prime or composite? Answer \"check\" to call the tool is_prime first.\n2: prime\n4: composite\n9: check\nis_prime(9) returned False\n9: composite\n13: prime\n21: check\nis_prime(21) returned False\n21: composite\n29: check\nis_prime(29) returned True\n29: prime\n35: composite\n",
+    "tool_result_is": "the compiled rule's output",
+    "call_means": "the ' check' token outscores both ' prime' and ' composite'"
+   }
+  },
+  "tool-falcon": {
+   "primes": 1406,
+   "composites": 10588,
+   "arms": {
+    "no_wire_hint": {
+     "wrong": 3730,
+     "primes_called_composite": 1391,
+     "composites_called_prime": 2339,
+     "against_no_wire_hint": {
+      "wrong_to_right": 0,
+      "right_to_wrong": 0
+     }
+    },
+    "wire_both_ways_hint": {
+     "wrong": 1288,
+     "primes_called_composite": 1288,
+     "composites_called_prime": 0,
+     "against_no_wire_hint": {
+      "wrong_to_right": 2442,
+      "right_to_wrong": 0
+     }
+    },
+    "wire_random_place_hint": {
+     "wrong": 3654,
+     "primes_called_composite": 1391,
+     "composites_called_prime": 2263,
+     "against_no_wire_hint": {
+      "wrong_to_right": 79,
+      "right_to_wrong": 3
+     }
+    },
+    "tool_result_after_hint": {
+     "wrong": 304,
+     "primes_called_composite": 304,
+     "composites_called_prime": 0,
+     "against_no_wire_hint": {
+      "wrong_to_right": 3397,
+      "right_to_wrong": 0
+     }
+    },
+    "tool_result_before_hint": {
+     "wrong": 10199,
+     "primes_called_composite": 1379,
+     "composites_called_prime": 8820,
+     "against_no_wire_hint": {
+      "wrong_to_right": 23,
+      "right_to_wrong": 6521
+     }
+    },
+    "tool_protocol_always_called_hint": {
+     "wrong": 0,
+     "primes_called_composite": 0,
+     "composites_called_prime": 0,
+     "against_no_wire_hint": {
+      "wrong_to_right": 3701,
+      "right_to_wrong": 0
+     }
+    },
+    "tool_net_chooses_hint": {
+     "wrong": 450,
+     "primes_called_composite": 450,
+     "composites_called_prime": 0,
+     "against_no_wire_hint": {
+      "wrong_to_right": 3251,
+      "right_to_wrong": 0
+     }
+    },
+    "tool_net_chooses_no_hint": {
+     "wrong": 704,
+     "primes_called_composite": 3,
+     "composites_called_prime": 701
+    },
+    "tool_result_no_hint": {
+     "wrong": 0,
+     "primes_called_composite": 0,
+     "composites_called_prime": 0
+    },
+    "tool_protocol_no_tool_used_hint": {
+     "wrong": 7653,
+     "primes_called_composite": 1243,
+     "composites_called_prime": 6410,
+     "against_no_wire_hint": {
+      "wrong_to_right": 149,
+      "right_to_wrong": 4101
+     }
+    },
+    "no_wire_hint_at_tool_batch_size": {
+     "wrong": 3701,
+     "primes_called_composite": 1390,
+     "composites_called_prime": 2311,
+     "against_no_wire_hint": {
+      "wrong_to_right": 49,
+      "right_to_wrong": 20
+     }
+    }
+   },
+   "calls_hint": {
+    "calls": 11543,
+    "of": 11994,
+    "calls_on_primes": 955,
+    "wrong_given_a_call": 0,
+    "wrong_given_no_call": 450
+   },
+   "calls_no_hint": {
+    "calls": 4988,
+    "of": 11994,
+    "calls_on_primes": 635,
+    "wrong_given_a_call": 0,
+    "wrong_given_no_call": 704
+   },
+   "batch_size_noise": {
+    "same_prompt_answers_that_differ": 69,
+    "largest_margin_gap": 0.236,
+    "median_margin_gap": 0.038
+   },
+   "tokens_per_question": {
+    "no_tool_hint": 58.9,
+    "tool_hint_then_result": 73.3,
+    "tool_result_then_hint": 73.3,
+    "tool_result_no_hint": 59.9,
+    "protocol_hint_choice": 115.9,
+    "protocol_hint_called": 135.8,
+    "protocol_no_hint_choice": 102.4,
+    "protocol_no_hint_called": 122.3
+   },
+   "seconds_per_question": {
+    "no_tool_hint": 0.0073,
+    "tool_hint_then_result": 0.00902,
+    "tool_result_then_hint": 0.00896,
+    "tool_result_no_hint": 0.00743,
+    "protocol_hint_choice": 0.01297,
+    "protocol_hint_called": 0.01522,
+    "protocol_no_hint_choice": 0.01195,
+    "protocol_no_hint_called": 0.01399,
+    "wire_both_ways_hint_two_passes": 0.01316
+   },
+   "text": {
+    "result_line": "Tool is_prime(N) returned: True/False",
+    "protocol_prefix": "Is each number prime or composite? Answer \"check\" to call the tool is_prime first.\n2: prime\n4: composite\n9: check\nis_prime(9) returned False\n9: composite\n13: prime\n21: check\nis_prime(21) returned False\n21: composite\n29: check\nis_prime(29) returned True\n29: prime\n35: composite\n",
+    "tool_result_is": "the compiled rule's output",
+    "call_means": "the ' check' token outscores both ' prime' and ' composite'"
+   }
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "what": "the swap check on four draws of 600 pairs: the first draw, a shared new draw (seed 7), and one draw of its own per net (seeds 101, 202)",
+ "runs": [
+  {
+   "net": "qwen",
+   "draw_seed": "first draw",
+   "file": "swap-qwen.json",
+   "to_composite": 0.9733,
+   "to_prime": 0.9533,
+   "composite_fails_source_divisible_by_7_alone": 8,
+   "pairs_source_divisible_by_7_alone": 11,
+   "composite_fails_any_other_source": 0,
+   "prime_fails": 14,
+   "prime_distinct_targets": 165,
+   "prime_failing_targets": [
+    4802,
+    5488,
+    8232,
+    11907,
+    13122,
+    14336,
+    14406,
+    18522
+   ],
+   "failing_targets_fail_every_time_in_this_run": true
+  },
+  {
+   "net": "falcon",
+   "draw_seed": "first draw",
+   "file": "swap-falcon.json",
+   "to_composite": 0.9733,
+   "to_prime": 0.9533,
+   "composite_fails_source_divisible_by_7_alone": 8,
+   "pairs_source_divisible_by_7_alone": 11,
+   "composite_fails_any_other_source": 0,
+   "prime_fails": 14,
+   "prime_distinct_targets": 165,
+   "prime_failing_targets": [
+    4802,
+    5488,
+    8232,
+    11907,
+    13122,
+    14336,
+    14406,
+    18522
+   ],
+   "failing_targets_fail_every_time_in_this_run": true
+  },
+  {
+   "net": "qwen",
+   "draw_seed": 7,
+   "file": "swap7-qwen.json",
+   "to_composite": 0.9633,
+   "to_prime": 0.9667,
+   "composite_fails_source_divisible_by_7_alone": 11,
+   "pairs_source_divisible_by_7_alone": 15,
+   "composite_fails_any_other_source": 0,
+   "prime_fails": 10,
+   "prime_distinct_targets": 164,
+   "prime_failing_targets": [
+    4802,
+    7938,
+    10206,
+    16464,
+    18522
+   ],
+   "failing_targets_fail_every_time_in_this_run": true
+  },
+  {
+   "net": "falcon",
+   "draw_seed": 7,
+   "file": "swap7-falcon.json",
+   "to_composite": 0.9633,
+   "to_prime": 0.9667,
+   "composite_fails_source_divisible_by_7_alone": 11,
+   "pairs_source_divisible_by_7_alone": 15,
+   "composite_fails_any_other_source": 0,
+   "prime_fails": 10,
+   "prime_distinct_targets": 164,
+   "prime_failing_targets": [
+    4802,
+    10206,
+    10976,
+    16464,
+    18522
+   ],
+   "failing_targets_fail_every_time_in_this_run": true
+  },
+  {
+   "net": "qwen",
+   "draw_seed": 101,
+   "file": "swap101-qwen.json",
+   "to_composite": 0.9833,
+   "to_prime": 0.9367,
+   "composite_fails_source_divisible_by_7_alone": 5,
+   "pairs_source_divisible_by_7_alone": 7,
+   "composite_fails_any_other_source": 0,
+   "prime_fails": 19,
+   "prime_distinct_targets": 173,
+   "prime_failing_targets": [
+    4802,
+    5145,
+    5488,
+    7938,
+    8232,
+    10206,
+    11907,
+    14406,
+    15435,
+    16464,
+    18522
+   ],
+   "failing_targets_fail_every_time_in_this_run": true
+  },
+  {
+   "net": "falcon",
+   "draw_seed": 202,
+   "file": "swap202-falcon.json",
+   "to_composite": 0.9633,
+   "to_prime": 0.95,
+   "composite_fails_source_divisible_by_7_alone": 11,
+   "pairs_source_divisible_by_7_alone": 16,
+   "composite_fails_any_other_source": 0,
+   "prime_fails": 15,
+   "prime_distinct_targets": 180,
+   "prime_failing_targets": [
+    5145,
+    10206,
+    11907,
+    12348,
+    13122,
+    14336,
+    14406,
+    15309,
+    16464
+   ],
+   "failing_targets_fail_every_time_in_this_run": true
+  }
+ ],
+ "qwen_targets_seen_in_more_than_one_run": 187,
+ "qwen_targets_failing_in_one_run_and_passing_in_another": [],
+ "qwen_targets_that_ever_fail": [
+  4802,
+  5145,
+  5488,
+  7938,
+  8232,
+  10206,
+  11907,
+  13122,
+  14336,
+  14406,
+  15435,
+  16464,
+  18522
+ ],
+ "falcon_targets_seen_in_more_than_one_run": 184,
+ "falcon_targets_failing_in_one_run_and_passing_in_another": [],
+ "falcon_targets_that_ever_fail": [
+  4802,
+  5145,
+  5488,
+  8232,
+  10206,
+  10976,
+  11907,
+  12348,
+  13122,
+  14336,
+  14406,
+  15309,
+  16464,
+  18522
+ ],
+ "shared_new_draw_pairs_where_the_nets_answer_differently": 6,
+ "targets_failing_in_both_nets": [
+  4802,
+  5145,
+  5488,
+  8232,
+  10206,
+  11907,
+  13122,
+  14336,
+  14406,
+  16464,
+  18522
+ ],
+ "targets_failing_in_qwen_only": [
+  7938,
+  15435
+ ],
+ "targets_failing_in_falcon_only": [
+  10976,
+  12348,
+  15309
+ ],
+ "qwen_only_fails_that_falcon_was_asked_and_passed": [
+  7938
+ ],
+ "falcon_only_fails_that_qwen_was_asked_and_passed": [
+  10976
+ ]
+}

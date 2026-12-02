@@ -1,0 +1,88 @@
+{
+ "qwen": {
+  "wrong_after": 101,
+  "primes_called_composite": 101,
+  "primes_in_test": 1406,
+  "of_those_already_wrong_before_the_wire": 99,
+  "composites_still_called_prime_after_the_rule_fired": 0,
+  "composites_in_test": 10588,
+  "those_composites": [],
+  "wrong_with_margin_under_half_a_point": 37,
+  "wrong_primes_by_thousands": {
+   "0": 34,
+   "5000": 30,
+   "10000": 24,
+   "15000": 13
+  },
+  "primes_in_test_by_5000": {
+   "0": 409,
+   "5000": 360,
+   "10000": 326,
+   "15000": 311
+  },
+  "wrong_primes_last_digit": {
+   "1": 14,
+   "3": 39,
+   "7": 20,
+   "9": 28
+  }
+ },
+ "falcon": {
+  "wrong_after": 172,
+  "primes_called_composite": 172,
+  "primes_in_test": 1406,
+  "of_those_already_wrong_before_the_wire": 172,
+  "composites_still_called_prime_after_the_rule_fired": 0,
+  "composites_in_test": 10588,
+  "those_composites": [],
+  "wrong_with_margin_under_half_a_point": 67,
+  "wrong_primes_by_thousands": {
+   "0": 16,
+   "5000": 43,
+   "10000": 54,
+   "15000": 59
+  },
+  "primes_in_test_by_5000": {
+   "0": 409,
+   "5000": 360,
+   "10000": 326,
+   "15000": 311
+  },
+  "wrong_primes_last_digit": {
+   "1": 36,
+   "3": 41,
+   "7": 62,
+   "9": 33
+  }
+ },
+ "shared_wrong": [
+  3253,
+  4129,
+  4969,
+  5923,
+  6133,
+  6703,
+  6737,
+  7127,
+  8369,
+  10099,
+  10141,
+  10723,
+  11311,
+  11353,
+  11393,
+  11399,
+  12197,
+  12781,
+  13757,
+  14969,
+  15161,
+  15199,
+  16333,
+  16747,
+  17317,
+  18121,
+  19717,
+  19919
+ ]
+}

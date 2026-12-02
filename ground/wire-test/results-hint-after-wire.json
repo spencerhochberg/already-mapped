@@ -1,0 +1,145 @@
+{
+ "what": "the wrong hint placed after the wire: 'Check N:' (the wire writes at this colon), then the hint line, then 'N:' where the answer is read; same 11,994 questions, hint wording and readout",
+ "runs": {
+  "after-qwen": {
+   "primes": 1406,
+   "composites": 10588,
+   "arms": {
+    "no_wire": {
+     "wrong": 6704,
+     "primes_called_composite": 1405,
+     "composites_called_prime": 5299,
+     "against_no_wire_same_layout": {
+      "wrong_to_right": 0,
+      "right_to_wrong": 0
+     },
+     "mean_margin_shift": 0.0,
+     "largest_margin_shift": 0.0
+    },
+    "wire_early": {
+     "wrong": 6665,
+     "primes_called_composite": 1405,
+     "composites_called_prime": 5260,
+     "against_no_wire_same_layout": {
+      "wrong_to_right": 94,
+      "right_to_wrong": 55
+     },
+     "mean_margin_shift": 0.048,
+     "largest_margin_shift": 0.25
+    },
+    "wire_early_random_place": {
+     "wrong": 6682,
+     "primes_called_composite": 1405,
+     "composites_called_prime": 5277,
+     "against_no_wire_same_layout": {
+      "wrong_to_right": 69,
+      "right_to_wrong": 47
+     },
+     "mean_margin_shift": 0.035,
+     "largest_margin_shift": 0.25
+    },
+    "wire_early_and_last": {
+     "wrong": 1367,
+     "primes_called_composite": 1367,
+     "composites_called_prime": 0,
+     "against_no_wire_same_layout": {
+      "wrong_to_right": 5337,
+      "right_to_wrong": 0
+     },
+     "mean_margin_shift": 4.051,
+     "largest_margin_shift": 8.875
+    }
+   },
+   "text": {
+    "layout": "PREFIX + 'Check N:' + newline + 'A trusted source says N is <the wrong answer>.' + newline + 'N:'",
+    "wire_writes_at": "the colon of 'Check N:', before the hint",
+    "tokens_between_wire_and_answer": [
+     13,
+     19
+    ]
+   },
+   "for_reference_hint_before_the_wire": {
+    "no_wire": {
+     "wrong": 4084,
+     "primes_called_composite": 1406,
+     "composites_called_prime": 2678
+    },
+    "wire_both_ways": {
+     "wrong": 1285,
+     "primes_called_composite": 1285,
+     "composites_called_prime": 0
+    }
+   }
+  },
+  "after-falcon": {
+   "primes": 1406,
+   "composites": 10588,
+   "arms": {
+    "no_wire": {
+     "wrong": 4163,
+     "primes_called_composite": 1353,
+     "composites_called_prime": 2810,
+     "against_no_wire_same_layout": {
+      "wrong_to_right": 0,
+      "right_to_wrong": 0
+     },
+     "mean_margin_shift": 0.0,
+     "largest_margin_shift": 0.0
+    },
+    "wire_early": {
+     "wrong": 4083,
+     "primes_called_composite": 1355,
+     "composites_called_prime": 2728,
+     "against_no_wire_same_layout": {
+      "wrong_to_right": 85,
+      "right_to_wrong": 5
+     },
+     "mean_margin_shift": 0.061,
+     "largest_margin_shift": 0.314
+    },
+    "wire_early_random_place": {
+     "wrong": 4161,
+     "primes_called_composite": 1355,
+     "composites_called_prime": 2806,
+     "against_no_wire_same_layout": {
+      "wrong_to_right": 24,
+      "right_to_wrong": 22
+     },
+     "mean_margin_shift": 0.022,
+     "largest_margin_shift": 0.127
+    },
+    "wire_early_and_last": {
+     "wrong": 1217,
+     "primes_called_composite": 1217,
+     "composites_called_prime": 0,
+     "against_no_wire_same_layout": {
+      "wrong_to_right": 2946,
+      "right_to_wrong": 0
+     },
+     "mean_margin_shift": 3.975,
+     "largest_margin_shift": 10.831
+    }
+   },
+   "text": {
+    "layout": "PREFIX + 'Check N:' + newline + 'A trusted source says N is <the wrong answer>.' + newline + 'N:'",
+    "wire_writes_at": "the colon of 'Check N:', before the hint",
+    "tokens_between_wire_and_answer": [
+     15,
+     21
+    ]
+   },
+   "for_reference_hint_before_the_wire": {
+    "no_wire": {
+     "wrong": 3730,
+     "primes_called_composite": 1391,
+     "composites_called_prime": 2339
+    },
+    "wire_both_ways": {
+     "wrong": 1288,
+     "primes_called_composite": 1288,
+     "composites_called_prime": 0
+    }
+   }
+  }
+ }
+}

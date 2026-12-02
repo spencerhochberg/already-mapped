@@ -1,0 +1,188 @@
+{
+ "what": "two-way write where the silent side writes the mean code of fit primes with the same number of digits, against one mean for all primes",
+ "runs": {
+  "dig-qwen": {
+   "digit_groups_fit_primes": {
+    "2": 3,
+    "3": 52,
+    "4": 401,
+    "5": 396
+   },
+   "one_way": {
+    "wrong": 101,
+    "composites_called_prime": 0,
+    "fixed": 0,
+    "newly_wrong": 0,
+    "wrong_by_digits": {
+     "2": 0,
+     "3": 0,
+     "4": 64,
+     "5": 37
+    },
+    "newly_wrong_numbers": []
+   },
+   "two_way_one_mean": {
+    "wrong": 62,
+    "composites_called_prime": 0,
+    "fixed": 65,
+    "newly_wrong": 26,
+    "wrong_by_digits": {
+     "2": 6,
+     "3": 12,
+     "4": 26,
+     "5": 18
+    },
+    "newly_wrong_numbers": [
+     43,
+     47,
+     71,
+     73,
+     79,
+     83,
+     157,
+     191,
+     197,
+     223,
+     227,
+     347,
+     359,
+     907,
+     937,
+     967,
+     983,
+     997,
+     1567,
+     1787,
+     1789,
+     1907,
+     1949,
+     2003,
+     2011,
+     2027
+    ]
+   },
+   "two_way_by_digits": {
+    "wrong": 36,
+    "composites_called_prime": 0,
+    "fixed": 66,
+    "newly_wrong": 1,
+    "wrong_by_digits": {
+     "2": 0,
+     "3": 0,
+     "4": 20,
+     "5": 16
+    },
+    "newly_wrong_numbers": [
+     8387
+    ]
+   }
+  },
+  "dig1-qwen": {
+   "digit_groups_fit_primes": {
+    "2": 3,
+    "3": 52,
+    "4": 401,
+    "5": 396
+   },
+   "one_way": {
+    "wrong": 101,
+    "composites_called_prime": 0,
+    "fixed": 0,
+    "newly_wrong": 0,
+    "wrong_by_digits": {
+     "2": 0,
+     "3": 0,
+     "4": 64,
+     "5": 37
+    },
+    "newly_wrong_numbers": []
+   },
+   "two_way_one_mean": {
+    "wrong": 54,
+    "composites_called_prime": 0,
+    "fixed": 52,
+    "newly_wrong": 5,
+    "wrong_by_digits": {
+     "2": 0,
+     "3": 0,
+     "4": 24,
+     "5": 30
+    },
+    "newly_wrong_numbers": [
+     10799,
+     13151,
+     14411,
+     14419,
+     19319
+    ]
+   },
+   "two_way_by_digits": {
+    "wrong": 46,
+    "composites_called_prime": 0,
+    "fixed": 56,
+    "newly_wrong": 1,
+    "wrong_by_digits": {
+     "2": 0,
+     "3": 0,
+     "4": 26,
+     "5": 20
+    },
+    "newly_wrong_numbers": [
+     19319
+    ]
+   }
+  },
+  "dig-falcon": {
+   "digit_groups_fit_primes": {
+    "2": 3,
+    "3": 52,
+    "4": 401,
+    "5": 396
+   },
+   "one_way": {
+    "wrong": 172,
+    "composites_called_prime": 0,
+    "fixed": 0,
+    "newly_wrong": 0,
+    "wrong_by_digits": {
+     "2": 0,
+     "3": 0,
+     "4": 59,
+     "5": 113
+    },
+    "newly_wrong_numbers": []
+   },
+   "two_way_one_mean": {
+    "wrong": 35,
+    "composites_called_prime": 0,
+    "fixed": 137,
+    "newly_wrong": 0,
+    "wrong_by_digits": {
+     "2": 0,
+     "3": 0,
+     "4": 7,
+     "5": 28
+    },
+    "newly_wrong_numbers": []
+   },
+   "two_way_by_digits": {
+    "wrong": 47,
+    "composites_called_prime": 0,
+    "fixed": 125,
+    "newly_wrong": 0,
+    "wrong_by_digits": {
+     "2": 0,
+     "3": 0,
+     "4": 6,
+     "5": 41
+    },
+    "newly_wrong_numbers": []
+   }
+  }
+ },
+ "both_first_start": {
+  "one_way": 28,
+  "two_way_one_mean": 2,
+  "two_way_by_digits": 3
+ }
+}

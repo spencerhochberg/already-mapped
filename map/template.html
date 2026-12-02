@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topology of ideas: one atom, never finished</title>
+<style>
+:root{--bg:#fcfcfb;--panel:#f3f2ef;--ink:#0b0b0b;--ink2:#52514e;--muted:#8a8984;--line:#d8d7d2;--edge:#b9b8b2;--hi:#0b0b0b}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--panel:#242423;--ink:#f0efec;--ink2:#c3c2b7;--muted:#8f8e86;--line:#3a3a38;--edge:#5a5955;--hi:#f0efec}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+header{padding:18px 22px 6px;max-width:1280px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0}
+.valve{display:inline-block;margin-top:8px;font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 22px;max-width:1280px;margin:0 auto}
+.bar button{font:inherit;font-size:13px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar .sep{width:1px;background:var(--line);margin:0 4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;max-width:1280px;margin:0 auto;padding:0 22px 22px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+#graph{width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;touch-action:manipulation}
+.lens-note{color:var(--ink2);font-size:13px;margin:6px 2px 0;min-height:2.6em}
+aside{background:var(--panel);border-radius:8px;padding:16px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+aside h2{font-size:18px;margin:0 0 2px}
+aside .pill{font-size:12px;color:var(--ink2);margin-bottom:8px}
+aside h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin:14px 0 4px}
+aside p{margin:0 0 6px}
+aside ul{margin:0;padding-left:18px}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin:0 4px 4px 0;color:var(--ink2)}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rung{border:1px solid var(--line);border-radius:6px;padding:6px;font-size:12px;background:var(--bg)}
+.rung b{display:block;font-size:12px}
+.dots{letter-spacing:2px}
+.node text{font-size:12px;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.node .t-sub{font-size:10px;fill:var(--ink2)}
+.node circle.hit{fill:transparent;cursor:pointer}
+.node.dim{opacity:.18}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.5}
+.edge.cross{stroke-dasharray:4 4;stroke-width:1.2;opacity:.6}
+.edge.dim{opacity:.12}
+.path{fill:none;stroke:var(--hi);stroke-width:2;opacity:.55}
+.badge text{font-size:11px;font-weight:600;fill:var(--bg);stroke:none}
+.badge circle{fill:var(--hi)}
+.sel{stroke:var(--hi);stroke-width:2.5;fill:none}
+section.wide{max-width:1280px;margin:0 auto;padding:0 22px 28px}
+section.wide h2{font-size:18px;margin:18px 0 8px}
+.rec{background:var(--panel);border-radius:8px;padding:14px 16px}
+.rec ol{margin:6px 0 0;padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+th{color:var(--ink2);font-weight:600}
+td.k{white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:8px 2px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend .ring{background:transparent!important;border:2px solid var(--ink2)}
+.legend .dash{width:18px;height:0;border-top:2px dashed var(--edge);border-radius:0}
+footer{color:var(--muted);font-size:12px;max-width:1280px;margin:0 auto;padding:0 22px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>One atom, never finished</h1>
+  <p class="sub">The topology of Spencer's ideas as a dependency graph: one root, four pillars, the titles mapped onto it, with what is his and what is borrowed. Click any idea.</p>
+  
+</header>
+<div class="bar" role="toolbar" aria-label="Lens">
+  <button data-lens="structure" aria-pressed="true">Structure</button>
+  <span class="sep"></span>
+  <button data-lens="me">Story for Spencer</button>
+  <button data-lens="math">Mathematicians</button>
+  <button data-lens="ai">AI and tech</button>
+  <button data-lens="public">Public</button>
+  <span class="sep"></span>
+  <button data-lens="proof">Provable, easiest first</button>
+  <button data-lens="prov">His vs borrowed</button>
+</div>
+<main>
+  <div>
+    <svg id="graph" viewBox="-80 0 1080 1225" role="img" aria-label="Idea dependency graph"></svg>
+    <div class="legend" id="legend"></div>
+    <p class="lens-note" id="note"></p>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<section class="wide">
+  <h2>Recommendation</h2>
+  <div class="rec" id="rec"></div>
+  <h2>Every idea (table view)</h2>
+  <div style="overflow-x:auto"><table id="tbl"></table></div>
+</section>
+<footer>idea-topology.v1 · data sha256 {{SHA}}… · Built from this weekend's private talk captures. Credits marked (recall) were not checked against a primary source. Titles marked "proposed" are agent suggestions, not his.</footer>
+<script>
+const D=/*DATA*/null;
+const NS="http://www.w3.org/2000/svg";
+const dark=matchMedia("(prefers-color-scheme: dark)");
+const byId=Object.fromEntries(D.nodes.map(n=>[n.id,n]));
+const col=p=>D.pillars[p].color[dark.matches?1:0];
+const svg=document.getElementById("graph");
+let lens="structure",sel="R";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function wrap(s,n){const w=s.split(" "),out=[];let l="";for(const x of w){if((l+" "+x).trim().length>n&&l){out.push(l);l=x}else l=(l+" "+x).trim()}out.push(l);return out}
+function curve(a,b,bend){const[x1,y1]=D.layout[a],[x2,y2]=D.layout[b];const mx=(x1+x2)/2,my=(y1+y2)/2;const dx=x2-x1,dy=y2-y1;const cx=mx-dy*bend,cy=my+dx*bend;return`M${x1},${y1} Q${cx},${cy} ${x2},${y2}`}
+function radius(n){return n.id==="R"?26:n.parent==="R"?18:11}
+function draw(){
+  svg.textContent="";
+  const seq=D.sequences[lens]||null;
+  const proofIds=D.nodes.filter(n=>n.proof[0]!=null).sort((a,b)=>a.proof[0]-b.proof[0]).map(n=>n.id);
+  const active=seq?new Set(seq):lens==="proof"?new Set(proofIds):null;
+  const gE=el("g",{},svg),gP=el("g",{},svg),gN=el("g",{},svg);
+  for(const n of D.nodes){if(n.parent){const p=el("path",{d:curve(n.parent,n.id,0),class:"edge"},gE);if(active&&!(active.has(n.id)&&active.has(n.parent)))p.classList.add("dim")}}
+  for(const n of D.nodes)for(const d of n.deps){if(d===n.parent||byId[d].parent===n.id&&n.id!=="R")continue;if(n.id==="R")continue;const p=el("path",{d:curve(n.id,d,.18),class:"edge cross"},gE);if(active&&!(active.has(n.id)&&active.has(d)))p.classList.add("dim")}
+  const order=seq||(lens==="proof"?proofIds:null);
+  if(order&&order.length>1){let d="";order.forEach((id,i)=>{const[x,y]=D.layout[id];d+=(i?" L":"M")+x+","+y});el("path",{d,class:"path"},gP)}
+  for(const n of D.nodes){
+    const[x,y]=D.layout[n.id],r=radius(n);
+    const g=el("g",{class:"node",tabindex:0,role:"button","aria-label":n.title},gN);
+    if(active&&!active.has(n.id))g.classList.add("dim");
+    const c=col(n.pillar);
+    if(lens==="prov"){
+      const fill=n.kind==="borrowed"?"none":c;
+      el("circle",{cx:x,cy:y,r,fill,stroke:c,"stroke-width":n.kind==="move"?5:2},g);
+      if(n.kind==="move")el("circle",{cx:x,cy:y,r:r+5,fill:"none",stroke:c,"stroke-width":1.5},g);
+    }else el("circle",{cx:x,cy:y,r,fill:c,stroke:"var(--bg)","stroke-width":2},g);
+    if(n.id===sel)el("circle",{cx:x,cy:y,r:r+7,class:"sel"},g);
+    const below=y>=500||n.id==="R";const lines=wrap(n.title,n.parent==="R"||n.id==="R"?22:20);
+    const y0=below?y+r+15:y-r-8-(lines.length-1)*14;
+    lines.forEach((l,i)=>{const t=el("text",{x,y:y0+i*14,"text-anchor":"middle"},g);t.textContent=l;if(n.id==="R"||n.parent==="R")t.setAttribute("font-weight","600")});
+    if(n.proposed){const t=el("text",{x,y:below?y0+lines.length*14-2:y0-14,"text-anchor":"middle",class:"t-sub"},g);t.textContent="proposed title"}
+    let badge=null;if(order){const i=order.indexOf(n.id);if(i>=0)badge=i+1}
+    if(badge){const b=el("g",{class:"badge"},g);el("circle",{cx:x+r*.75,cy:y-r*.75,r:9},b);const t=el("text",{x:x+r*.75,y:y-r*.75+4,"text-anchor":"middle"},b);t.textContent=badge}
+    el("circle",{cx:x,cy:y,r:Math.max(r+8,22),class:"hit"},g);
+    const pick=()=>{sel=n.id;draw();panel()};
+    g.addEventListener("click",pick);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+  }
+  legend();note();
+}
+function legend(){
+  const L=document.getElementById("legend");let h="";
+  for(const p of ["A","B","C","D"])h+=`<span><i style="background:${col(p)}"></i>${esc(D.pillars[p].name)}</span>`;
+  h+=`<span><i class="dash"></i>uses (cross-link)</span>`;
+  if(lens==="prov")h=`<span><i style="background:var(--ink2)"></i>his combination</span><span><i class="ring" style="border-width:4px"></i>his new movement</span><span><i class="ring"></i>mostly borrowed</span>`+h;
+  L.innerHTML=h;
+}
+function note(){
+  const N=document.getElementById("note");
+  if(D.story[lens])N.textContent=D.audiences[lens]+": "+D.story[lens]+" Numbers give reading order.";
+  else if(lens==="proof")N.textContent="Ideas with a statement that could be checked formally (Lean, or TLA+ within bounds), numbered easiest first. Faded ideas are narrative or values: measured or told, not proven.";
+  else if(lens==="prov")N.textContent="Filled: his combination of credited parts. Double ring: a new movement of his (no close precedent found yet, which is not proof of novelty). Hollow: mostly borrowed.";
+  else N.textContent="Solid lines: contains. Dashed: uses. Root in the middle; each pillar's sub-ideas fan out from it.";
+}
+const RN={remark:"Plain PDF (remark style)",explainer:"Interactive explainer",cinematic:"Cinematic piece"};
+function panel(){
+  const n=byId[sel],P=document.getElementById("panel");
+  const aud=Object.keys(D.sequences).filter(a=>D.sequences[a].includes(n.id)).map(a=>`<span class="tag">${esc(D.audiences[a])} · #${D.sequences[a].indexOf(n.id)+1}</span>`).join("")||'<span class="tag">not in a sequence yet</span>';
+  const ladder=D.rungs.map(r=>`<div class="rung"><b>${RN[r]}</b><span class="dots" aria-label="fit ${n.fit[r]} of 3">${"●".repeat(n.fit[r])}${"○".repeat(3-n.fit[r])}</span><br>${n.have[r]?esc(n.have[r]):'<span style="color:var(--muted)">not started</span>'}</div>`).join("");
+  const proof=n.proof[0]!=null?`<p><span class="tag">rank ${n.proof[0]} of ${D.nodes.filter(x=>x.proof[0]!=null).length}</span><span class="tag">${esc(n.proof[2])}</span></p><p>${esc(n.proof[1])}</p>`:`<p><span class="tag">${esc(n.proof[2])}</span></p>${n.proof[1]?`<p>${esc(n.proof[1])}</p>`:""}`;
+  const parent=n.parent?`<a href="#" data-go="${n.parent}">${esc(byId[n.parent].title)}</a>`:"(root)";
+  const kids=D.nodes.filter(x=>x.parent===n.id).map(x=>`<a href="#" data-go="${x.id}">${esc(x.title)}</a>`).join(", ");
+  const uses=n.deps.filter(d=>byId[d].parent!==n.id).map(d=>`<a href="#" data-go="${d}">${esc(byId[d].title)}</a>`).join(", ");
+  P.innerHTML=`<h2>${esc(n.title)}</h2><div class="pill" style="color:${col(n.pillar)}">● ${esc(D.pillars[n.pillar].name)}${n.proposed?" · proposed title":" · his title"}</div>
+  <p>${esc(n.claim)}</p>
+  <h3>His</h3><p><span class="tag">${esc(D.kinds[n.kind])}</span></p><p>${esc(n.mine)}</p>
+  <h3>Borrowed, with credit</h3><ul>${n.borrowed.map(b=>`<li>${esc(b[0])}${b[1]?": "+esc(b[1]):""}</li>`).join("")}</ul>
+  <h3>Audiences</h3><p>${aud}</p>
+  <h3>Format ladder</h3><div class="ladder">${ladder}</div>
+  <h3>Formal check</h3>${proof}
+  <h3>Where it sits</h3><p>Inside: ${parent}${kids?`<br>Contains: ${kids}`:""}${uses?`<br>Uses: ${uses}`:""}</p>
+  <p style="color:var(--muted);font-size:12px">Source: ${esc(n.src)}</p>`;
+  P.querySelectorAll("a[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();sel=a.dataset.go;draw();panel()}));
+}
+function rec(){
+  const items=D.first_three.map(([id,r,t])=>`<li><b>${esc(byId[id].title)}</b> (${RN[r]}). ${esc(t)}</li>`).join("");
+  document.getElementById("rec").innerHTML=`<p><b>Root:</b> "You never finish the atom; you converge on your intention." Keep <i>Intention Is All You Need</i> as its title for the AI crowd; it borrows the 2017 transformer title, which is the point for them and a distraction for mathematicians. <i>Understanding, Utilizing and Creating the Atomic Unit</i> fits better one level down, as the pillar that says what the atoms are, because it names the method but not the reason.</p>
+  <p><b>Candidate root visual (9:38 AM):</b> <i>AND Gate or OR Gate on Humanity</i>. Stack everyone and choose the gate: AND keeps only what all share and shrinks with every person added (that is the sad sphere), OR keeps everyone and grows with every person (the thriving one). The big sphere is OR, not AND. Both round toward spheres only around a shared center, and the plain average rounds fastest of all, which may be the truest picture of conformity.</p>
+  <p><b>Narrative spine for the gate story</b> (asked as questions with obvious answers, each answered by a figure or data): 1. What shape is a person? A blob. 2. What happens when we cut everyone to fit one round hole? AND: a small, sad sphere that shrinks with each person added. 3. What if we keep everyone? OR: a big sphere that grows with each person. 4. Why is it blurry? Because we don't share a center. 5. So what is the condition? Base camp, a shared frame. 6. Is agreeing the same as being right? No: consensus is the input to the loop that converges on truth. 7. Then what? Off the leash: roam, and be home before dinner. 8. How do we know it works? Before and after graphs, like mass to orbit. 9. Why does crisis make it worse? Phantom traffic waves, so keep calm people and protected bubbles in the mix. 10. Who meets the emergency? A draft people want to be picked in, aimed at the bottleneck. 11. Who picks the gate? Intention: the root. <b>Weakest links:</b> step 8's "make lies obvious and they lose power" runs against the evidence that corrections often fail. It needs its own support before any telling. And weighting voices by expertise is epistocracy: whoever sets the weights holds the lever, and expertise covers facts, not values. Its counterargument sits beside it on the graph, followed by your answer, <i>No King, Just Frames</i>: the algorithm's tests are shared, open and grow under attack. That answer holds only in its honest form. Arrow's theorem rules out a rule that is fair by every frame at once, so picking the prerequisite frames is itself a value choice; make it explicit and contestable.</p>
+  <p><b>Draft proposal: Values Vote, Beliefs Bet.</b> 1. Values: one person, one voice, with bridging tools (Polis-style) that surface what groups who usually disagree both accept. 2. Beliefs about what works: weighted by track record, not credentials, futarchy-style, and only on questions of fact. 3. Frames as tests: anyone files a frame or failure mode, bounty-style; bridged frames become prerequisites, and pass or fail is public. 4. Change ships by rough consensus and running code: pilots first, scale on results. 5. Forking stays possible as the last check. <b>Open failure modes:</b> stake-weighted voting becomes plutocracy; fake identities and collusion break quadratic schemes, and proof of personhood is unsolved and in tension with privacy; markets thin out and get gamed; whoever writes the questions still steers; early track records can entrench. These are from memory in a bounded pass; sources need re-reading before any telling.</p>
+  <p><b>A challenge to the premise:</b> "all you need" overclaims on its own terms. By your own chain, intention needs intuition, and convergence needs a closed loop. The graph shows the root resting on three other pillars, so the honest claim is that intention is the target, not the whole engine.</p>
+  <p><b>First three to write:</b></p><ol>${items}</ol>`;
+}
+function table(){
+  const T=document.getElementById("tbl");
+  let h="<tr><th>Idea</th><th>Inside</th><th>His or borrowed</th><th>Best first format</th><th>Audiences</th><th>Formal check</th></tr>";
+  for(const n of D.nodes){const f=D.funnel.find(x=>x.idea===n.id);h+=`<tr><td><b>${esc(n.title)}</b>${n.proposed?" <span class='tag'>proposed</span>":""}</td><td class="k">${n.parent?esc(byId[n.parent].title):"root"}</td><td>${esc(D.kinds[n.kind])}</td><td class="k">${RN[f.first_rung]}</td><td>${f.audiences.map(a=>esc(D.audiences[a])).join(", ")||"none yet"}</td><td>${n.proof[0]!=null?"#"+n.proof[0]+" ":""}${esc(n.proof[2])}</td></tr>`}
+  T.innerHTML=h;
+}
+document.querySelectorAll(".bar button").forEach(b=>b.addEventListener("click",()=>{lens=b.dataset.lens;document.querySelectorAll(".bar button").forEach(x=>x.setAttribute("aria-pressed",x===b));const s=D.sequences[lens];if(s)sel=s[0];if(lens==="proof")sel=D.nodes.find(n=>n.proof[0]===1).id;draw();panel()}));
+dark.addEventListener("change",()=>{draw();panel()});
+draw();panel();rec();table();
+</script>
+</body>
+</html>

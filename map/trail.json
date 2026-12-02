@@ -1,0 +1,491 @@
+{
+ "definition": "climb = other ideas needed first (parent + deps closure, minus base lodge and self)",
+ "levels": {
+  "black": 3,
+  "blue": 1,
+  "double black": 8,
+  "green": 0
+ },
+ "runs": [
+  {
+   "climb": 0,
+   "id": "A",
+   "level": "green",
+   "lift": "A",
+   "needs": [],
+   "title": "Understanding, Utilizing and Creating the Atomic Unit"
+  },
+  {
+   "climb": 0,
+   "id": "A2",
+   "level": "green",
+   "lift": "A",
+   "needs": [],
+   "title": "All Mine and None Mine"
+  },
+  {
+   "climb": 0,
+   "id": "A4",
+   "level": "green",
+   "lift": "A",
+   "needs": [],
+   "title": "Opaque Atoms"
+  },
+  {
+   "climb": 1,
+   "id": "A1",
+   "level": "blue",
+   "lift": "A",
+   "needs": [
+    "A2"
+   ],
+   "title": "No New Tricks, Almost"
+  },
+  {
+   "climb": 1,
+   "id": "A3",
+   "level": "blue",
+   "lift": "A",
+   "needs": [
+    "A2"
+   ],
+   "title": "Snow Globes All the Way Down"
+  },
+  {
+   "climb": 0,
+   "id": "B",
+   "level": "green",
+   "lift": "B",
+   "needs": [],
+   "title": "Intuition Before Intention"
+  },
+  {
+   "climb": 0,
+   "id": "B2",
+   "level": "green",
+   "lift": "B",
+   "needs": [],
+   "title": "Carrot and Stick in One Skater"
+  },
+  {
+   "climb": 1,
+   "id": "B1",
+   "level": "blue",
+   "lift": "B",
+   "needs": [
+    "A4"
+   ],
+   "title": "The Elevation Doesn't Matter"
+  },
+  {
+   "climb": 1,
+   "id": "B3",
+   "level": "blue",
+   "lift": "B",
+   "needs": [
+    "A2"
+   ],
+   "title": "The Headlamp Has No Shadows"
+  },
+  {
+   "climb": 0,
+   "id": "C",
+   "level": "green",
+   "lift": "C",
+   "needs": [],
+   "title": "Close the Loop"
+  },
+  {
+   "climb": 0,
+   "id": "C3",
+   "level": "green",
+   "lift": "C",
+   "needs": [],
+   "title": "Supersonic Tsunami"
+  },
+  {
+   "climb": 1,
+   "id": "C1",
+   "level": "blue",
+   "lift": "C",
+   "needs": [
+    "A4"
+   ],
+   "title": "Error-Correcting Meaning"
+  },
+  {
+   "climb": 1,
+   "id": "C4",
+   "level": "blue",
+   "lift": "C",
+   "needs": [
+    "C3"
+   ],
+   "title": "Weld the Binoculars"
+  },
+  {
+   "climb": 2,
+   "id": "C5",
+   "level": "blue",
+   "lift": "C",
+   "needs": [
+    "C3",
+    "C4"
+   ],
+   "title": "The Valve Is the Control Surface"
+  },
+  {
+   "climb": 2,
+   "id": "C8",
+   "level": "blue",
+   "lift": "C",
+   "needs": [
+    "A1",
+    "A2"
+   ],
+   "title": "Battle Format"
+  },
+  {
+   "climb": 3,
+   "id": "C6",
+   "level": "black",
+   "lift": "C",
+   "needs": [
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "title": "Clay In, Clean Sheet Out"
+  },
+  {
+   "climb": 3,
+   "id": "C7",
+   "level": "black",
+   "lift": "C",
+   "needs": [
+    "A1",
+    "A2",
+    "C8"
+   ],
+   "title": "Hire the Spencer or Hire the Crew"
+  },
+  {
+   "climb": 4,
+   "id": "C2",
+   "level": "black",
+   "lift": "C",
+   "needs": [
+    "A2",
+    "A4",
+    "B3",
+    "C1"
+   ],
+   "title": "The Format Is the Priority"
+  },
+  {
+   "climb": 0,
+   "id": "D",
+   "level": "green",
+   "lift": "D",
+   "needs": [],
+   "title": "Emergence on Purpose"
+  },
+  {
+   "climb": 1,
+   "id": "D2",
+   "level": "blue",
+   "lift": "D",
+   "needs": [
+    "B2"
+   ],
+   "title": "Thriving Blobs, Not Sad Spheres"
+  },
+  {
+   "climb": 2,
+   "id": "D1",
+   "level": "blue",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "A3"
+   ],
+   "title": "Grown, Not Built"
+  },
+  {
+   "climb": 3,
+   "id": "D3",
+   "level": "black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "A4",
+    "B1"
+   ],
+   "title": "Flowers for the Weird"
+  },
+  {
+   "climb": 3,
+   "id": "D4",
+   "level": "black",
+   "lift": "D",
+   "needs": [
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "title": "Succeed on Purpose"
+  },
+  {
+   "climb": 3,
+   "id": "D5",
+   "level": "black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "B2",
+    "D2"
+   ],
+   "title": "AND Gate or OR Gate on Humanity"
+  },
+  {
+   "climb": 4,
+   "id": "D6",
+   "level": "black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "B2",
+    "D2",
+    "D5"
+   ],
+   "title": "Sprint Up the Spiral"
+  },
+  {
+   "climb": 5,
+   "id": "D9",
+   "level": "black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "B2",
+    "C3",
+    "D2",
+    "D5"
+   ],
+   "title": "Phantom Traffic Waves"
+  },
+  {
+   "climb": 6,
+   "id": "D7",
+   "level": "black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "D2",
+    "D5"
+   ],
+   "title": "Base Camp"
+  },
+  {
+   "climb": 7,
+   "id": "D8",
+   "level": "black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "D2",
+    "D5",
+    "D7"
+   ],
+   "title": "Before and After"
+  },
+  {
+   "climb": 7,
+   "id": "D11",
+   "level": "black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "D2",
+    "D5",
+    "D7"
+   ],
+   "title": "Consensus Is Not Truth"
+  },
+  {
+   "climb": 8,
+   "id": "D13",
+   "level": "double black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "D11",
+    "D2",
+    "D5",
+    "D7"
+   ],
+   "title": "Weighted Intention, Not Binary Votes"
+  },
+  {
+   "climb": 9,
+   "id": "D12",
+   "level": "double black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "C3",
+    "D11",
+    "D2",
+    "D5",
+    "D7"
+   ],
+   "title": "Intercept the Drone"
+  },
+  {
+   "climb": 9,
+   "id": "D14",
+   "level": "double black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "C3",
+    "D2",
+    "D5",
+    "D7",
+    "D9"
+   ],
+   "title": "Vortices That Keep People Safe"
+  },
+  {
+   "climb": 10,
+   "id": "D10",
+   "level": "double black",
+   "lift": "D",
+   "needs": [
+    "A1",
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "C7",
+    "C8",
+    "D2",
+    "D5",
+    "D7"
+   ],
+   "title": "Draft Day for the Bottleneck"
+  },
+  {
+   "climb": 10,
+   "id": "D15",
+   "level": "double black",
+   "lift": "D",
+   "needs": [
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "C3",
+    "D14",
+    "D2",
+    "D5",
+    "D7",
+    "D9"
+   ],
+   "title": "Cul-de-Sacs of History"
+  },
+  {
+   "climb": 15,
+   "id": "D16",
+   "level": "double black",
+   "lift": "D",
+   "needs": [
+    "A1",
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C8",
+    "D11",
+    "D13",
+    "D2",
+    "D5",
+    "D7"
+   ],
+   "title": "No King, Just Frames"
+  },
+  {
+   "climb": 16,
+   "id": "D17",
+   "level": "double black",
+   "lift": "D",
+   "needs": [
+    "A1",
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C8",
+    "D11",
+    "D13",
+    "D16",
+    "D2",
+    "D5",
+    "D7"
+   ],
+   "title": "A Bug Bounty for Society"
+  },
+  {
+   "climb": 17,
+   "id": "D18",
+   "level": "double black",
+   "lift": "D",
+   "needs": [
+    "A1",
+    "A2",
+    "A4",
+    "B2",
+    "C1",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C8",
+    "D11",
+    "D13",
+    "D16",
+    "D17",
+    "D2",
+    "D5",
+    "D7"
+   ],
+   "title": "Values Vote, Beliefs Bet"
+  }
+ ]
+}

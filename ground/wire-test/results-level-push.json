@@ -1,0 +1,416 @@
+{
+ "tag": "push",
+ "levels": {
+  "prime_push_1": {
+   "nets": {
+    "qwen": {
+     "wrong": [
+      116,
+      139
+     ],
+     "new_mistakes": [
+      34,
+      58
+     ],
+     "control_wrong": [
+      1556,
+      1589
+     ],
+     "one_way_wrong": [
+      101,
+      101
+     ],
+     "left_by_digits": [
+      {
+       "4": 74,
+       "5": 42
+      },
+      {
+       "4": 77,
+       "5": 62
+      }
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 1107,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 6,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      },
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      }
+     ],
+     "failed_checks": [
+      "beats_level_inside",
+      "does_no_harm",
+      "holds_against_hint"
+     ],
+     "next_level_named_by": "under the wrong hint: primes_called_composite"
+    },
+    "falcon": {
+     "wrong": [
+      67,
+      3
+     ],
+     "new_mistakes": [
+      1,
+      0
+     ],
+     "control_wrong": [
+      1372,
+      1388
+     ],
+     "one_way_wrong": [
+      172,
+      172
+     ],
+     "left_by_digits": [
+      {
+       "4": 19,
+       "5": 48
+      },
+      {
+       "5": 3
+      }
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 1205,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 100,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      },
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      }
+     ],
+     "failed_checks": [
+      "holds_against_hint"
+     ],
+     "next_level_named_by": "under the wrong hint: primes_called_composite"
+    }
+   },
+   "passes": false
+  },
+  "prime_push_2": {
+   "nets": {
+    "qwen": {
+     "wrong": [
+      208,
+      100
+     ],
+     "new_mistakes": [
+      122,
+      53
+     ],
+     "control_wrong": [
+      1545,
+      1584
+     ],
+     "one_way_wrong": [
+      101,
+      101
+     ],
+     "left_by_digits": [
+      {
+       "4": 106,
+       "5": 102
+      },
+      {
+       "4": 34,
+       "5": 66
+      }
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 758,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 19,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      },
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      }
+     ],
+     "failed_checks": [
+      "beats_level_inside",
+      "does_no_harm",
+      "holds_against_hint"
+     ],
+     "next_level_named_by": "under the wrong hint: primes_called_composite"
+    },
+    "falcon": {
+     "wrong": [
+      96,
+      1
+     ],
+     "new_mistakes": [
+      10,
+      0
+     ],
+     "control_wrong": [
+      1354,
+      1373
+     ],
+     "one_way_wrong": [
+      172,
+      172
+     ],
+     "left_by_digits": [
+      {
+       "4": 24,
+       "5": 72
+      },
+      {
+       "5": 1
+      }
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 1284,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 0,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      },
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      }
+     ],
+     "failed_checks": [
+      "does_no_harm",
+      "holds_against_hint"
+     ],
+     "next_level_named_by": "under the wrong hint: primes_called_composite"
+    }
+   },
+   "passes": false
+  },
+  "prime_push_4": {
+   "nets": {
+    "qwen": {
+     "wrong": [
+      0,
+      0
+     ],
+     "new_mistakes": [
+      0,
+      0
+     ],
+     "control_wrong": [
+      1523,
+      1573
+     ],
+     "one_way_wrong": [
+      101,
+      101
+     ],
+     "left_by_digits": [
+      {},
+      {}
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 0,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 0,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      },
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      }
+     ],
+     "failed_checks": [],
+     "next_level_named_by": "plain prompt: nothing left"
+    },
+    "falcon": {
+     "wrong": [
+      3,
+      0
+     ],
+     "new_mistakes": [
+      0,
+      0
+     ],
+     "control_wrong": [
+      1333,
+      1355
+     ],
+     "one_way_wrong": [
+      172,
+      172
+     ],
+     "left_by_digits": [
+      {
+       "5": 3
+      },
+      {}
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 0,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 0,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      },
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      }
+     ],
+     "failed_checks": [],
+     "next_level_named_by": "plain prompt: primes_called_composite"
+    }
+   },
+   "passes": true
+  },
+  "prime_push_8": {
+   "nets": {
+    "qwen": {
+     "wrong": [
+      0,
+      0
+     ],
+     "new_mistakes": [
+      0,
+      0
+     ],
+     "control_wrong": [
+      1494,
+      1560
+     ],
+     "one_way_wrong": [
+      101,
+      101
+     ],
+     "left_by_digits": [
+      {},
+      {}
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 0,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 0,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      },
+      {
+       "primes_called_composite": 1406,
+       "composites_called_prime": 2678
+      }
+     ],
+     "failed_checks": [],
+     "next_level_named_by": "plain prompt: nothing left"
+    },
+    "falcon": {
+     "wrong": [
+      0,
+      0
+     ],
+     "new_mistakes": [
+      0,
+      0
+     ],
+     "control_wrong": [
+      1303,
+      1333
+     ],
+     "one_way_wrong": [
+      172,
+      172
+     ],
+     "left_by_digits": [
+      {},
+      {}
+     ],
+     "hint_wired": [
+      {
+       "primes_called_composite": 0,
+       "composites_called_prime": 0
+      },
+      {
+       "primes_called_composite": 0,
+       "composites_called_prime": 0
+      }
+     ],
+     "hint_no_wire": [
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      },
+      {
+       "primes_called_composite": 1391,
+       "composites_called_prime": 2339
+      }
+     ],
+     "failed_checks": [],
+     "next_level_named_by": "plain prompt: nothing left"
+    }
+   },
+   "passes": true
+  }
+ },
+ "minutes_on_the_dell": null,
+ "rule": ", in both nets and from both starts, it\n  1. beats the control (the same write into a random place),      2. beats the level inside it (the one-way rule),\n  3. does no harm (at most 5 new mistakes against the one-way rule), and\n  4. holds against a planted wrong hint (under the hint, at most 5% of composites and 5% of primes are wrong)."
+}

@@ -1,0 +1,112 @@
+{
+ "what": "the two-way write repeated with place learning from another start (SR_SEED=1); same fit / held-out split",
+ "setups": {
+  "before": {
+   "qwen": {
+    "wrong": 1602,
+    "primes_called_composite": 100,
+    "composites_called_prime": 1502,
+    "wrong_in_first_run": 1602,
+    "wrong_in_both_runs": 1602
+   },
+   "falcon": {
+    "wrong": 1432,
+    "primes_called_composite": 175,
+    "composites_called_prime": 1257,
+    "wrong_in_first_run": 1432,
+    "wrong_in_both_runs": 1432
+   },
+   "both": 1172
+  },
+  "rule_pushes_toward_composite_only": {
+   "qwen": {
+    "wrong": 101,
+    "primes_called_composite": 101,
+    "composites_called_prime": 0,
+    "wrong_in_first_run": 101,
+    "wrong_in_both_runs": 101
+   },
+   "falcon": {
+    "wrong": 172,
+    "primes_called_composite": 172,
+    "composites_called_prime": 0,
+    "wrong_in_first_run": 172,
+    "wrong_in_both_runs": 172
+   },
+   "both": 28
+  },
+  "two_way_none_code": {
+   "qwen": {
+    "wrong": 62,
+    "primes_called_composite": 62,
+    "composites_called_prime": 0,
+    "wrong_in_first_run": 130,
+    "wrong_in_both_runs": 42,
+    "of_the_leftover_fixed": 48,
+    "newly_wrong": 9
+   },
+   "falcon": {
+    "wrong": 40,
+    "primes_called_composite": 40,
+    "composites_called_prime": 0,
+    "wrong_in_first_run": 102,
+    "wrong_in_both_runs": 37,
+    "of_the_leftover_fixed": 132,
+    "newly_wrong": 0
+   },
+   "both": 5
+  },
+  "two_way_prime_mean": {
+   "qwen": {
+    "wrong": 54,
+    "primes_called_composite": 54,
+    "composites_called_prime": 0,
+    "wrong_in_first_run": 62,
+    "wrong_in_both_runs": 36,
+    "of_the_leftover_fixed": 52,
+    "newly_wrong": 5
+   },
+   "falcon": {
+    "wrong": 28,
+    "primes_called_composite": 28,
+    "composites_called_prime": 0,
+    "wrong_in_first_run": 35,
+    "wrong_in_both_runs": 26,
+    "of_the_leftover_fixed": 144,
+    "newly_wrong": 0
+   },
+   "both": 3
+  },
+  "two_way_prime_mean_random_place": {
+   "qwen": {
+    "wrong": 1593,
+    "primes_called_composite": 98,
+    "composites_called_prime": 1495,
+    "wrong_in_first_run": 1573,
+    "wrong_in_both_runs": 1567,
+    "of_the_leftover_fixed": 6,
+    "newly_wrong": 1498
+   },
+   "falcon": {
+    "wrong": 1403,
+    "primes_called_composite": 173,
+    "composites_called_prime": 1230,
+    "wrong_in_first_run": 1388,
+    "wrong_in_both_runs": 1385,
+    "of_the_leftover_fixed": 3,
+    "newly_wrong": 1234
+   },
+   "both": 1141
+  }
+ },
+ "swap_check": {
+  "qwen": [
+   0.9167,
+   0.94
+  ],
+  "falcon": [
+   0.9167,
+   0.97
+  ]
+ }
+}

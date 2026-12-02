@@ -1,0 +1,86 @@
+{
+ "held": 11994,
+ "setups": {
+  "before": {
+   "qwen": {
+    "wrong": 1602,
+    "primes_called_composite": 100,
+    "composites_called_prime": 1502
+   },
+   "falcon": {
+    "wrong": 1432,
+    "primes_called_composite": 175,
+    "composites_called_prime": 1257
+   },
+   "both": 1172
+  },
+  "rule_pushes_toward_composite_only": {
+   "qwen": {
+    "wrong": 101,
+    "primes_called_composite": 101,
+    "composites_called_prime": 0
+   },
+   "falcon": {
+    "wrong": 172,
+    "primes_called_composite": 172,
+    "composites_called_prime": 0
+   },
+   "both": 28
+  },
+  "two_way_none_code": {
+   "qwen": {
+    "wrong": 130,
+    "primes_called_composite": 130,
+    "composites_called_prime": 0,
+    "of_the_leftover_fixed": 59,
+    "newly_wrong": 88
+   },
+   "falcon": {
+    "wrong": 102,
+    "primes_called_composite": 102,
+    "composites_called_prime": 0,
+    "of_the_leftover_fixed": 120,
+    "newly_wrong": 50
+   },
+   "both": 35
+  },
+  "two_way_prime_mean": {
+   "qwen": {
+    "wrong": 62,
+    "primes_called_composite": 62,
+    "composites_called_prime": 0,
+    "of_the_leftover_fixed": 65,
+    "newly_wrong": 26
+   },
+   "falcon": {
+    "wrong": 35,
+    "primes_called_composite": 35,
+    "composites_called_prime": 0,
+    "of_the_leftover_fixed": 137,
+    "newly_wrong": 0
+   },
+   "both": 2
+  },
+  "two_way_prime_mean_random_place": {
+   "qwen": {
+    "wrong": 1573,
+    "primes_called_composite": 96,
+    "composites_called_prime": 1477,
+    "of_the_leftover_fixed": 7,
+    "newly_wrong": 1479
+   },
+   "falcon": {
+    "wrong": 1388,
+    "primes_called_composite": 168,
+    "composites_called_prime": 1220,
+    "of_the_leftover_fixed": 4,
+    "newly_wrong": 1220
+   },
+   "both": 1124
+  }
+ },
+ "rerun_max_margin_gap_vs_landed_gate_run": {
+  "qwen": 0.0,
+  "falcon": 0.0
+ }
+}

@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1390" width="1800" height="1390" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eef5"/><stop offset="0.55" stop-color="#9fb0c4"/><stop offset="1" stop-color="#3a4656"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d10"/><stop offset="1" stop-color="#121821"/></linearGradient></defs>
+<rect width="1800" height="1390" fill="#0b0d10"/>
+<rect width="1800" height="790" fill="url(#sky)"/>
+<text x="60" y="64" fill="#f1f1ee" font-size="34" font-weight="700">Already Mapped: the trail map</text>
+<text x="60" y="100" fill="#aab4c0" font-size="19">38 ideas: one base lodge, four lifts, 37 runs. Know the shape before you go, so nothing surprises you.</text>
+<path d="M40 790 L180 600 L300 470 L420 520 L560 380 L700 300 L800 330 L900 170 L1000 330 L1100 300 L1240 390 L1380 520 L1500 450 L1620 560 L1760 790 Z" fill="url(#snow)" opacity="0.92"/>
+<path d="M40 790 L1760 790" stroke="#3a4656" stroke-width="2"/>
+<path d="M300.0 476.0 Q198.5 627.0 133.0 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M300.0 476.0 Q198.5 627.0 133.0 778.0" fill="none" stroke="#35c46f" stroke-width="2.6"/>
+<path d="M300.0 476.0 Q277.5 627.0 219.0 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M300.0 476.0 Q277.5 627.0 219.0 778.0" fill="none" stroke="#35c46f" stroke-width="2.6"/>
+<path d="M300.0 476.0 Q284.5 627.0 305.0 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M300.0 476.0 Q284.5 627.0 305.0 778.0" fill="none" stroke="#35c46f" stroke-width="2.6"/>
+<path d="M300.0 476.0 Q363.5 627.0 391.0 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M300.0 476.0 Q363.5 627.0 391.0 778.0" fill="none" stroke="#3d8bfd" stroke-width="2.6"/>
+<path d="M300.0 476.0 Q370.5 627.0 477.0 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M300.0 476.0 Q370.5 627.0 477.0 778.0" fill="none" stroke="#3d8bfd" stroke-width="2.6"/>
+<path d="M700.0 306.0 Q595.8 542.0 527.5 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M700.0 306.0 Q595.8 542.0 527.5 778.0" fill="none" stroke="#35c46f" stroke-width="2.6"/>
+<path d="M700.0 306.0 Q679.2 542.0 622.5 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M700.0 306.0 Q679.2 542.0 622.5 778.0" fill="none" stroke="#35c46f" stroke-width="2.6"/>
+<path d="M700.0 306.0 Q690.8 542.0 717.5 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M700.0 306.0 Q690.8 542.0 717.5 778.0" fill="none" stroke="#3d8bfd" stroke-width="2.6"/>
+<path d="M700.0 306.0 Q774.2 542.0 812.5 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M700.0 306.0 Q774.2 542.0 812.5 778.0" fill="none" stroke="#3d8bfd" stroke-width="2.6"/>
+<path d="M1100.0 306.0 Q1012.6 542.0 961.1 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1100.0 306.0 Q1012.6 542.0 961.1 778.0" fill="none" stroke="#35c46f" stroke-width="2.6"/>
+<path d="M1100.0 306.0 Q1069.7 542.0 1003.3 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1100.0 306.0 Q1069.7 542.0 1003.3 778.0" fill="none" stroke="#35c46f" stroke-width="2.6"/>
+<path d="M1100.0 306.0 Q1054.8 542.0 1045.6 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1100.0 306.0 Q1054.8 542.0 1045.6 778.0" fill="none" stroke="#3d8bfd" stroke-width="2.6"/>
+<path d="M1100.0 306.0 Q1111.9 542.0 1087.8 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1100.0 306.0 Q1111.9 542.0 1087.8 778.0" fill="none" stroke="#3d8bfd" stroke-width="2.6"/>
+<path d="M1100.0 306.0 Q1097.0 542.0 1130.0 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1100.0 306.0 Q1097.0 542.0 1130.0 778.0" fill="none" stroke="#3d8bfd" stroke-width="2.6"/>
+<path d="M1100.0 306.0 Q1154.1 542.0 1172.2 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1100.0 306.0 Q1154.1 542.0 1172.2 778.0" fill="none" stroke="#3d8bfd" stroke-width="2.6"/>
+<path d="M1100.0 306.0 Q1139.2 542.0 1214.4 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1100.0 306.0 Q1139.2 542.0 1214.4 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1100.0 306.0 Q1196.3 542.0 1256.7 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1100.0 306.0 Q1196.3 542.0 1256.7 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1100.0 306.0 Q1181.4 542.0 1298.9 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1100.0 306.0 Q1181.4 542.0 1298.9 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1382.7 617.0 1301.3 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1382.7 617.0 1301.3 778.0" fill="none" stroke="#35c46f" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1430.0 617.0 1323.9 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1430.0 617.0 1323.9 778.0" fill="none" stroke="#3d8bfd" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1405.3 617.0 1346.6 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1405.3 617.0 1346.6 778.0" fill="none" stroke="#3d8bfd" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1452.6 617.0 1369.2 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1452.6 617.0 1369.2 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1427.9 617.0 1391.8 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1427.9 617.0 1391.8 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1475.2 617.0 1414.5 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1475.2 617.0 1414.5 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1450.6 617.0 1437.1 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1450.6 617.0 1437.1 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1497.9 617.0 1459.7 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1497.9 617.0 1459.7 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1473.2 617.0 1482.4 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1473.2 617.0 1482.4 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1520.5 617.0 1505.0 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1520.5 617.0 1505.0 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1495.8 617.0 1527.6 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1495.8 617.0 1527.6 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6"/>
+<path d="M1500.0 456.0 Q1543.1 617.0 1550.3 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1543.1 617.0 1550.3 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6" stroke-dasharray="7 5"/>
+<path d="M1500.0 456.0 Q1518.4 617.0 1572.9 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1518.4 617.0 1572.9 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6" stroke-dasharray="7 5"/>
+<path d="M1500.0 456.0 Q1565.8 617.0 1595.5 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1565.8 617.0 1595.5 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6" stroke-dasharray="7 5"/>
+<path d="M1500.0 456.0 Q1541.1 617.0 1618.2 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1541.1 617.0 1618.2 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6" stroke-dasharray="7 5"/>
+<path d="M1500.0 456.0 Q1588.4 617.0 1640.8 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1588.4 617.0 1640.8 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6" stroke-dasharray="7 5"/>
+<path d="M1500.0 456.0 Q1563.7 617.0 1663.4 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1563.7 617.0 1663.4 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6" stroke-dasharray="7 5"/>
+<path d="M1500.0 456.0 Q1611.0 617.0 1686.1 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1611.0 617.0 1686.1 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6" stroke-dasharray="7 5"/>
+<path d="M1500.0 456.0 Q1586.3 617.0 1708.7 778.0" fill="none" stroke="#0b0d10" stroke-width="5" opacity="0.55"/>
+<path d="M1500.0 456.0 Q1586.3 617.0 1708.7 778.0" fill="none" stroke="#f1f1ee" stroke-width="2.6" stroke-dasharray="7 5"/>
+<line x1="900" y1="742" x2="300" y2="476" stroke="#0b0d10" stroke-width="7"/>
+<line x1="900" y1="742" x2="300" y2="476" stroke="#3987e5" stroke-width="3.5"/>
+<circle cx="300" cy="476" r="9" fill="#3987e5" stroke="#0b0d10" stroke-width="3"/>
+<text x="286" y="460" text-anchor="end" fill="#f1f1ee" font-size="22" font-weight="700" paint-order="stroke" stroke="#0b0d10" stroke-width="5">Atoms lift</text>
+<text x="286" y="480" text-anchor="end" fill="#d6dde6" font-size="15" paint-order="stroke" stroke="#0b0d10" stroke-width="4">5 runs</text>
+<line x1="900" y1="742" x2="700" y2="306" stroke="#0b0d10" stroke-width="7"/>
+<line x1="900" y1="742" x2="700" y2="306" stroke="#d95926" stroke-width="3.5"/>
+<circle cx="700" cy="306" r="9" fill="#d95926" stroke="#0b0d10" stroke-width="3"/>
+<text x="686" y="290" text-anchor="end" fill="#f1f1ee" font-size="22" font-weight="700" paint-order="stroke" stroke="#0b0d10" stroke-width="5">Intuition lift</text>
+<text x="686" y="310" text-anchor="end" fill="#d6dde6" font-size="15" paint-order="stroke" stroke="#0b0d10" stroke-width="4">4 runs</text>
+<line x1="900" y1="742" x2="1100" y2="306" stroke="#0b0d10" stroke-width="7"/>
+<line x1="900" y1="742" x2="1100" y2="306" stroke="#199e70" stroke-width="3.5"/>
+<circle cx="1100" cy="306" r="9" fill="#199e70" stroke="#0b0d10" stroke-width="3"/>
+<text x="1114" y="290" text-anchor="start" fill="#f1f1ee" font-size="22" font-weight="700" paint-order="stroke" stroke="#0b0d10" stroke-width="5">The loop lift</text>
+<text x="1114" y="310" text-anchor="start" fill="#d6dde6" font-size="15" paint-order="stroke" stroke="#0b0d10" stroke-width="4">9 runs</text>
+<line x1="900" y1="742" x2="1500" y2="456" stroke="#0b0d10" stroke-width="7"/>
+<line x1="900" y1="742" x2="1500" y2="456" stroke="#c98500" stroke-width="3.5"/>
+<circle cx="1500" cy="456" r="9" fill="#c98500" stroke="#0b0d10" stroke-width="3"/>
+<text x="1514" y="440" text-anchor="start" fill="#f1f1ee" font-size="22" font-weight="700" paint-order="stroke" stroke="#0b0d10" stroke-width="5">Emergence lift</text>
+<text x="1514" y="460" text-anchor="start" fill="#d6dde6" font-size="15" paint-order="stroke" stroke="#0b0d10" stroke-width="4">19 runs</text>
+<line x1="900" y1="742" x2="900" y2="176" stroke="#0b0d10" stroke-width="8"/>
+<line x1="900" y1="742" x2="900" y2="176" stroke="#f5b83d" stroke-width="4"/>
+<circle cx="900" cy="641.3" r="8" fill="#f5b83d" stroke="#0b0d10" stroke-width="3"/>
+<rect x="912" y="619.3" width="297" height="42" rx="6" fill="#0b0d10" opacity="0.82"/>
+<text x="918" y="639.3" fill="#f5b83d" font-size="17" font-weight="700" paint-order="stroke" stroke="#0b0d10" stroke-width="5">the cell</text>
+<text x="918" y="656.3" fill="#e8e2d2" font-size="13" paint-order="stroke" stroke="#0b0d10" stroke-width="4">a proved rule wired where the model answers</text>
+<circle cx="900" cy="540.7" r="8" fill="#f5b83d" stroke="#0b0d10" stroke-width="3"/>
+<rect x="912" y="518.7" width="278" height="42" rx="6" fill="#0b0d10" opacity="0.82"/>
+<text x="918" y="538.7" fill="#f5b83d" font-size="17" font-weight="700" paint-order="stroke" stroke="#0b0d10" stroke-width="5">the harness</text>
+<text x="918" y="555.7" fill="#e8e2d2" font-size="13" paint-order="stroke" stroke="#0b0d10" stroke-width="4">every step recorded, so anyone can check</text>
+<circle cx="900" cy="440.0" r="8" fill="#f5b83d" stroke="#0b0d10" stroke-width="3"/>
+<rect x="912" y="418.0" width="278" height="42" rx="6" fill="#0b0d10" opacity="0.82"/>
+<text x="918" y="438.0" fill="#f5b83d" font-size="17" font-weight="700" paint-order="stroke" stroke="#0b0d10" stroke-width="5">the person</text>
+<text x="918" y="455.0" fill="#e8e2d2" font-size="13" paint-order="stroke" stroke="#0b0d10" stroke-width="4">your one bit, where the next cut is made</text>
+<circle cx="900" cy="176" r="10" fill="#f5b83d"/>
+<text x="900" y="150" text-anchor="middle" fill="#f5b83d" font-size="17" font-weight="700" paint-order="stroke" stroke="#0b0d10" stroke-width="5">The gondola: one mechanism, three heights. Ride it; don't teleport.</text>
+<rect x="889" y="740" width="22" height="18" fill="#f5b83d"/>
+<text x="900" y="772" text-anchor="middle" fill="#f1f1ee" font-size="16" font-weight="700" paint-order="stroke" stroke="#0b0d10" stroke-width="5">Base lodge: Intention Is All You Need</text>
+<rect x="1262" y="40" width="498" height="196" rx="10" fill="#121821" stroke="#2a3442"/>
+<text x="1284" y="74" fill="#f1f1ee" font-size="18" font-weight="700">Scope of the trek</text>
+<text x="1284" y="104" fill="#cdd5df" font-size="15">38 ideas: 37 runs on 4 lifts, one base lodge</text>
+<text x="1284" y="128" fill="#cdd5df" font-size="15">Find any run: about 5 yes/no questions (5.17)</text>
+<text x="1284" y="152" fill="#cdd5df" font-size="15">Average climb: 4.2 other ideas first</text>
+<text x="1284" y="176" fill="#cdd5df" font-size="15">Hardest: Values Vote, Beliefs Bet, 17 first</text>
+<circle cx="1292.0" cy="212.0" r="7.0" fill="#35c46f"/>
+<text x="1310" y="217" fill="#cdd5df" font-size="14">green 8</text>
+<rect x="1389.0" y="205.0" width="14.0" height="14.0" fill="#3d8bfd"/>
+<text x="1414" y="217" fill="#cdd5df" font-size="14">blue 10</text>
+<path d="M1500.0 204.0L1508.0 212.0L1500.0 220.0L1492.0 212.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1518" y="217" fill="#cdd5df" font-size="14">black 11</text>
+<path d="M1598.0 204.0L1606.0 212.0L1598.0 220.0L1590.0 212.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/><path d="M1614.0 204.0L1622.0 212.0L1614.0 220.0L1606.0 212.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1630" y="217" fill="#cdd5df" font-size="14">double black 8</text>
+<text x="60" y="842" fill="#f1f1ee" font-size="22" font-weight="700">Trail board</text>
+<text x="218" y="842" fill="#aab4c0" font-size="16">Number = other ideas you need first. Start on the greens, then work up. Nothing here is hard: even a double black, you can slide down on your butt.</text>
+<rect x="60" y="866" width="390" height="4" fill="#3987e5"/>
+<text x="60" y="896" fill="#3987e5" font-size="17" font-weight="700">Atoms: what ideas are made of</text>
+<circle cx="69.0" cy="921.0" r="6.0" fill="#35c46f"/>
+<text x="90" y="926.0" fill="#e6ebf1" font-size="13">Understanding, Utilizing and Creating the Atomic Unit</text>
+<text x="450" y="926.0" text-anchor="end" fill="#8d99a8" font-size="14">0</text>
+<circle cx="69.0" cy="945.5" r="6.0" fill="#35c46f"/>
+<text x="90" y="950.5" fill="#e6ebf1" font-size="15">All Mine and None Mine</text>
+<text x="450" y="950.5" text-anchor="end" fill="#8d99a8" font-size="14">0</text>
+<circle cx="69.0" cy="970.0" r="6.0" fill="#35c46f"/>
+<text x="90" y="975.0" fill="#e6ebf1" font-size="15">Opaque Atoms</text>
+<text x="450" y="975.0" text-anchor="end" fill="#8d99a8" font-size="14">0</text>
+<rect x="63.0" y="988.5" width="12.0" height="12.0" fill="#3d8bfd"/>
+<text x="90" y="999.5" fill="#e6ebf1" font-size="15">No New Tricks, Almost</text>
+<text x="450" y="999.5" text-anchor="end" fill="#8d99a8" font-size="14">1</text>
+<rect x="63.0" y="1013.0" width="12.0" height="12.0" fill="#3d8bfd"/>
+<text x="90" y="1024.0" fill="#e6ebf1" font-size="15">Snow Globes All the Way Down</text>
+<text x="450" y="1024.0" text-anchor="end" fill="#8d99a8" font-size="14">1</text>
+<rect x="470" y="866" width="390" height="4" fill="#d95926"/>
+<text x="470" y="896" fill="#d95926" font-size="17" font-weight="700">Intuition: how you come to know what you want</text>
+<circle cx="479.0" cy="921.0" r="6.0" fill="#35c46f"/>
+<text x="500" y="926.0" fill="#e6ebf1" font-size="15">Intuition Before Intention</text>
+<text x="860" y="926.0" text-anchor="end" fill="#8d99a8" font-size="14">0</text>
+<circle cx="479.0" cy="945.5" r="6.0" fill="#35c46f"/>
+<text x="500" y="950.5" fill="#e6ebf1" font-size="15">Carrot and Stick in One Skater</text>
+<text x="860" y="950.5" text-anchor="end" fill="#8d99a8" font-size="14">0</text>
+<rect x="473.0" y="964.0" width="12.0" height="12.0" fill="#3d8bfd"/>
+<text x="500" y="975.0" fill="#e6ebf1" font-size="15">The Elevation Doesn&#x27;t Matter</text>
+<text x="860" y="975.0" text-anchor="end" fill="#8d99a8" font-size="14">1</text>
+<rect x="473.0" y="988.5" width="12.0" height="12.0" fill="#3d8bfd"/>
+<text x="500" y="999.5" fill="#e6ebf1" font-size="15">The Headlamp Has No Shadows</text>
+<text x="860" y="999.5" text-anchor="end" fill="#8d99a8" font-size="14">1</text>
+<rect x="880" y="866" width="390" height="4" fill="#199e70"/>
+<text x="880" y="896" fill="#199e70" font-size="17" font-weight="700">The loop: how convergence is kept honest</text>
+<circle cx="889.0" cy="921.0" r="6.0" fill="#35c46f"/>
+<text x="910" y="926.0" fill="#e6ebf1" font-size="15">Close the Loop</text>
+<text x="1270" y="926.0" text-anchor="end" fill="#8d99a8" font-size="14">0</text>
+<circle cx="889.0" cy="945.5" r="6.0" fill="#35c46f"/>
+<text x="910" y="950.5" fill="#e6ebf1" font-size="15">Supersonic Tsunami</text>
+<text x="1270" y="950.5" text-anchor="end" fill="#8d99a8" font-size="14">0</text>
+<rect x="883.0" y="964.0" width="12.0" height="12.0" fill="#3d8bfd"/>
+<text x="910" y="975.0" fill="#e6ebf1" font-size="15">Error-Correcting Meaning</text>
+<text x="1270" y="975.0" text-anchor="end" fill="#8d99a8" font-size="14">1</text>
+<rect x="883.0" y="988.5" width="12.0" height="12.0" fill="#3d8bfd"/>
+<text x="910" y="999.5" fill="#e6ebf1" font-size="15">Weld the Binoculars</text>
+<text x="1270" y="999.5" text-anchor="end" fill="#8d99a8" font-size="14">1</text>
+<rect x="883.0" y="1013.0" width="12.0" height="12.0" fill="#3d8bfd"/>
+<text x="910" y="1024.0" fill="#e6ebf1" font-size="15">The Valve Is the Control Surface</text>
+<text x="1270" y="1024.0" text-anchor="end" fill="#8d99a8" font-size="14">2</text>
+<rect x="883.0" y="1037.5" width="12.0" height="12.0" fill="#3d8bfd"/>
+<text x="910" y="1048.5" fill="#e6ebf1" font-size="15">Battle Format</text>
+<text x="1270" y="1048.5" text-anchor="end" fill="#8d99a8" font-size="14">2</text>
+<path d="M889.0 1061.0L896.0 1068.0L889.0 1075.0L882.0 1068.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="910" y="1073.0" fill="#e6ebf1" font-size="15">Clay In, Clean Sheet Out</text>
+<text x="1270" y="1073.0" text-anchor="end" fill="#8d99a8" font-size="14">3</text>
+<path d="M889.0 1085.5L896.0 1092.5L889.0 1099.5L882.0 1092.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="910" y="1097.5" fill="#e6ebf1" font-size="15">Hire the Spencer or Hire the Crew</text>
+<text x="1270" y="1097.5" text-anchor="end" fill="#8d99a8" font-size="14">3</text>
+<path d="M889.0 1110.0L896.0 1117.0L889.0 1124.0L882.0 1117.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="910" y="1122.0" fill="#e6ebf1" font-size="15">The Format Is the Priority</text>
+<text x="1270" y="1122.0" text-anchor="end" fill="#8d99a8" font-size="14">4</text>
+<rect x="1290" y="866" width="390" height="4" fill="#c98500"/>
+<text x="1290" y="896" fill="#c98500" font-size="17" font-weight="700">Emergence: why it matters at scale</text>
+<circle cx="1299.0" cy="921.0" r="6.0" fill="#35c46f"/>
+<text x="1320" y="926.0" fill="#e6ebf1" font-size="15">Emergence on Purpose</text>
+<text x="1680" y="926.0" text-anchor="end" fill="#8d99a8" font-size="14">0</text>
+<rect x="1293.0" y="939.5" width="12.0" height="12.0" fill="#3d8bfd"/>
+<text x="1320" y="950.5" fill="#e6ebf1" font-size="15">Thriving Blobs, Not Sad Spheres</text>
+<text x="1680" y="950.5" text-anchor="end" fill="#8d99a8" font-size="14">1</text>
+<rect x="1293.0" y="964.0" width="12.0" height="12.0" fill="#3d8bfd"/>
+<text x="1320" y="975.0" fill="#e6ebf1" font-size="15">Grown, Not Built</text>
+<text x="1680" y="975.0" text-anchor="end" fill="#8d99a8" font-size="14">2</text>
+<path d="M1299.0 987.5L1306.0 994.5L1299.0 1001.5L1292.0 994.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="999.5" fill="#e6ebf1" font-size="15">Flowers for the Weird</text>
+<text x="1680" y="999.5" text-anchor="end" fill="#8d99a8" font-size="14">3</text>
+<path d="M1299.0 1012.0L1306.0 1019.0L1299.0 1026.0L1292.0 1019.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1024.0" fill="#e6ebf1" font-size="15">Succeed on Purpose</text>
+<text x="1680" y="1024.0" text-anchor="end" fill="#8d99a8" font-size="14">3</text>
+<path d="M1299.0 1036.5L1306.0 1043.5L1299.0 1050.5L1292.0 1043.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1048.5" fill="#e6ebf1" font-size="15">AND Gate or OR Gate on Humanity</text>
+<text x="1680" y="1048.5" text-anchor="end" fill="#8d99a8" font-size="14">3</text>
+<path d="M1299.0 1061.0L1306.0 1068.0L1299.0 1075.0L1292.0 1068.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1073.0" fill="#e6ebf1" font-size="15">Sprint Up the Spiral</text>
+<text x="1680" y="1073.0" text-anchor="end" fill="#8d99a8" font-size="14">4</text>
+<path d="M1299.0 1085.5L1306.0 1092.5L1299.0 1099.5L1292.0 1092.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1097.5" fill="#e6ebf1" font-size="15">Phantom Traffic Waves</text>
+<text x="1680" y="1097.5" text-anchor="end" fill="#8d99a8" font-size="14">5</text>
+<path d="M1299.0 1110.0L1306.0 1117.0L1299.0 1124.0L1292.0 1117.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1122.0" fill="#e6ebf1" font-size="15">Base Camp</text>
+<text x="1680" y="1122.0" text-anchor="end" fill="#8d99a8" font-size="14">6</text>
+<path d="M1299.0 1134.5L1306.0 1141.5L1299.0 1148.5L1292.0 1141.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1146.5" fill="#e6ebf1" font-size="15">Before and After</text>
+<text x="1680" y="1146.5" text-anchor="end" fill="#8d99a8" font-size="14">7</text>
+<path d="M1299.0 1159.0L1306.0 1166.0L1299.0 1173.0L1292.0 1166.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1171.0" fill="#e6ebf1" font-size="15">Consensus Is Not Truth</text>
+<text x="1680" y="1171.0" text-anchor="end" fill="#8d99a8" font-size="14">7</text>
+<path d="M1294.0 1183.5L1301.0 1190.5L1294.0 1197.5L1287.0 1190.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/><path d="M1308.0 1183.5L1315.0 1190.5L1308.0 1197.5L1301.0 1190.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1195.5" fill="#e6ebf1" font-size="15">Weighted Intention, Not Binary Votes</text>
+<text x="1680" y="1195.5" text-anchor="end" fill="#8d99a8" font-size="14">8</text>
+<path d="M1294.0 1208.0L1301.0 1215.0L1294.0 1222.0L1287.0 1215.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/><path d="M1308.0 1208.0L1315.0 1215.0L1308.0 1222.0L1301.0 1215.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1220.0" fill="#e6ebf1" font-size="15">Intercept the Drone</text>
+<text x="1680" y="1220.0" text-anchor="end" fill="#8d99a8" font-size="14">9</text>
+<path d="M1294.0 1232.5L1301.0 1239.5L1294.0 1246.5L1287.0 1239.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/><path d="M1308.0 1232.5L1315.0 1239.5L1308.0 1246.5L1301.0 1239.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1244.5" fill="#e6ebf1" font-size="15">Vortices That Keep People Safe</text>
+<text x="1680" y="1244.5" text-anchor="end" fill="#8d99a8" font-size="14">9</text>
+<path d="M1294.0 1257.0L1301.0 1264.0L1294.0 1271.0L1287.0 1264.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/><path d="M1308.0 1257.0L1315.0 1264.0L1308.0 1271.0L1301.0 1264.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1269.0" fill="#e6ebf1" font-size="15">Draft Day for the Bottleneck</text>
+<text x="1680" y="1269.0" text-anchor="end" fill="#8d99a8" font-size="14">10</text>
+<path d="M1294.0 1281.5L1301.0 1288.5L1294.0 1295.5L1287.0 1288.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/><path d="M1308.0 1281.5L1315.0 1288.5L1308.0 1295.5L1301.0 1288.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1293.5" fill="#e6ebf1" font-size="15">Cul-de-Sacs of History</text>
+<text x="1680" y="1293.5" text-anchor="end" fill="#8d99a8" font-size="14">10</text>
+<path d="M1294.0 1306.0L1301.0 1313.0L1294.0 1320.0L1287.0 1313.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/><path d="M1308.0 1306.0L1315.0 1313.0L1308.0 1320.0L1301.0 1313.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1318.0" fill="#e6ebf1" font-size="15">No King, Just Frames</text>
+<text x="1680" y="1318.0" text-anchor="end" fill="#8d99a8" font-size="14">15</text>
+<path d="M1294.0 1330.5L1301.0 1337.5L1294.0 1344.5L1287.0 1337.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/><path d="M1308.0 1330.5L1315.0 1337.5L1308.0 1344.5L1301.0 1337.5Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1342.5" fill="#e6ebf1" font-size="15">A Bug Bounty for Society</text>
+<text x="1680" y="1342.5" text-anchor="end" fill="#8d99a8" font-size="14">16</text>
+<path d="M1294.0 1355.0L1301.0 1362.0L1294.0 1369.0L1287.0 1362.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/><path d="M1308.0 1355.0L1315.0 1362.0L1308.0 1369.0L1301.0 1362.0Z" fill="#0b0d10" stroke="#f1f1ee" stroke-width="1.6"/>
+<text x="1320" y="1367.0" fill="#e6ebf1" font-size="15">Values Vote, Beliefs Bet</text>
+<text x="1680" y="1367.0" text-anchor="end" fill="#8d99a8" font-size="14">17</text>
+<text x="60" y="1368" fill="#6f7b8a" font-size="12">Climb = ideas reachable through each run's parent and cross-links in map/idea-topology.json (links recorded from his talks; provisional). Built by map/trail.py.</text>
+</svg>
