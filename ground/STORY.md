@@ -1,6 +1,6 @@
 # The story's shape: its limit, and where the current framing stands
 
-[Claude · ★ Coordinator · start here] 2026-12-01 about 18:40Z. Spencer pasted a two-act framing from his Codex chat ("Reverse Wireheading builds the cell. Plus One gives the person a way to steer it") and asked: "Tell me the shannon limit of narrative topology in order to appeal to my target demographic". This file is the one place that holds the whole story's shape. Each revision of the framing updates it; it does not live only in chat.
+Question (2026-12-01): a two-act framing ("Reverse Wireheading builds the cell. Plus One gives the person a way to steer it") and asked: "Tell me the shannon limit of narrative topology in order to appeal to my target demographic". This file holds the whole story's shape; each revision of the framing updates it.
 
 ## Audience (provisional, recorded with record_guess.py)
 
@@ -47,7 +47,7 @@ Show the cut to five people from the audience without narration of the thesis. C
 
 ## Update 2026-12-01 ~19:00Z: the tool-calling baseline is in
 
-The wire chat's baseline (landed 3e58a1af4d71, results-tool-baseline.json) answers "what advantage does this have over conventional tool calling": on accuracy, none when the tool's result is placed last. Wrong of 11,994 under the wrong hint (Qwen / Falcon): no wire 4,084 / 3,730; wire 1,285 / 1,288; tool result after the hint 173 / 304; the net choosing when to call 141 / 450, every miss a no-call. The tool fails only when the hint comes after its result (5,898 / 10,199, worse than nothing), and that contrast is by construction in this harness, not measured. Base models, one hint wording, one seed.
+The tool-calling baseline (results-tool-baseline.json) answers "what advantage does this have over conventional tool calling": on accuracy, none when the tool's result is placed last. Wrong of 11,994 under the wrong hint (Qwen / Falcon): no wire 4,084 / 3,730; wire 1,285 / 1,288; tool result after the hint 173 / 304; the net choosing when to call 141 / 450, every miss a no-call. The tool fails only when the hint comes after its result (5,898 / 10,199, worse than nothing), and that contrast is by construction in this harness, not measured. Base models, one hint wording, one seed.
 
 For the story: Act 1 keeps its claim (a proved rule wired into the place the model uses corrects it; the random place does not). It must not claim the wire beats tool calling. The honest line is the one the data supports: where you put the correction matters, inside or outside the model.
 

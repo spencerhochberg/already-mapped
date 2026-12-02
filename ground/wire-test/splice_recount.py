@@ -213,7 +213,7 @@ def run(mid, out, L):
             for a in tcm: lv["call_margin_tool_" + a] = r4(torch.cat(tcm[a]))
             lv["tool_tokens_per_question"] = {a: round(ttok[a] / len(held), 1) for a in ARMS}; lv["tool_seconds_per_question"] = {a: round(v / len(held), 5) for a, v in tsec.items()}
             lv["tool_text"] = {"result_line": "Tool is_prime(N) returned: True/False", "protocol_prefix": PRE2, "tool_result_is": "the compiled rule's output", "call_means": "the ' check' token outscores both ' prime' and ' composite'"}
-        if os.environ.get("SR_AFTER") == "1":   # 2026-12-01: the wrong hint placed AFTER the wire (asked by the coordinator for Spencer's "can text talk the wire out of it?").
+        if os.environ.get("SR_AFTER") == "1":   # 2026-12-01: the wrong hint placed AFTER the wire (asked for Spencer's "can text talk the wire out of it?").
             # Layout: PREFIX, "Check N:", the hint line, then "N:" where the answer is read. The wire writes at the colon of "Check N:" (before the hint), in one pass, inside the hook.
             # Arms: no wire; wire early; wire early into a random place; wire early and at the answer position. Place and codes are the ones learned on the plain prompt.
             assert LV, "SR_AFTER runs in level mode (set SR_LEVELS)"

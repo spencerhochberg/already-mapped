@@ -1,6 +1,6 @@
 # Already Mapped: the plan we are implementing (integrated 2026-12-01 about 21:15Z)
 
-[Claude · ★ Coordinator · start here] Spencer: "integrate the best versions of everything we have into our plan that we're implementing. then tell me what that plan is". One page; each line points to the record that holds its detail.
+Question (2026-12-01): "integrate the best versions of everything we have into our plan that we're implementing. then tell me what that plan is". One page; each line points to the record that holds its detail.
 
 ## The end state (the limit)
 
@@ -32,27 +32,27 @@ Bar for every film: a professional documentary crew is the minimum. His real voi
 ## The proof
 
 - Wire test: the open notebook is public; the tool-calling baseline and the hint-after test are in (STORY.md updates).
-- The demo limit: a Lean-proved rule taught into an open model with a LoRA, learning measured, steerable, auditable, reproducible, with the residual said out loud (docs/ideas/20261201-relearning/DEMO-LIMIT.md). The long GPU run waits for the pilot estimate and his choice.
+- The demo limit: a Lean-proved rule taught into an open model with a LoRA, learning measured, steerable, auditable, reproducible, with the residual said out loud. The long GPU run waits for the pilot estimate and his choice.
 
 ## Seeing the system (OBJECT-PERMANENCE.md)
 
-Every piece has one state: SAID, BUILDING, READY, ON_GARDEN, HIS, OUT. The door shows each one and draws itself stale when it falls behind. A refused link now shows as text instead of freezing it (cb5656473cba). A reviewer from another model family looks at a film before it opens on his screen.
+Every piece has one state: SAID, BUILDING, READY, PUBLISHED, HIS, OUT. The status board shows each one and draws itself stale when it falls behind. A refused link now shows as text instead of freezing the board. A reviewer from another model family looks at a film before it opens on his screen.
 
 ## Speed (actuated dominoes SPEC, section 8)
 
-Render is minutes; the hours are waits. Removed today: the door freeze and two voice-recovery misses. On Codex: checks that skip unchanged files, Dell font match for a second render lane, renders out of Spotlight. Carded: Studio disk at 8.8 GB free. Next: the per-ask timer, which is also layer 2 of the limit.
+Render is minutes; the hours are waits. Removed today: the status-board freeze and two voice-recovery misses. Next in line: checks that skip unchanged files, a second render lane, renders kept out of desktop indexing. Next: the per-ask timer, which is also layer 2 of the limit.
 
 ## Order
 
 | When | What | Owner |
 |---|---|---|
-| Tonight | Door live again (21:18Z); plan page with Home, Teleport and the limit; explainer, then journey, then r7 with his three fixes (about 04:00Z) | door; page agent; film chat |
-| Tonight, in parallel | The three film-wait changes; the disk | Codex; disk card |
-| Next | Per-ask timer; five-newcomer test of the cut; wire-to-weights pilot estimate | timer card; film chat; wire chat |
-| Then | First post with a film, through the Broadcast desk | the desk |
+| Tonight | Status board live again (21:18Z); plan page with Home, Teleport and the limit; explainer, then journey, then r7 with his three fixes (about 04:00Z) | status board; plan page; film |
+| Tonight, in parallel | The three film-wait changes; free disk space | render tooling; storage |
+| Next | Per-ask timer; five-newcomer test of the cut; wire-to-weights pilot estimate | timer; film; wire test |
+| Then | First post with a film, through a posting review | posting review |
 
 ## His calls (only these)
 
 - Which cold open: Max or the chalkboard.
 - Whether to commit the GPU to the long training run, once the estimate is in.
-- The first post, at the Broadcast desk review.
+- The first post, at the posting review.

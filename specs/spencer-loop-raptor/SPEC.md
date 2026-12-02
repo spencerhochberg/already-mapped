@@ -1,6 +1,6 @@
 # The Spencer loop, clean sheet: one ledger from his words to the finished thing
 
-[Claude · ★ Coordinator · start here] 2026-12-01 about 20:00Z. Spencer: "how can we build a spencer loop clean sheet raptor that actually solves the things i care about explicitly and deterministically". Earlier the same hour he was asked what he cares about, and the answer he received was: seeing his things finished, not having to push, and being understood. This spec builds on docs/ideas/20261119-the-spencer-loop.md, docs/ideas/20261127-nested-raptors/, the door meter (gumballs.py --chats) and the intent ledger (~/.claude-garden/intents).
+Question (2026-12-01): "how can we build a spencer loop clean sheet raptor that actually solves the things i care about explicitly and deterministically". Earlier the same hour he was asked what he cares about, and the answer he received was: seeing his things finished, not having to push, and being understood. This spec builds on earlier notes on the Spencer loop and nested Raptors, a meter that reads session transcripts, and an intent ledger.
 
 ## 1. The end (one line)
 
@@ -8,22 +8,22 @@ He says it once, and it comes back finished, on time, with nothing to chase.
 
 ## 2. Thrust (the one number)
 
-His intentions closed live and on time per day, against those due. Today, from the door meter at 19:16Z: 18 on time of 128 due. 148 said, 27 done, 89 late, 14 lost, 30 pushes. Every stage gauge answers to this number.
+His intentions closed live and on time per day, against those due. Today, from the meter at 19:16Z: 18 on time of 128 due. 148 said, 27 done, 89 late, 14 lost, 30 pushes. Every stage gauge answers to this number.
 
 ## 3. What today proved (lineage: keep what flew)
 
 - **Kept, because it was measured to work:**
-  - the door meter, which reads every transcript, so his asks, nudges and lateness are already counted;
+  - the meter, which reads every transcript, so his asks, nudges and lateness are already counted;
   - the intent ledger, which groups repeats by intent;
   - deterministic ready gates (limit.py ready, the truth machine, the output valve);
-  - standing answers (his watch is the listen, OA1201WL-1, which ended a question asked five times).
+  - standing answers (a standing answer ended a question that had been asked five times).
 - **Thrown out, because it failed today:**
-  - **A hand-kept board.** I wrote the TV tracker by hand seven times today, and it went stale between writes.
-  - **The same answer recorded twice.** Two chats wrote his yes, and one overwrote the other.
-  - **The rope.** It counts only accepted card closes, so work that landed in git reads as nothing shipped.
-  - **The door's foothold.** It sat five days on a Thanksgiving teaser.
+  - **A hand-kept board.** The tracker was written by hand seven times today, and it went stale between writes.
+  - **The same answer recorded twice.** Two sessions wrote his yes, and one overwrote the other.
+  - **The rope.** It counts only accepted task closes, so work that landed in git reads as nothing shipped.
+  - **The status line.** It sat five days on a Thanksgiving teaser.
   - **The valve.** It holds one record, so opening one channel closed another.
-  - **Relays between chats.** Every yes and every result passed through a coordinator message.
+  - **Relays between sessions.** Every yes and every result passed through a relay message.
 
 Each of these is the same defect: **a copy of state that someone has to remember to update.**
 
@@ -34,25 +34,25 @@ One entity, the **Intent**: his words, verbatim, with when and where he said the
 | From | To | Who may move it | Deterministic evidence required |
 |---|---|---|---|
 | SAID | OWNED | the router | one owner lane and an ETA computed from measured stage times (never typed) |
-| OWNED | BUILDING | the owner | a child job started (pid, host, or card lease) |
+| OWNED | BUILDING | the owner | a child job started (pid, host, or task lease) |
 | BUILDING | READY | the gate program | the piece's own gate passes (limit.py ready, tests, truth machine); the gate writes the line, not the agent |
 | READY | SHOWN | the publisher | senses look/play of the exact link as he opens it, report path attached |
-| SHOWN | HIS | the publisher | an ask from his closed list only (Part 1), as a one-word lever on the door; a standing answer skips this state |
-| HIS | CLOSED | his word | his verbatim reply recorded once, by the chat he said it in |
+| SHOWN | HIS | the publisher | an ask from his closed list only (Part 1), as a one-word lever on the status board; a standing answer skips this state |
+| HIS | CLOSED | his word | his verbatim reply recorded once, by the session he said it in |
 | any open | LATE | the clock job | budget exceeded; a line is written, never inferred at read time |
 | any open | PUSHED | the meter | he asked about it again (a disengagement); the next fix goes to the generator |
 
-Children close their parent: when every child of an intent is CLOSED, the intent closes. The TV board, the door, the rope and catch-ups are all replays of this one ledger. None of them is written by hand.
+Children close their parent: when every child of an intent is CLOSED, the intent closes. The board, the status line, the rope and catch-ups are all replays of this one ledger. None of them is written by hand.
 
 ## 5. Delete (delta from today)
 
 1. **The hand-kept baking board.** It becomes a replay; its schema baking.pieces.v1 stays.
-2. **Coordinator relays of his answers.** The chat that hears his word writes the ledger line; owners read the ledger, not messages.
+2. **Relays of his answers.** The session that hears his word writes the ledger line; owners read the ledger, not messages.
 3. **Separate close counting in the rope.** The rope reads CLOSED lines; a READY line written by a gate is the receipt.
-4. **The hand-set foothold.** The foothold is the oldest open intent of his that is due today.
+4. **The hand-set status line.** The status line is the oldest open intent of his that is due today.
 5. **Per-piece re-asks.** Before asking, the router looks up a standing answer for that gate class.
 
-## 6. Instruments (greenhouse TV, not chat)
+## 6. Instruments (a wall display, not a chat window)
 
 - Wait time against work time per state.
 - Intents per state.
@@ -66,8 +66,8 @@ A fix is done when its gauge moves.
 
 - Ledger: extend the intent ledger the hook already writes with the transition table and refusals. No new store.
 - READY lines: limit.py ready, the truth machine and test gates append the line when they pass (one shared helper).
-- Replays: door.py (foothold), the baking board writer, card_intake.py (rope reads CLOSED).
-- Build lane: the idle Codex pool via its lead seat, under the earned-autonomy ladder (docs/ideas/20261201-earned-autonomy/DESIGN.md); the coordinator reviews.
+- Replays: the status-line writer, the baking board writer, the task intake (rope reads CLOSED).
+- Build: a pool of idle coding agents under an earned-autonomy ladder, with review by a separate model.
 - Order: ledger and table first, then gate writers, then replays, then deletions. Each step is reversible by pointing readers back to their old source.
 
 ## 8. Gate
@@ -76,7 +76,7 @@ A fix is done when its gauge moves.
 - every illegal move is refused;
 - a second record of the same answer is refused;
 - a READY without its gate's line is refused;
-- the board, door and rope replays are byte-identical to a fixture.
+- the board, status-line and rope replays are byte-identical to a fixture.
 
 ## Record (prior art, for agents; not for his reply)
 

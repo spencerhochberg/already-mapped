@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Already Mapped, the plan page: the map of maps as a Huffman tree over his 38 ideas.
 
-[Claude · Already Mapped plan page] 2026-12-01. Spencer asked for the Shannon limit of the format and a wargamed
+Written 2026-12-01. The question was the Shannon limit of the format and a wargamed
 plan to use it as a binary tree. Every number on the page is computed here from
 docs/ideas/20261122-idea-topology/idea-topology.json; nothing is typed.
 
@@ -12,7 +12,7 @@ real visit data exists). Huffman (1952): pop the two lightest, merge, repeat; ti
 the lighter (first popped) child is 0, the other 1.
 
 Made of: idea-topology.json (ideas, routes, layout), the field guide and essay world (spencerhochberg-diorama),
-the chamber film engine, the intent ledger and the door. See the "Stacked from atoms we have" table.
+the chamber film engine, the intent ledger and the status board. See the "Stacked from atoms we have" table.
 """
 import heapq
 import html
@@ -24,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
-DATA = REPO / "map/idea-topology.json"  # already-mapped layout (source: project-garden docs/ideas/20261122-idea-topology/)
+DATA = REPO / "map/idea-topology.json"  # already-mapped layout (source: the idea-topology notes)
 
 VOID, DEEP, CYAN, ICE, AMBER, PURPLE, EMBER = "#05070c", "#0c1a33", "#63d3ff", "#d6ecff", "#ffb54a", "#8d6bff", "#ff5a36"
 
@@ -59,7 +59,7 @@ def plan_section():
 
     Markdown subset: ## headings, paragraphs, | tables |, 1. lists, - bullets, **bold**. The H1 and the agent
     attribution line are skipped. A paragraph that directly follows a heading and runs past 30 words is set as a
-    list of its sentences (of its clauses when it is one sentence) (Garden's legibility gate: the short version first)."""
+    list of its sentences (of its clauses when it is one sentence) (the short version first)."""
     if not PLAN_MD.exists():
         return ""
     lines = PLAN_MD.read_text().split("\n")
@@ -249,7 +249,7 @@ def main():
     }
 
     # ---------- section diagrams (static SVG, drawn here from the same numbers) ----------
-    # Figures: marks are SVG with no text; every word is HTML beside its mark (Garden's legibility gate).
+    # Figures: marks are SVG with no text; every word is HTML beside its mark (legibility rule).
     def svg_questions():
         rows = [("Spencer limit", H, "H, the entropy"), ("the map", L, f"L, this tree, {L - H:.2f} above"), ("flat list", FLAT, "log₂ 38")]
         out = ['<div class="qs">']
@@ -459,18 +459,18 @@ def main():
          "First screen: one picture, at most 12 words of display type."),
     ]
     atoms = [
-        ("idea-topology.json", "project-garden docs/ideas/20261122-idea-topology/", "the 38 ideas, four routes and layout: every dot here"),
+        ("idea-topology.json", "map/idea-topology.json", "the 38 ideas, four routes and layout: every dot here"),
         ("Huffman tree generator", "this folder, build.py", "computes every number on this page from the file"),
-        ("Field guide", "spencerhochberg-diorama eo/gallery/guide/", "the road behind The map: each leaf opens there at three depths"),
-        ("Essay world", "spencerhochberg-diorama eo/gallery/essay/world.js", "the road behind Already Clean, read top down"),
-        ("Chamber film engine", "project-garden prototypes/chamber-home/", "the film that flies the tree"),
-        ("Intent ledger", "~/.claude-garden/intents (door meter)", "the replay source: a node lights when its piece closes"),
-        ("The door", "project-garden garden/static/door.html, tools/manager/door.py", "the one place he looks; previews land there first"),
+        ("Field guide", "the diorama site, guide/", "the road behind The map: each leaf opens there at three depths"),
+        ("Essay world", "the diorama site, essay/world.js", "the road behind Already Clean, read top down"),
+        ("Chamber film engine", "the chamber film engine", "the film that flies the tree"),
+        ("Intent ledger", "the intent ledger and meter", "the replay source: a node lights when its piece closes"),
+        ("The status board", "the status page", "the one place he looks; previews land there first"),
     ]
     build_order = [
         ("This plan", "done: this page, computed from the file"),
         ("The hybrid tree generator", "route first (2 bits), Huffman inside each route; one JSON the pages read"),
-        ("Front door preview", "the atlas with the tree as its index, private, on the door"),
+        ("Front door preview", "the atlas with the tree as its index, private, on the status board"),
         ("The film flies the tree", "the chamber engine rides root to leaf along a lit path"),
         ("The thread", "one walk per thread, two replies per post, at most six posts"),
     ]
@@ -694,7 +694,7 @@ svg.px{width:auto;flex:none;margin:0}
 <div class="tw">{{ATOMS}}</div>
 <h3>Build order</h3>
 <ol>{{BUILD}}</ol>
-<p class="gate">Gate: anything public is a release: his recorded word, the valve, and the truth machine. Everything before that stays private on Garden.</p>
+<p class="gate">Gate: anything public is a release: his recorded word, the valve, and the truth machine. Everything before that stays private.</p>
 </section>
 
 <section>

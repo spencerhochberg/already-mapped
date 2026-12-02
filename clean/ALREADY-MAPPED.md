@@ -34,9 +34,8 @@ Provisional because he said "I don't know actually". The discriminating check is
 
 ## Gate and owner
 
-- **Private now:** a preview of the masthead and you-are-here map on the essay and guide, in the diorama's own build, delivered to Garden privately.
-- **Release:** any public rename is a release (his recorded yes, through the valve and the truth machine).
-- **Owner:** the diorama site lane builds it, and the coordinator reviews.
+- **Private now:** a preview of the masthead and you-are-here map on the essay and guide, in the diorama's own build, shared privately first.
+- **Release:** any public rename waits for his recorded yes and a fact check.
 - **Layout for the preview (2026-12-01 ~20:30Z):** follow STRUCTURES.md in this folder. The front door is the map of maps as one still picture: three regions, each with one line and one route, and a legend carrying the one question. Behind each region is a single road. The you-are-here pin goes on every page.
 
 ## Record (for agents)
@@ -63,7 +62,7 @@ Record (not for his reply): 5.168 is the floor; the fewest whole questions for o
 
 ### Two layers of the Spencer limit (2026-12-01 about 21:10Z)
 
-His Codex chat (screenshot, "Define the Spencer limit") proposed: the minimum human attention needed to turn an intention into a verified outcome at fidelity D, reliability 1 − ε and deadline T, given knowledge K and resources B: S(D, ε, T | K, B) = inf over processes π of E[A_π], subject to Pr[d(I, O_π) ≤ D and τ_π ≤ T] ≥ 1 − ε.
+A second model (Codex; screenshot, "Define the Spencer limit") proposed: the minimum human attention needed to turn an intention into a verified outcome at fidelity D, reliability 1 − ε and deadline T, given knowledge K and resources B: S(D, ε, T | K, B) = inf over processes π of E[A_π], subject to Pr[d(I, O_π) ≤ D and τ_π ≤ T] ≥ 1 − ε.
 
 Bridge: the two agree and nest. His 5.17 is the expression term of that definition at its strictest. Saying what you mean costs at least R(D | K) bits (rate-distortion given shared knowledge); at exact fidelity, D = 0, that is H(I | K), the fewest yes/no questions. So E[A_π] ≥ R(D | K) whatever else the process does; checking and correcting only add to it. Layer 1, the Spencer limit: H(I | K), measured on the map now (5.17). Layer 2, the realization limit: the Codex inf, which needs A in one unit (bits of his attention, or seconds at a measured bits-per-second) and the dominoes instrument (actuated-dominoes SPEC D8) to measure E[A] per ask.
 

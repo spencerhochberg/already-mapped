@@ -8,7 +8,7 @@ Same input -> same bytes. Nothing here publishes, posts or sends anything.
 Source talks (GBrain, private): projects/spencer/talks/2026-11-22-0622-error-correcting-meaning,
 -0708-snow-globes, -0736-flowers-for-the-weird, -0757-annealing-tech-deck-mario,
 -0813-intention-is-all-you-need; specs 2026-11-22-raptor-production-team, -raptor-integration-gate;
-his 8:56 AM PT dictation (Spencer Fleet thread cmsg_017YmpjQybQ7r8FAocKBcRiqBs4Ag8qVpgKor8LPdsJ62c).
+his 8:56 AM PT dictation.
 Credits marked (recall) were not checked against a primary source in this pass.
 """
 import hashlib, html, json, math, os, sys
