@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """A hand-set prime net for any number of digits (2026-11-30). No training anywhere in this file.
-Spencer, 2026-11-30: "run the recount above 10,000 ... instead of doing incremental steps, do like the Shannon limit".
 
 net(D, B): n is read as D one-hot decimal digits. For every m from 2 to B-1:
   wire_m   the Horner AND-gate residue chain of crafted97.py (same W1x, W1y, W2), read over D digits; 1 when m divides n

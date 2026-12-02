@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """The whole prime test below 10,000 as a net with hand-set weights. No training anywhere in this file.
-Spencer, 2026-11-30, lever 1: "extend the hand-set network to every prime up to 97".
 
 Every composite n < 10000 has a prime factor <= 97 (it has one <= sqrt(n) < 100), so 25 divisibility wires and a
 small-prime detector decide primality on the whole range.

@@ -30,6 +30,6 @@ job() {   # job NAME LOG ROOM_MIB -- command...
   echo "$(date +%H:%M) $name gave up after 6 tries" >> chain27.log; return 9
 }
 until grep -q "all done\|gave up" chain25.log 2>/dev/null; do sleep 30; done
-# Wire to weights, PILOT ONLY (Spencer 20:45Z: no long run): 50 steps, 96 test questions, a few minutes on the card. The full run is not queued.
+# Wire to weights, PILOT ONLY: 50 steps, 96 test questions, a few minutes on the card. The full run is not queued.
 W2W_SMOKE=1 W2W_STEPS=50 W2W_EVAL_EVERY=25 job w2w-pilot w2w-pilot.log 11000 -- $PY w2w.py Qwen/Qwen2.5-7B state-qwen-s0.pt w2w-pilot.json 22
 echo "all done" >> chain27.log

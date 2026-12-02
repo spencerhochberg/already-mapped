@@ -1,6 +1,6 @@
 # Sources
 
-Every file in this repository and where it came from. Source repository: project-garden (private), commit `c626f427ee0b` (`c626f427ee0b7fa88bb7b588e86ef9bae00c8107`), 2026-12-01. Copied files are byte-identical to the source unless the Changed column says otherwise.
+Every file in this repository and where it came from. Copied 2026-12-01 from the author's working repository. Copied files are byte-identical to the source unless the Changed column says otherwise.
 
 ## Written for this repository
 
@@ -10,7 +10,6 @@ Every file in this repository and where it came from. Source repository: project
 | `map.png` | headless Playwright render of plan/index.html (1400x900 at 2x, dark) |
 | `map/spencer_limit.py` | written for this repo: H, L, log2 N, L/H from map/idea-topology.json |
 | `map/test_spencer_limit.py` | written for this repo: asserts the numbers to 3 decimals |
-| `ground/FILMS.md` | written for this repo: film titles, private until release |
 | `SOURCES.md` | this file |
 
 ## Copied
@@ -20,13 +19,11 @@ Every file in this repository and where it came from. Source repository: project
 | `clean/ALREADY-MAPPED.md` | `docs/ideas/20261201-already-already-clean/ALREADY-MAPPED.md` |  |
 | `clean/STRUCTURES.md` | `docs/ideas/20261201-already-already-clean/STRUCTURES.md` |  |
 | `clean/TURN-AROUND.md` | `docs/ideas/20261201-already-already-clean/TURN-AROUND.md` |  |
-| `clean/WORDS.md` | `docs/ideas/20261201-already-already-clean/WORDS.md` |  |
 | `ground/STORY.md` | `docs/ideas/20261201-story-topology/STORY.md` |  |
 | `ground/wire-test/FINDINGS.md` | `prototypes/map-and-light/wire-test/FINDINGS.md` |  |
 | `ground/wire-test/LIMIT.json` | `prototypes/map-and-light/wire-test/LIMIT.json` |  |
 | `ground/wire-test/NOTEBOOK` | `prototypes/map-and-light/wire-test/NOTEBOOK` | sources line generalized (host removed) |
 | `ground/wire-test/README.md` | `prototypes/map-and-light/wire-test/README.md` |  |
-| `ground/wire-test/WORDS.md` | `prototypes/map-and-light/wire-test/WORDS.md` |  |
 | `ground/wire-test/after_count.py` | `prototypes/map-and-light/wire-test/after_count.py` |  |
 | `ground/wire-test/build_rows.py` | `prototypes/map-and-light/wire-test/build_rows.py` |  |
 | `ground/wire-test/chain12.sh` | `prototypes/map-and-light/wire-test/chain12.sh` |  |
@@ -119,8 +116,6 @@ Every file in this repository and where it came from. Source repository: project
 | `plan/build.py` | `docs/ideas/20261201-already-already-clean/plan/build.py` | input paths changed for this layout (DATA = map/idea-topology.json, PLAN_MD beside build.py); output identical |
 | `plan/index.html` | `docs/ideas/20261201-already-already-clean/plan/index.html` |  |
 | `specs/actuated-dominoes/SPEC.md` | `docs/ideas/20261201-actuated-dominoes/SPEC.md` |  |
-| `specs/relearning/DEMO-LIMIT.md` | `docs/ideas/20261201-relearning/DEMO-LIMIT.md` |  |
-| `specs/relearning/WORDS.md` | `docs/ideas/20261201-relearning/WORDS.md` |  |
 | `specs/spencer-loop-raptor/OBJECT-PERMANENCE.md` | `docs/ideas/20261201-spencer-loop-raptor/OBJECT-PERMANENCE.md` |  |
 | `specs/spencer-loop-raptor/SPEC.md` | `docs/ideas/20261201-spencer-loop-raptor/SPEC.md` | one line: build-lane pool name generalized |
 

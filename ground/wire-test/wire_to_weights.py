@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Wire to weights (2026-12-01). Does the correction move into the weights?
 
-Spencer, 20:40Z (relayed): "build that asap. already mapped. always true." Brief: docs/ideas/20261201-relearning/DEMO-LIMIT.md.
 
   wire_to_weights.py <hf-model-id> <state.pt> <out.json> [layer]        on the GPU host
 

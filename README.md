@@ -42,11 +42,11 @@ Also here: [plan/](plan/) (the plan being implemented, and the page that draws t
 
 | | Questions to any idea, on average |
 |---|---|
-| H, the Spencer limit (entropy of the idea weights; no index, menu or search can average fewer) | 5.168 |
+| H, the Spencer limit (entropy of the idea weights; no way of finding an idea by yes/no questions can average fewer) | 5.168 |
 | L, the map's tree (Huffman 1952; always within one question of H) | 5.222 |
 | A flat list (log₂ 38, every idea equal) | 5.248 |
 
-Weight per idea = 1 + how many of the four audience reading routes include it. That is a provisional demand proxy until real visit data exists, so today's weights are nearly flat and the tree beats a flat list by only a little. The gap grows once readers show which ideas they want.
+Weight per idea = 1 + how many of the four audience reading routes include it. That is a provisional demand proxy until real visit data exists, so today's weights are nearly flat and the tree beats a flat list by only a little. With uneven weights the tree can beat a flat list by more.
 
 ## How to check the numbers
 

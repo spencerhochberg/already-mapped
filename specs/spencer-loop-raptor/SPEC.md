@@ -64,7 +64,7 @@ A fix is done when its gauge moves.
 
 ## 7. Cut over through owners (no second system)
 
-- Ledger: extend ~/.claude-garden/intents (the intent ledger the hook already writes) with the transition table and refusals. No new store.
+- Ledger: extend the intent ledger the hook already writes with the transition table and refusals. No new store.
 - READY lines: limit.py ready, the truth machine and test gates append the line when they pass (one shared helper).
 - Replays: door.py (foothold), the baking board writer, card_intake.py (rope reads CLOSED).
 - Build lane: the idle Codex pool via its lead seat, under the earned-autonomy ladder (docs/ideas/20261201-earned-autonomy/DESIGN.md); the coordinator reviews.
