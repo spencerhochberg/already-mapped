@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Already Mapped</title>
+<meta name="description" content="38 ideas by Spencer Hochberg on one binary tree: any of them in about five yes/no questions. The map, the limit, the trail and the measured wire test.">
+<meta name="author" content="Spencer Hochberg">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Already Mapped">
+<meta property="og:description" content="Any of 38 ideas in about five yes/no questions. By Spencer Hochberg.">
+<meta property="og:url" content="https://already-mapped.spencerhochberg.com/">
+<meta property="og:image" content="https://already-mapped.spencerhochberg.com/images/map.png">
+<meta name="garden-transport" content="none: a map and three instruments, nothing plays on a timeline">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080c'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23efe9dc' stroke-opacity='.35'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='none' stroke='%23efe9dc' stroke-opacity='.35'/%3E%3Cpath d='M16 16 L21 11 L25 13' stroke='%23ffb54a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='13' r='2.6' fill='%23ffb54a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07080c; --bg2:#0d0f16; --panel:#11131c; --line:#262935; --line2:#3a3e4d;
+  --ink:#efe9dc; --dim:#a8a296; --faint:#6f6b63;
+  --amber:#ffb54a; --purple:#9b7bff; --purple2:#c4b2ff; --ember:#ff6a3d;
+  --green:#2fbf71; --blue:#3d8bfd;
+  --f13:13px; --f15:15px; --f17:17px; --f22:22px; --f30:30px; --f48:48px;
+  --sans: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  --serif: Charter, "Iowan Old Style", "Sitka Text", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);font:400 var(--f17)/1.55 var(--sans);overflow-x:hidden}
+a{color:var(--purple2);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.read{max-width:680px}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em;margin:0}
+h1{font-size:var(--f48);line-height:1.05}
+h2{font-size:var(--f30);line-height:1.15;margin-bottom:10px}
+h3{font-size:var(--f22);line-height:1.25;margin:28px 0 8px}
+p{margin:0 0 14px}
+.dim{color:var(--dim)} .faint{color:var(--faint)}
+.mono{font-family:var(--mono)}
+.label{font-size:var(--f13);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.pump{font-size:var(--f17);color:var(--dim);max-width:620px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.honest{font-size:var(--f13);color:var(--faint);margin-top:10px;max-width:760px}
+.honest b{color:var(--dim);font-weight:600}
+
+/* hero */
+.hero{padding-top:22px;padding-bottom:30px;border-top:0}
+.hero-grid{display:grid;grid-template-columns:minmax(300px,400px) 1fr;grid-template-areas:"head tree" "panel tree" "nums tree" ". tree";grid-template-rows:auto auto auto 1fr;column-gap:28px;align-items:start}
+.g-head{grid-area:head}.g-panel{grid-area:panel}.g-nums{grid-area:nums}.treebox{grid-area:tree}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;font-size:var(--f13);color:var(--dim)}
+.top a{color:var(--dim)}
+.tag{font-size:var(--f22);line-height:1.3;color:var(--ink);margin:10px 0 6px}
+.step{color:var(--amber);font-size:var(--f15);margin:4px 0 18px}
+.nums{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin:14px 0 18px}
+.nums .v{font:600 var(--f22)/1.2 var(--mono);color:var(--ink)}
+.nums .v.h{color:var(--amber)}
+.nums .k{font-size:var(--f13);color:var(--dim);line-height:1.35}
+.treebox{position:relative;width:100%;aspect-ratio:1/1;max-height:min(92vh,900px)}
+.treebox svg{width:100%;height:100%;display:block;touch-action:manipulation}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{font:600 var(--f13)/1 var(--mono);padding:6px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--dim);background:var(--bg2)}
+.chip.on{border-color:var(--amber);color:var(--amber)}
+.ptitle{font-size:var(--f17);font-weight:600;line-height:1.3;margin:0 0 4px}
+.ptitle .mono{color:var(--amber);margin-right:6px}
+.pill{font-size:var(--f13);color:var(--dim);margin-bottom:8px}
+.claim{font-size:var(--f15);line-height:1.5;margin:0 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--line2);background:var(--bg2);border-radius:999px;padding:7px 12px;font-size:var(--f13);cursor:pointer;line-height:1.3;text-align:left}
+.btn:hover{border-color:var(--purple)}
+.btn.bit{border-color:rgba(255,181,74,.55)}
+.btn.bit b{font-family:var(--mono);color:var(--amber);margin-right:4px}
+.btn.home{border-color:var(--purple);color:var(--purple2)}
+details.more{margin-top:8px;font-size:var(--f13);color:var(--dim)}
+details.more summary{cursor:pointer;color:var(--purple2)}
+details.more ul{margin:6px 0 0;padding-left:18px}
+details.more li{margin:3px 0}
+
+/* limit */
+.limit-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-top:18px}
+.bars{display:grid;gap:14px}
+.bar .bl{display:flex;justify-content:space-between;gap:10px;font-size:var(--f13);color:var(--dim);margin-bottom:5px}
+.bar .bl b{color:var(--ink);font-weight:600}
+.bar .bv{font:600 var(--f17)/1 var(--mono);color:var(--ink)}
+.track{position:relative;height:16px;border-radius:4px;background:var(--bg2);border:1px solid var(--line)}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;transition:width .25s ease}
+.fill.h{background:var(--amber)} .fill.l{background:var(--purple)} .fill.f{background:var(--line2)}
+.axis{display:flex;justify-content:space-between;font:var(--f13) var(--mono);color:var(--faint);margin-top:4px}
+.slider{margin:22px 0 6px}
+.slider label{display:flex;justify-content:space-between;gap:12px;font-size:var(--f13);color:var(--dim);margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--purple);height:28px}
+.ticks{position:relative;height:18px;font-size:var(--f13);color:var(--faint)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.minitree{aspect-ratio:1/1;width:100%;max-width:440px;margin:0 auto}
+.minitree svg{width:100%;height:100%;display:block}
+.readout{font-size:var(--f15);color:var(--dim);margin-top:12px;min-height:3em}
+.readout b{color:var(--ink)}
+
+/* trail */
+.trailbox{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a0c12}
+.trailbox svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:var(--f13);color:var(--dim);margin:12px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.mk{display:inline-block;width:12px;height:12px;flex:none}
+.mk.green{border-radius:50%;background:var(--green)}
+.mk.blue{background:var(--blue)}
+.mk.black{border:2px solid var(--ink);transform:rotate(45deg) scale(.82)}
+.mk.dbl{width:22px;height:12px;background:
+  linear-gradient(var(--bg),var(--bg)) padding-box;position:relative}
+.mk.dbl::before,.mk.dbl::after{content:"";position:absolute;top:0;width:10px;height:10px;border:2px solid var(--ink);transform:rotate(45deg) scale(.82)}
+.mk.dbl::before{left:-1px} .mk.dbl::after{left:9px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.lift h4{margin:0 0 8px;font-size:var(--f15);font-weight:600;padding-top:8px;border-top:3px solid var(--c)}
+.lift h4 small{display:block;color:var(--dim);font-weight:400;font-size:var(--f13)}
+.run{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-radius:6px;padding:5px 6px;margin:0 -6px;cursor:pointer;font-size:var(--f13);text-align:left;line-height:1.35}
+.run:hover{background:var(--bg2)}
+.run.on{background:rgba(255,181,74,.12);color:var(--amber)}
+.run .t{flex:1}
+.run .c{font-family:var(--mono);color:var(--faint)}
+.trailpanel{margin-top:14px}
+
+/* wire */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+.field h4{margin:0 0 4px;font-size:var(--f15);font-weight:600}
+.field .sub{font-size:var(--f13);color:var(--dim);margin-bottom:8px;min-height:2.6em}
+.field canvas{width:100%;display:block;border-radius:8px;background:var(--bg2);border:1px solid var(--line)}
+.count{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.count .n{font:600 var(--f30)/1 var(--mono)}
+.count .n.good{color:var(--amber)} .count .n.bad{color:var(--ember)}
+.count .of{font-size:var(--f13);color:var(--dim)}
+.headline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat .n{font:600 var(--f22)/1.1 var(--mono)}
+.stat .k{font-size:var(--f13);color:var(--dim);margin-top:4px;line-height:1.35}
+
+/* sizes */
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.size{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.size .label{color:var(--amber)}
+.size h3{margin:6px 0 6px;font-size:var(--f17)}
+.size p{font-size:var(--f15);color:var(--dim);margin:0 0 8px}
+.size a{font-size:var(--f13)}
+
+/* essay */
+.depth{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;margin:8px 0 22px;gap:2px}
+.depth button{background:none;border:0;border-radius:999px;padding:6px 14px;font-size:var(--f13);cursor:pointer;color:var(--dim)}
+.depth button[aria-pressed=true]{background:var(--purple);color:#0b0a10;font-weight:600}
+.essay{font-family:var(--serif);font-size:19px;line-height:1.65}
+.essay h3{font-family:var(--sans)}
+.essay blockquote{margin:16px 0;padding:2px 0 2px 16px;border-left:3px solid var(--amber);color:var(--ink)}
+.essay blockquote p{margin:0 0 6px}
+.essay .math{font-family:var(--mono);font-size:var(--f15);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0 16px;overflow-x:auto;line-height:1.6;white-space:pre}
+.essay .note{font-family:var(--sans);font-size:var(--f15);color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0}
+.essay table{border-collapse:collapse;font-family:var(--sans);font-size:var(--f15);margin:10px 0 18px;width:100%}
+.essay td,.essay th{border-top:1px solid var(--line);padding:8px 8px 8px 0;text-align:left;vertical-align:top}
+.essay th{font-weight:600;color:var(--dim);font-size:var(--f13)}
+[data-depth]{display:none}
+.d-summary [data-depth~=summary],.d-trimmed [data-depth~=trimmed],.d-full [data-depth~=full]{display:block}
+.d-summary tr[data-depth~=summary],.d-trimmed tr[data-depth~=trimmed],.d-full tr[data-depth~=full]{display:table-row}
+.also{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.also a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.also a:hover{border-color:var(--purple)}
+.also a span{display:block;font-size:var(--f13);color:var(--dim);margin-top:2px}
+
+/* credits */
+.credits{columns:2;column-gap:32px;font-size:var(--f15);color:var(--dim);padding-left:18px;margin:12px 0 0}
+.credits li{break-inside:avoid;margin:0 0 8px}
+.credits b{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:var(--f13);color:var(--dim)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.films{font-size:var(--f15);color:var(--dim);font-style:italic;margin-top:18px}
+
+/* svg */
+.ring{fill:none;stroke:var(--line);stroke-width:1}
+.edge{stroke:#4a5470;stroke-width:1.4;fill:none}
+.edge.lit{stroke:var(--amber);stroke-width:3.4}
+.node{cursor:pointer}
+.node .dot{fill:#c9d3e6;transition:fill .2s}
+.node.inner .dot{fill:#0d0f16;stroke:#7b88a8;stroke-width:1.4}
+.node.lit .dot{fill:var(--amber);stroke:var(--amber)}
+.node.sel .dot{fill:var(--amber);stroke:#fff;stroke-width:2}
+.node .hit{fill:transparent}
+.lbl{fill:var(--dim);font-family:var(--sans);cursor:pointer}
+.lbl.lit{fill:var(--amber);font-weight:600}
+.bitbg{fill:var(--bg)}
+.bittx{fill:var(--amber);font-family:var(--mono);font-weight:700;text-anchor:middle;dominant-baseline:central}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"head" "tree" "panel" "nums";grid-template-rows:auto;row-gap:12px}
+  .limit-grid{grid-template-columns:1fr}
+  .board{grid-template-columns:repeat(2,1fr)}
+  .headline{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  :root{--f48:38px;--f30:25px;--f22:19px}
+  section{padding:40px 0}
+  .sizes,.fields,.also{grid-template-columns:1fr}
+  .board{grid-template-columns:1fr}
+  .credits{columns:1}
+  .essay{font-size:18px}
+  .essay .math{font-size:var(--f13)}
+  .treebox{max-height:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap hero" id="top">
+  <div class="top"><span>Spencer Hochberg</span><a href="https://github.com/spencerhochberg/already-mapped">GitHub</a></div>
+  <div class="hero-grid">
+    <div class="g-head">
+      <h1>Already Mapped</h1>
+      <p class="tag">Any of 38 ideas in about five yes/no questions.</p>
+      <p class="step">Tap any dot: its questions light up from the center out.</p>
+    </div>
+      <div class="panel g-panel" id="panel" aria-live="polite">
+        <div class="label">where you are</div>
+        <div class="chips" id="chips"></div>
+        <p class="ptitle" id="ptitle"></p>
+        <div class="pill" id="ppill"></div>
+        <p class="claim" id="pclaim"></p>
+        <div id="pmore"></div>
+        <div class="btns" id="pbtns"></div>
+      </div>
+      <div class="nums g-nums" id="nums" aria-label="Computed in this page from data/ideas.json">
+        <span class="v h" id="nH">5.168</span><span class="k">H, the Spencer limit: no way of asking yes/no questions can average fewer</span>
+        <span class="v" id="nL">5.222</span><span class="k">L, this tree (Huffman 1952): always within one question of H</span>
+        <span class="v" id="nF">5.248</span><span class="k">a flat list: log₂ 38, every idea equal</span>
+      </div>
+    <div class="treebox" id="tree" role="group" aria-label="The map: 38 ideas on a binary tree. Each ring out from the center is one yes/no question."></div>
+  </div>
+  <p class="honest"><b>Computed, not typed.</b> The tree, the addresses and the three numbers are built in your browser from <a href="data/ideas.json">data/ideas.json</a>, a reader copy of <a href="https://github.com/spencerhochberg/already-mapped/blob/main/map/idea-topology.json">map/idea-topology.json</a>, with the same math as <a href="https://github.com/spencerhochberg/already-mapped/blob/main/map/spencer_limit.py">map/spencer_limit.py</a>. Dot size is weight: 1 + how many of the four reading routes include the idea, a provisional stand-in for demand until real visit data exists.</p>
+</header>
+
+<main>
+<section id="idea">
+  <div class="wrap">
+    <div class="label">One idea</div>
+    <h2 class="read">A system can get better at what it does. It only finds out whether that is what you meant when a check enters at the place where it decides.</h2>
+    <p class="pump">The same mechanism, built three times at three sizes. Learn it once at the cell; recognize it at the harness and at the person.</p>
+    <div class="sizes">
+      <div class="size"><div class="label">The cell</div><h3>A proved rule, wired into the place a model answers</h3><p>Two models shared 1,172 wrong answers on “is n prime” (of 11,994). Wired in: 28. The same rule in a random place: 1,127.</p><a href="#wire">The wire test, below</a></div>
+      <div class="size"><div class="label">The harness</div><h3>A record of every step, so anyone can check what happened</h3><p>Each idea, test and file traces back to its source; the numbers on this page rerun from one script.</p><a href="https://github.com/spencerhochberg/already-mapped/blob/main/SOURCES.md">SOURCES.md</a></div>
+      <div class="size"><div class="label">The person</div><h3>Your one bit, entering where the next cut is made</h3><p>Two edits of a trick are both fine picks; his third choice names what both missed, and the next cut lands the way he meant.</p><a href="https://github.com/spencerhochberg/already-mapped/blob/main/ground/STORY.md">ground/STORY.md</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="limit">
+  <div class="wrap">
+    <div class="label">Feel the limit</div>
+    <h2>Make some ideas far more wanted, and the floor drops.</h2>
+    <p class="pump">Slide right and demand piles onto the ideas the routes already favor. The tree rebuilds: wanted ideas move toward the center. The flat list cannot move.</p>
+    <div class="limit-grid">
+      <div>
+        <div class="bars">
+          <div class="bar"><div class="bl"><span><b>H</b>, the limit (entropy of the weights)</span><span class="bv" id="bH"></span></div><div class="track"><div class="fill h" id="fH"></div></div></div>
+          <div class="bar"><div class="bl"><span><b>L</b>, the tree's average questions</span><span class="bv" id="bL"></span></div><div class="track"><div class="fill l" id="fL"></div></div></div>
+          <div class="bar"><div class="bl"><span><b>Flat list</b>, log₂ 38</span><span class="bv" id="bF"></span></div><div class="track"><div class="fill f" id="fF"></div></div></div>
+          <div class="axis"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 questions</span></div>
+        </div>
+        <div class="slider">
+          <label for="skew"><span>How uneven demand is</span><span class="mono" id="skewv"></span></label>
+          <input type="range" id="skew" min="0" max="4" step="0.05" value="1" aria-describedby="skewnote">
+          <div class="ticks"><span style="left:0%;transform:none">all equal</span><span style="left:25%">today’s weights</span><span style="left:100%;transform:translateX(-100%)">very uneven</span></div>
+        </div>
+        <p class="readout" id="readout"></p>
+        <p class="honest" id="skewnote"><b>Real algorithm, illustrated demand.</b> Weight = (1 + routes)<sup>s</sup>; s = 1 is today’s map. Entropy (Shannon 1948) and Huffman’s tree (1952) are recomputed on every move. Any tree that asks yes/no questions satisfies H ≤ L, and Huffman’s satisfies L &lt; H + 1.</p>
+      </div>
+      <div class="minitree" id="mini" aria-label="The same 38 ideas, rebuilt as a Huffman tree for the weights you chose"></div>
+    </div>
+  </div>
+</section>
+
+<section id="trail">
+  <div class="wrap">
+    <div class="label">The trail map</div>
+    <h2>The same 38 ideas, as a ski resort.</h2>
+    <p class="pump">Know the shape before you go. Each run is rated by how many other ideas you need first; start on the greens. Nothing here is hard: even a double black, you can slide down on your butt.</p>
+    <div class="trailbox" id="trailsvg" aria-label="Trail map: a base lodge, four lifts and 37 runs, and a gondola through the three sizes"></div>
+    <div class="legend"><span><i class="mk green"></i>green: 0 first</span><span><i class="mk blue"></i>blue: 1 to 2</span><span><i class="mk black"></i>black: 3 to 7</span><span><i class="mk dbl"></i>double black: 8 or more</span><span class="faint">Gold line: the gondola, one mechanism at three heights</span></div>
+    <div class="panel trailpanel" id="tpanel" aria-live="polite"></div>
+    <div class="board" id="board"></div>
+    <p class="honest"><b>Computed from recorded links.</b> Climb is every idea reachable through a run’s parent and cross-links in the map file, minus the base lodge and the four lifts; it matches <a href="https://github.com/spencerhochberg/already-mapped/blob/main/map/trail.json">map/trail.json</a>. The links were recorded from his talks and are provisional, so a changed link changes a rating. Picking a run here picks the same idea on the map above.</p>
+  </div>
+</section>
+
+<section id="wire">
+  <div class="wrap">
+    <div class="label">The ground: the wire test</div>
+    <h2>1,172 shared mistakes. Where the rule goes is the whole difference.</h2>
+    <p class="pump">Two language models, trained separately, got 1,172 of the same “is n prime” questions wrong. A proof checker wrote the rule as network weights. Grow it one prime at a time and watch both places.</p>
+    <div class="slider">
+      <label for="grow"><span>Rule size: checks for primes up to <b class="mono" id="growp"></b></span><span class="mono" id="grown"></span></label>
+      <input type="range" id="grow" min="0" max="33" step="1" value="33">
+    </div>
+    <div class="fields">
+      <div class="field"><h4>Written in, at the answer</h4><div class="sub">The proved rule placed where each model decides.</div><canvas id="cIn" height="300" aria-label="Shared wrong answers left when the rule is written in at the answer"></canvas><div class="count"><span class="n good" id="kIn"></span><span class="of">of 1,172 shared mistakes left</span></div></div>
+      <div class="field"><h4>The same rule, in a random place</h4><div class="sub">Same weights, written into a random part of the same layer.</div><canvas id="cRand" height="300" aria-label="Shared wrong answers left when the same rule is written in a random place"></canvas><div class="count"><span class="n bad" id="kRand"></span><span class="of">of 1,172 shared mistakes left</span></div></div>
+    </div>
+    <div class="headline" id="headline"></div>
+    <p class="honest"><b>Measured counts, drawn dots.</b> Every count comes from the result files, read by this page: <a href="https://github.com/spencerhochberg/already-mapped/blob/main/ground/wire-test/results-all-recount.json">results-all-recount.json</a> (the rule grown in 34 sizes; the full rule leaves 29 and 1,128) and <a href="https://github.com/spencerhochberg/already-mapped/blob/main/ground/wire-test/results-compiled-write.json">results-compiled-write.json</a> (the Lean-compiled rule wired into each model in one pass: 28 and 1,127). One dot is one shared mistake; which dot goes dark is drawn in a fixed order, not per number. Models: Qwen2.5-7B and Falcon3-7B-Base, base models, one prompt, held-out numbers checked against trial division.</p>
+    <p class="honest"><b>Not proved, and said wherever these rows are shown.</b> The reading of the model’s digits is fitted; Lean’s writing of the weight file and the floating-point run are tested, not proved; that the rule matches its English name is by reading. Placed last, an ordinary tool result is at least as accurate as the wire, so the claim is about where a correction enters, not that it beats tool calling. <a href="https://github.com/spencerhochberg/already-mapped/blob/main/ground/wire-test/FINDINGS.md">FINDINGS.md</a> has every row and its check.</p>
+    <p class="films">The films are coming.</p>
+  </div>
+</section>
+
+<section id="essay">
+  <div class="wrap read">
+    <div class="label">Already Clean, the essay</div>
+    <h2>Already Mapped</h2>
+    <div class="depth" role="group" aria-label="Reading depth">
+      <button type="button" data-d="summary" aria-pressed="false">Summary</button>
+      <button type="button" data-d="trimmed" aria-pressed="true">Trimmed</button>
+      <button type="button" data-d="full" aria-pressed="false">Full</button>
+    </div>
+    <div class="essay d-trimmed" id="essaybody">
+      <div data-depth="summary trimmed full">
+        <p><b>Already mapped. Always true.</b> The map, plus the proof that it holds.</p>
+        <p>Where the ground is new, nobody can have the map beforehand. You make it by staring at the ground, and you find yourself on it while you make it.</p>
+        <p>The Spencer limit is the fewest yes/no questions, on average, that any questioner needs to reach what someone means. For this map of 38 ideas it is 5.17.</p>
+      </div>
+
+      <div data-depth="trimmed full">
+        <h3>A map of maps</h3>
+        <blockquote><p>“This is a map of maps. There’s maps all the way down.”</p></blockquote>
+        <blockquote><p>“It’s like I made a map because I stare at the ground so hard. That’s why I was able to explore.”</p></blockquote>
+        <blockquote><p>“Everyone else was like, you have to know where you’re going. I’m like, where we’re going, we actually can’t even have maps ... We don’t even agree about what map means.”</p></blockquote>
+        <p>The project has one piece for each direction, and one for the ground between them. The split is provisional: in his words, “I don’t know actually.”</p>
+        <table>
+          <tr><th>Part</th><th>Direction</th><th>What it is</th></tr>
+          <tr><td><b>Already Clean</b></td><td>top down</td><td>the essay: the claim stated whole</td></tr>
+          <tr><td><b>The map</b></td><td>bottom up</td><td>the field guide: 38 ideas, each with its address, and the math of the limit</td></tr>
+          <tr><td><b>The ground</b></td><td>in the world</td><td>the films and the measured tests</td></tr>
+        </table>
+      </div>
+
+      <div data-depth="full">
+        <blockquote><p>“Already Mapped is so good. I didn’t even think about the ... many uses of map.”</p></blockquote>
+        <blockquote><p>“I also can’t store street maps in my head ... Maybe that’s why I think about maps so much.”</p></blockquote>
+        <blockquote><p>“My project is one thing and it’s called Already Mapped. And it contains within it Already Clean. And that’s just one part.”</p></blockquote>
+        <p>The nearest family is Korzybski’s “the map is not the territory” (1933): a map is useful because it leaves things out. His version goes further. Where the ground is new, nobody can hold the map in advance, so exploring is mapping. Robotics calls this SLAM, simultaneous localization and mapping: you build the map and find yourself on it at the same time. That mapping holds for “I made a map because I stare at the ground”; it does not stretch to the claim about whether people agree.</p>
+      </div>
+
+      <div data-depth="trimmed full">
+        <h3>You are here, and you can always go home</h3>
+        <blockquote><p>“While you’re navigating in the map, you need to be able to have some sense of where you are in the map, because that’s the point of maps ... We present you with a binary choice, but also an out. And that out can be go back home, or just go anywhere, teleport.”</p></blockquote>
+        <p>That is how the map at the top of this page works. Every step offers the yes/no choice, plus Home (one tap back to the center) and teleport (tap any dot).</p>
+      </div>
+
+      <div data-depth="full">
+        <p>A you-are-here marker is the wayfinding convention Levine studied in 1982: a map works when it is aligned with the reader. On a page the equivalent is the lit path plus the address.</p>
+      </div>
+
+      <div data-depth="trimmed full">
+        <h3>The Spencer limit</h3>
+        <blockquote><p>“There’s the Shannon limit. And then I feel like just to complete the pattern, I have to say there’s the Spencer limit ... Fewest yes or no questions to get to any idea on average.”</p></blockquote>
+        <p>Formally: let I be a finite set of intentions and p(i) the chance a person means i. Every way of finding i by yes/no questions is a binary prefix code, so its average number of questions is at least the entropy (Kraft; Shannon’s source coding theorem):</p>
+        <div class="math">E[questions] ≥ H(I) = −Σ p(i) log₂ p(i)
+Spencer limit   S(I) = H(I)
+shared context  H(I | C) ≤ H(I)</div>
+        <p>A map you already share lowers the limit. That is what “already mapped” means. For this map, S = 5.168; the tree at the top asks 5.222 on average, 0.05 above it.</p>
+      </div>
+
+      <div data-depth="full">
+        <div class="note">5.168 is a floor. Finding one idea at a time in whole questions, the best possible is Huffman’s 5.222 (H ≤ L &lt; H + 1); 5.168 is reached only by asking about many intentions together. The weights are a provisional guess, so S moves with them. Nearest prior art: Shannon 1948, Huffman 1952, and twenty questions as entropy (Cover and Thomas, chapter 5).</div>
+        <h3>Two layers</h3>
+        <p>A broader definition asks for the least human attention needed to turn an intention into a verified outcome, at fidelity D, reliability 1 − ε and deadline T, given knowledge K and resources B:</p>
+        <div class="math">S(D, ε, T | K, B) = inf over π of E[A_π]
+subject to
+  Pr[ d(I, O_π) ≤ D and τ_π ≤ T ] ≥ 1 − ε</div>
+        <p>The two nest. Saying what you mean costs at least R(D | K) bits (rate-distortion given shared knowledge); at exact fidelity, D = 0, that is H(I | K), the fewest yes/no questions. Layer one, the Spencer limit, is measured on the map now (5.17). Layer two, the realization limit, needs attention in one unit and an instrument that measures it per request.</p>
+        <div class="note">Not a theorem yet: attention as written mixes kinds without a unit, and the checking term needs its own lower bound. Nearest prior art: rate-distortion (Shannon 1959), conditional entropy, communication complexity (Yao 1979).</div>
+        <h3>The name, and the index beside it</h3>
+        <blockquote><p>“You might think that if I know about the Shannon limit, then if I call this the Spencer limit, maybe it’s kind of egotistical. And I did consider that, but I also think it’s equally similar to Elon’s idiot index. So it’s kind of both.”</p></blockquote>
+        <p>The idiot index is a finished part’s cost over its raw materials’ cost. The pairing gives a ratio for free: questions actually spent ÷ the Spencer limit, how many times the floor a system costs. The map today: 5.22 ÷ 5.17 = 1.01.</p>
+        <h3>“It equals 1”</h3>
+        <blockquote><p>“I think the 1.01 ratio is kind of like the ultimate validation of the whole thing.”</p></blockquote>
+        <div class="note">Kept honest: 1.01 is guaranteed here by construction. Any Huffman tree lands within one question of the limit, and with near-flat weights over 38 ideas even a flat list scores 5.248 ÷ 5.168 = 1.015. It validates the tree’s construction, not the thesis. The ratio worth chasing is layer two: attention actually spent per request ÷ the limit, not yet measured.</div>
+      </div>
+    </div>
+
+    <h3>Also in the repository</h3>
+    <div class="also">
+      <a href="https://github.com/spencerhochberg/already-mapped/blob/main/clean/STRUCTURES.md">Structures<span>Five ways to present it, by who is looking: the atlas as the front door, a road behind every region.</span></a>
+      <a href="https://github.com/spencerhochberg/already-mapped/blob/main/ground/STORY.md">The story’s shape<span>One question carried, one mechanism shown twice, every claim on a measurement.</span></a>
+      <a href="https://github.com/spencerhochberg/already-mapped/blob/main/clean/TURN-AROUND.md">Turn Around<span>A reframe bit, still in the workshop.</span></a>
+      <a href="https://github.com/spencerhochberg/already-mapped/tree/main/plan">The plan<span>The plan being built, and the page that first drew the map.</span></a>
+      <a href="https://github.com/spencerhochberg/already-mapped/tree/main/specs">Specs<span>The build specs behind it.</span></a>
+      <a href="https://github.com/spencerhochberg/already-mapped/blob/main/ground/wire-test/README.md">The wire test notebook<span>Every run, its numbers and its limits.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="credits">
+  <div class="wrap">
+    <div class="label">Credits</div>
+    <h2>Standing on</h2>
+    <p class="pump">By Spencer Hochberg. Each idea on the map carries its own credits: tap a dot, then “credits”.</p>
+    <ul class="credits">
+      <li><b>Claude Shannon</b>, “A Mathematical Theory of Communication”, 1948: entropy and the source coding bound.</li>
+      <li><b>David Huffman</b>, “A Method for the Construction of Minimum-Redundancy Codes”, 1952: the tree.</li>
+      <li><b>Leon Kraft</b>, 1949: the inequality every prefix code obeys.</li>
+      <li><b>Thomas Cover and Joy Thomas</b>, <i>Elements of Information Theory</i>, chapter 5: twenty questions as entropy.</li>
+      <li><b>Claude Shannon</b>, 1959: rate-distortion. <b>Andrew Yao</b>, 1979: communication complexity.</li>
+      <li><b>Alfred Korzybski</b>, 1933: “the map is not the territory”.</li>
+      <li><b>Simultaneous localization and mapping</b> (SLAM), robotics.</li>
+      <li><b>Marvin Levine</b>, 1982: you-are-here maps.</li>
+      <li><b>Ben Shneiderman</b>, 1996: overview first, zoom and filter, then details on demand.</li>
+      <li><b>Nick Cammarata</b>, <i>Neural Networks Are Already Clean</i>: the interactive essay format.</li>
+      <li><b>Lean</b> and <b>Mathlib</b>: the proof checker that wrote and proved the rule.</li>
+      <li><b>Qwen2.5-7B</b> (Qwen team) and <b>Falcon3-7B-Base</b> (TII): the two models in the wire test.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>Already Mapped · by Spencer Hochberg</span>
+    <span><a href="https://github.com/spencerhochberg/already-mapped">github.com/spencerhochberg/already-mapped</a> · <a href="https://spencerhochberg.com">spencerhochberg.com</a></span>
+  </div>
+</footer>
+
+<script type="application/json" id="ideas-data">{"audiences":{"ai":"AI and tech","math":"Mathematicians","me":"Spencer first (intuition)","public":"The public"},"from":"map/idea-topology.json","kinds":{"borrowed":"mostly borrowed, credited","combo":"his combination of borrowed parts","move":"his new movement (a coinage or image with no close precedent found yet)"},"nodes":[{"borrowed":[["Vaswani et al., 2017, 'Attention Is All You Need'","the title shape he inverts"],["Norbert Wiener, Cybernetics, 1948 (recall)","closed-loop control toward a goal"],["Calculus: limits and monotone convergence","you approach without arriving"]],"claim":"You never finish the atom; you converge on your intention. Every pursuit shows the atom is not done yet, and that is the steady state, not a failure.","deps":["A","B","C","D"],"id":"R","kind":"combo","mine":"Treating intention (not attention) as the target signal of one closed loop that works for a person and for a society at once, with intuition as its ingredient and convergence, not completion, as the definition of done.","parent":null,"pillar":"R","title":"Intention Is All You Need"},{"borrowed":[["W. Brian Arthur, The Nature of Technology, 2009 (recall)","technologies are combinations of earlier technologies"],["Arthur Koestler, The Act of Creation, 1964 (recall)","bisociation: creation as joining two frames"]],"claim":"Ideas are atoms made of atoms. Understanding is seeing the parts, utilizing is combining them, creating is the rare new part.","deps":[],"id":"A","kind":"combo","mine":"The three verbs as one ladder, and the atom that is never finished but keeps getting wrapped into one bigger atom.","parent":"R","pillar":"A","title":"Understanding, Utilizing and Creating the Atomic Unit"},{"borrowed":[["Dan Heaton (per Spencer)","roll tricks as the spawn of a new area"],["The unicycling community's trick lineage","the crank flip as a new movement (who first landed it not checked)"]],"claim":"Most new unicycle tricks are new combinations of existing movements. Every so often someone makes a new movement and a whole area opens; the next generation sees it first.","deps":["A2"],"id":"A1","kind":"combo","mine":"His own lived case: Dan Heaton opened roll tricks, Spencer's generation combined them, the next generation called that an atom. Knowing from the inside what the start of a lineage feels like.","parent":"A","pillar":"A","title":"No New Tricks, Almost"},{"borrowed":[["Bernard of Chartres via Newton, 'shoulders of giants'","standing on prior work"],["Kirby Ferguson, Everything Is a Remix (recall)","copy, transform, combine"]],"claim":"Every connection he holds is his because he curated it, and almost none are his because they are other people's parts. Credit is the honest record of both.","deps":[],"id":"A2","kind":"combo","mine":"Foraging as a method: rediscover others' connections, stack them, and keep the provenance visible like trick credits.","parent":"A","pillar":"A","title":"All Mine and None Mine"},{"borrowed":[["Charles and Ray Eames, Powers of Ten, 1977","the camera that keeps scaling"],["'Turtles all the way down' (folk)","infinite nesting"]],"claim":"A snow globe is a format, not a thing: an anything-ball for one idea, nestable, giftable, and a vehicle of compression like a word. Everyone has one, mostly built by accident.","deps":["A2"],"id":"A3","kind":"move","mine":"The globe as the universal container, particles that resolve into globes up close, and empathy at scale by looking into others' globes from inside your own.","parent":"A","pillar":"A","title":"Snow Globes All the Way Down"},{"borrowed":[["Michael Crichton, 'Gell-Mann amnesia'","trusting the news outside your field"],["Word embeddings and latent space (recall)","meaning as geometry"]],"claim":"Each field's atoms are opaque to outsiders. Everyone feels this in their own field and cannot imagine it applying elsewhere. Words form a space where compression and teleportation apply.","deps":[],"id":"A4","kind":"combo","mine":"Naming language itself as a topological space mathematicians already know how to walk.","parent":"A","pillar":"A","title":"Opaque Atoms"},{"borrowed":[["K. Anders Ericsson, deliberate practice (recall)","time and feedback build skill"],["Simulated annealing","explore hot, settle cold"]],"claim":"Intention is built on intuition, intuition is built by exploring, and exploring improves with iteration rate and time spent.","deps":[],"id":"B","kind":"combo","mine":"The dependency chain itself: if intention is all you need, intuition is an ingredient, so the first audience is himself.","parent":"R","pillar":"B","title":"Intuition Before Intention"},{"borrowed":[["William Thurston, 'On Proof and Progress in Mathematics', 1994 (recall)","understanding over results"]],"claim":"Math is a trail. A trail is interesting for the trail, not its height above a far sea. Asking a mathematician what it is really about is asking a hiker their elevation.","deps":["A4"],"id":"B1","kind":"move","mine":"The trail picture, aimed at mathematicians; exploring is inventing, curating and discovering at once.","parent":"B","pillar":"B","title":"The Elevation Doesn't Matter"},{"borrowed":[["Alyssa Liu (public story; facts not checked this pass)","the example"],["Deci and Ryan, self-determination theory (recall)","intrinsic motivation"]],"claim":"Alyssa Liu models both extremes in one life: trained hard as a child, then freedom, then freedom as the superpower. Both work; the experience differs.","deps":[],"id":"B2","kind":"combo","mine":"Reading her story as a single proof-by-example that freedom plus early training beats either alone, and that she communicates it authentically.","parent":"B","pillar":"B","title":"Carrot and Stick in One Skater"},{"borrowed":[["Plato, the cave","shadows as partial views"],["Mitra and Pauly, Shadow Art, 2009","one volume, a different shadow per viewpoint (graft library)"]],"claim":"He sees by a headlamp, so he never sees his own shadows, and knows they exist. He cannot map the space for you; he can show you how to explore, and we add up to the same room.","deps":["A2"],"id":"B3","kind":"move","mine":"The headlamp twist: the explorer's own light is why the shadows are invisible to him, so teach the method, not the map.","parent":"B","pillar":"B","title":"The Headlamp Has No Shadows"},{"borrowed":[["Control theory and feedback","closed loops"],["Linux kernel maintainer model","the right to say no"]],"claim":"Convergence on intention needs a closed loop: inference proposes, deterministic code accepts or rejects, humans steer and only tap.","deps":[],"id":"C","kind":"combo","mine":"Raptor's rule as a general claim: put inference only where meaning must be read; everything else is plumbing you can prove.","parent":"R","pillar":"C","title":"Close the Loop"},{"borrowed":[["Warren Weaver, 1949, intro to Shannon's theory","levels A (technical), B (semantic), C (effect)"],["Marwick and boyd, 2011, context collapse","every frame reads at once"],["H. P. Grice, implicature","said vs meant"]],"claim":"Phones are portals with error correction on the bits, not the idea. Communication needs correction at the level of intended meaning.","deps":["A4"],"id":"C1","kind":"combo","mine":"Building the correction loop for Weaver's level B: carry the intent, check 'is this what you meant?', count repeats as the loss.","parent":"C","pillar":"C","title":"Error-Correcting Meaning"},{"borrowed":[["Marshall McLuhan, 'the medium is the message', 1964",""],["Levent Alpöge, remark.pdf (alpo.ge/remark.pdf)","four plain pages of narrative"],["'Always Clean' interactive post by Nick (author and URL not checked)","the interactive white paper"],["Distill.pub (recall)","interactive research articles"]],"claim":"Format choice is a statement of priorities: Alpöge's plain remark.pdf, an interactive explainer, a Marvel film. Formats form a volume, not a line; yes-and every community in the form it wants.","deps":["B3"],"id":"C2","kind":"combo","mine":"Style transfer of one idea across the whole volume, by default, instead of fighting a community's norms.","parent":"C1","pillar":"C","title":"The Format Is the Priority"},{"borrowed":[["Gas dynamics: Mach cone and zone of silence","disturbances cannot travel upstream in supersonic flow"]],"claim":"The wave reaches you before the warning can. By the time you face your trolley problem it is often already too late.","deps":[],"id":"C3","kind":"move","mine":"Using supersonic flow as a lens on history and decisions: the remedy is upstream design, not braver choices at the moment.","parent":"C","pillar":"C","title":"Supersonic Tsunami"},{"borrowed":[["Shigeo Shingo, poka-yoke","mistake-proofing"],["Titanic binocular locker key (historical account; details not checked)",""]],"claim":"Titanic's lookouts lacked binoculars over a locker key. Designed with foresight, you weld them where they are needed so that human error cannot occur that way.","deps":["C3"],"id":"C4","kind":"combo","mine":"Pairing the Titanic with the supersonic tsunami: since warnings lose the race, make the failure unreachable in advance.","parent":"C","pillar":"C","title":"Weld the Binoculars"},{"borrowed":[["Aircraft control surfaces","small surfaces steer big things"],["Deterministic valve policy (his draft, not deployed)",""]],"claim":"Steering happens at the output valve: nothing leaves without a deterministic check and, at consequence gates, his tap. Grounded means nothing is published, posted or sent.","deps":["C4"],"id":"C5","kind":"combo","mine":"Treating the release valve, not the model, as the place where control lives.","parent":"C","pillar":"C","title":"The Valve Is the Control Surface"},{"borrowed":[["Automotive clay modelling","clay for the sculptor, surfaced CAD for production"],["Ford, Parsons and Kua, fitness functions","automated architecture checks"]],"claim":"Prototype in clay with any tool; only typed rows enter the sheet; code accepts or rejects; the maintainer may only subtract.","deps":["C5"],"id":"C6","kind":"combo","mine":"The whole loop as Spencer's working method: mess is welcome in clay and never ships.","parent":"C","pillar":"C","title":"Clay In, Clean Sheet Out"},{"borrowed":[["DO-178C software levels","checks scale with consequence"],["Separation of duties, four-eyes",""]],"claim":"Cheap iteration runs solo; anything crossing a consequence door runs as a crew of specialists where no role accepts its own work.","deps":["C8"],"id":"C7","kind":"combo","mine":"Stakes set the mode per job by a pure function, so the same work can be a garage project or a film crew.","parent":"C","pillar":"C","title":"Hire the Spencer or Hire the Crew"},{"borrowed":[["Yao et al., 2024, tau-bench pass^k (arXiv 2406.12045)","consistency metric"],["Battle formats in freestyle competition",""]],"claim":"A release is proven by passing the frozen gate set k times in a row, not by one lucky run. One miss resets the count.","deps":["A1"],"id":"C8","kind":"combo","mine":"Bringing the competition battle format from unicycle and dance battles into software release.","parent":"C","pillar":"C","title":"Battle Format"},{"borrowed":[["P. W. Anderson, 'More Is Different', 1972","emergence"],["Mechanism design (recall)","incentives that align"]],"claim":"Incubate people, let them pursue what they want, align their vectors through incentives, and emergence is good. Fighting still produces emergence, just not the kind you want.","deps":["C"],"id":"D","kind":"combo","mine":"Society as an emergence engine you steer with incentives, shown through visualizations people can apply to themselves.","parent":"R","pillar":"D","title":"Emergence on Purpose"},{"borrowed":[["Disney, Fantasia, 1940","the Sorcerer's Apprentice"],["Runions et al., 2007, space colonization","branching growth"]],"claim":"Not recreating nature, doing what nature did with our own atoms: a lighting rig that grows out of the ground like a plant, fixtures blooming like flowers.","deps":["A3"],"id":"D1","kind":"combo","mine":"Technology grown like nature as the visual answer to tools-as-weapons.","parent":"D","pillar":"D","title":"Grown, Not Built"},{"borrowed":[["Judy Singer, 'neurodiversity', 1998 (recall)",""],["Anthropic logo shape (his visual reference)",""]],"claim":"People are shaped like the Anthropic logo, then pushed through one round hole until they are sad spheres. Maybe the DSM is a menu of superpowers.","deps":["B2"],"id":"D2","kind":"move","mine":"The blob versus sphere image and the DSM-as-menu reframe.","parent":"D","pillar":"D","title":"Thriving Blobs, Not Sad Spheres"},{"borrowed":[["Lean and Mathlib","the judge"],["Levent Alpöge","remark.pdf"]],"claim":"Unicycling had gravity as its judge so nobody had to be trusted; mathematics now has Lean. Give flowers for good work and add people's lights together.","deps":["A2","B1"],"id":"D3","kind":"combo","mine":"The rover move aimed at mathematics, and curation as adding lights.","parent":"D","pillar":"D","title":"Flowers for the Weird"},{"borrowed":[["The sum of great engineering achievements","the shape of the work ahead"]],"claim":"Tools are dual-use; bigger tools on each other get scary. We are launching tomorrow with no avionics team. You cannot succeed by accident; you build the new atom on purpose.","deps":["C3","C5"],"id":"D4","kind":"combo","mine":"The new atom: the best of humanity plus the control system to make sense of it, closed-loop.","parent":"D","pillar":"D","title":"Succeed on Purpose"},{"borrowed":[["Claude Shannon, 1937 master's thesis (recall)","Boolean logic as switching circuits"],["Photoshop blend modes","darken/lighten as per-pixel min/max"],["Convex and star-body geometry: radial functions (recall)","intersection takes the min radius, union the max"],["Red pill or blue pill; the two-buttons meme","the choice image"]],"claim":"Stack every person as a blobby Claude-logo shape around one center and push the stack through a gate. AND (intersection) keeps only what everyone shares; OR (union) keeps everyone. Both round toward a sphere, one small and one big. Intention picks the gate.","deps":["D2","A2"],"id":"D5","kind":"move","mine":"The whole stack as one image: thriving blobs, sad spheres, Shannon's gates and intention in one picture. Candidate root visual. The big sphere is OR, the union; AND is the cut-to-fit sad sphere.","parent":"D","pillar":"D","title":"AND Gate or OR Gate on Humanity"},{"borrowed":[["Juice WRLD, 'Empty Out Your Pockets' music video (director and credits not checked)","the spiral and the flight"],["Donald Glover","movement reference"],["Kanye West's sampling","sampling as method"],["Tesla FSD disengagement reports","every failure is a labeled example"]],"claim":"His avatar, styled as he wants and moving like Donald Glover, is thrust up a spiral like Juice WRLD in 'Empty Out Your Pockets': helped and hurt by his heroes, sprinting, needing solid structure at height. The sum of his influences, keeping the good and using the bad as the feedback signal.","deps":["D5","C"],"id":"D6","kind":"combo","mine":"Sampling a video's motion and metaphor without showing it, and reading every failure as an FSD disengagement that becomes a deterministic fix.","parent":"D","pillar":"D","title":"Sprint Up the Spiral"},{"borrowed":[["Expedition base camps","a shared point to return to"],["Free-range childhood (cultural memory; no data checked)","freedom with a curfew"]],"claim":"The OR gate makes a clean big sphere only if everyone shares one center; misaligned, you get a blurry sphere. A shared frame of truth is base camp: agree where home is, then roam as far as you like and come home before dinner.","deps":["C1"],"id":"D7","kind":"move","mine":"Turning the geometric precondition into the social one: alignment on base reality is what makes more freedom safe, like the free-range childhood many people remember losing.","parent":"D5","pillar":"D","title":"Base Camp"},{"borrowed":[["Launch cost per kilogram to orbit, before and after Falcon 9 (data source to cite; not checked this pass)",""],["NASA COTS program (recall)","public funding that also shaped the before and after"]],"claim":"Some arguments end at a graph: SpaceX and mass to orbit has a clear before and after. Stack enough indisputable data and lies lose their power, because everyone knows the right thing.","deps":["D7"],"id":"D8","kind":"combo","mine":"Using data inflection points as the answers to a stack of obviously answerable questions.","parent":"D5","pillar":"D","title":"Before and After"},{"borrowed":[["Sugiyama et al., 2008, traffic jams without bottlenecks (recall)","waves from nothing"],["Stern et al., 2018, one automated car damping waves (recall)","a few calm drivers smooth everyone"]],"claim":"Braking too hard without a control system makes waves that travel back through traffic: you are stuck in it and causing it. A society in crisis does the same, so it needs enough diversity that some people stay calm.","deps":["C3"],"id":"D9","kind":"combo","mine":"Calm people as the dampers of a society, and diversity as robustness, not decoration.","parent":"D5","pillar":"D","title":"Phantom Traffic Waves"},{"borrowed":[["Eliyahu Goldratt, theory of constraints","work the bottleneck"],["The NBA draft","a draft people want to be picked in"]],"claim":"Swarm the society's critical bottleneck with the best people through a draft like the NBA's, where everyone wants the chance, never a wartime draft. Who do you want saving you, someone reluctant or someone who made it their life's mission?","deps":["D7","C7"],"id":"D10","kind":"combo","mine":"Volunteer drafting onto the current bottleneck as the default way to meet the permanent emergency.","parent":"D5","pillar":"D","title":"Draft Day for the Bottleneck"},{"borrowed":[["C. S. Peirce, fallibilism and the community of inquiry (recall)","truth as what inquiry converges on"],["Sensor fusion: a shared reference frame before estimation","frames first, then the estimate"]],"claim":"Aligning everyone's frame gives consensus, not truth: necessary, not sufficient. The aligned sphere is not in the right place yet; it is the input a closed-loop control system can then steer toward truth.","deps":["C","R"],"id":"D11","kind":"combo","mine":"Placing consensus as the measurement the loop needs, not the answer it gives.","parent":"D7","pillar":"D","title":"Consensus Is Not Truth"},{"borrowed":[["Proportional navigation (missile guidance)","aim where the target will be"],["W. Ross Ashby, law of requisite variety, 1956","a controller needs at least the variety of what it controls"]],"claim":"Existential risk is a competence race: to catch a drone that is running away you must outperform it physically and conceptually, accelerating into where it will be, which takes very good models.","deps":["C3","D11"],"id":"D12","kind":"combo","mine":"Framing what comes next as interception: prediction and control must beat the thing being chased.","parent":"D5","pillar":"D","title":"Intercept the Drone"},{"borrowed":[["Kenneth Arrow, impossibility theorem, 1951","the stacked paradoxes of voting"],["Jason Brennan, Against Democracy, 2016 (recall)","epistocracy"],["Liquid (delegative) democracy","each person chooses whom to defer to, per topic"]],"claim":"Aggregate every person's intention with weights, closed-loop, instead of compressing a probability cloud into a binary vote. Defer to people who studied a domain without disenfranchising anyone.","deps":["C1"],"id":"D13","kind":"combo","mine":"Democracy steering by what it is trying to do, not what it ends up doing, as an information problem.","parent":"D11","pillar":"D","title":"Weighted Intention, Not Binary Votes"},{"borrowed":[["Fluid dynamics: vortices in turbulent flow",""],["Protected research labs and tenure (recall)","insulated time"]],"claim":"In a turbulent world, a vortex can be an insulated bubble that keeps people safe while chaos goes on around it. A colony of such bubbles, always growing, raises the next problem-solvers before we know what we need.","deps":["D7"],"id":"D14","kind":"combo","mine":"Protected bubbles as the training ground for unknown future problems.","parent":"D9","pillar":"D","title":"Vortices That Keep People Safe"},{"borrowed":[["Benoit Mandelbrot, 'How Long Is the Coast of Britain?', 1967","length depends on the ruler"],["Lewis Fry Richardson, coastline measurements",""]],"claim":"History branches into dead ends (Neanderthals, dinosaurs), and counting them is like measuring a coastline: the number depends on how close you look. Keep growing problem-solvers or become one of the dead ends.","deps":["D14"],"id":"D15","kind":"combo","mine":"Dead ends as a fractal, and continual incubation as how not to be one.","parent":"D","pillar":"D","title":"Cul-de-Sacs of History"},{"borrowed":[["John Rawls, veil of ignorance, 1971","agree on the rules before knowing your place"],["Kenneth Arrow, 1951, and Gibbard-Satterthwaite (recall)","limits: no aggregation rule meets every fairness criterion"],["Bug bounties and red teaming","paid, invited attack makes systems stronger"],["Eric Raymond, 'given enough eyeballs, all bugs are shallow', 1999","open-source review"],["Tomography (CT, MRI)","more projections, better reconstruction"]],"claim":"No one decides who is right. The control algorithm carries no morality, like an elevator's deceleration curve or a Raptor whose thrust is its proof. Everyone agrees on the frames it must satisfy before applying their own, anyone can add frames to stress-test it, and it gets better under attack, like an MRI of concept space where more frames mean more error correction.","deps":["D13","C6","C8","C1"],"id":"D16","kind":"combo","mine":"Answering 'so you write the algorithm and become king?' by making the algorithm's tests the shared, open, growing part, and treating attacks as error correction.","parent":"D13","pillar":"D","title":"No King, Just Frames"},{"borrowed":[["Bug bounty programs","paid, invited attack"],["F. A. Hayek, 'The Use of Knowledge in Society', 1945 (recall)","coordination without a coordinator"],["Stigmergy (recall)","agents coordinate through shared traces, not a boss"]],"claim":"The claim that survives is explicit, open to challenge and hardened by attack: invite the most competent people to find the worst failure modes, because that is another way to plan. Planners plan and discoverers discover, and neither is punished for not being the other. Nobody is the coordinator: shared principles make everyone the coordinator of their own situation, with no maintainer of humanity's code base.","deps":["D16","C6"],"id":"D17","kind":"combo","mine":"Planning as failure-hunting, both temperaments kept, and coordination by principles instead of by a person.","parent":"D16","pillar":"D","title":"A Bug Bounty for Society"},{"borrowed":[["Robin Hanson, futarchy, 2000 (recall)","'vote on values, bet on beliefs'"],["Polis and vTaiwan; X Community Notes bridging (recall)","rank what is agreed across groups that usually disagree"],["Buterin, Hitzig and Weyl, quadratic funding, 2018; Gitcoin (recall)","many small voices outweigh one large one"],["IETF, 'rough consensus and running code' (RFC 7282)","objections addressed, not votes counted; working code as proof"],["Nakamoto consensus (Bitcoin, 2008)","Sybil resistance: weight must be costly to fake"],["The DAO hack and Ethereum hard fork, 2016 (recall)","code-is-law failed; people overrode it, and the fork let both sides exit"]],"claim":"Draft proposal from decentralized-trust practice: everyone gets an equal voice on values, found by bridging consensus. Beliefs about what works are weighted by track record, not credentials. Frames are filed as tests, bounty-style. Changes ship by rough consensus and running code. Forking stays possible as the last check.","deps":["D13","C8"],"id":"D18","kind":"combo","mine":"Splitting values from beliefs answers 'who sets the weights': the record sets them, and only for questions of fact.","parent":"D17","pillar":"D","title":"Values Vote, Beliefs Bet"}],"pillars":{"A":{"color":"#2a78d6","name":"Atoms: what ideas are made of"},"B":{"color":"#eb6834","name":"Intuition: how you come to know what you want"},"C":{"color":"#1baf7a","name":"The loop: how convergence is kept honest"},"D":{"color":"#eda100","name":"Emergence: why it matters at scale"},"R":{"color":"#52514e","name":"Root"}},"root":"R","sequences":{"ai":["R","C1","C2","C5","C6","C7","C8","C4","C3","D4","D13","D16","D17","D18"],"math":["B1","A1","C8","D5","D7","C6","C3","R","D3"],"me":["R","B","B3","B2","A","A1","A2","A3","C","C1","D","D2","D5","D7","D11"],"public":["D2","D5","D7","D11","D8","D9","D14","D10","D12","D13","D16","D17","D6","R"]}}</script>
+<script>
+(() => {
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const GH = "https://github.com/spencerhochberg/already-mapped/blob/main/";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const h = (t, a = {}, txt) => { const e = document.createElement(t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
+const fmt = n => n.toLocaleString("en-US");
+
+// ---------- the math (same as map/spencer_limit.py) ----------
+function entropy(ws) { const t = ws.reduce((a, b) => a + b, 0); return -ws.reduce((s, v) => s + (v / t) * Math.log2(v / t), 0); }
+function huffman(ids, w) {
+  // Python heapq on (weight, counter, id): pop the two lightest, merge, repeat; ties by first-seen order.
+  let c = 0; const heap = ids.map(i => [w[i], c++, i]); const kids = {}; let k = 0;
+  const pop = () => { let b = 0; for (let j = 1; j < heap.length; j++) if (heap[j][0] < heap[b][0] || (heap[j][0] === heap[b][0] && heap[j][1] < heap[b][1])) b = j; return heap.splice(b, 1)[0]; };
+  const wt = Object.assign({}, w);
+  while (heap.length > 1) { const a = pop(), b = pop(); const id = "m" + k++; kids[id] = [a[2], b[2]]; wt[id] = a[0] + b[0]; heap.push([a[0] + b[0], c++, id]); }
+  const root = heap[0][2], codes = {}, parent = {};
+  const walk = (x, p) => { if (kids[x]) { parent[kids[x][0]] = [x, "0"]; parent[kids[x][1]] = [x, "1"]; walk(kids[x][0], p + "0"); walk(kids[x][1], p + "1"); } else codes[x] = p; };
+  walk(root, "");
+  const tot = ids.reduce((s, i) => s + w[i], 0);
+  const L = ids.reduce((s, i) => s + w[i] * codes[i].length, 0) / tot;
+  return { kids, root, codes, parent, wt, L };
+}
+
+// ---------- tree renderer: rings = questions, leaves at their address ----------
+function drawTree(box, T, ids, by, opts) {
+  box.innerHTML = "";
+  const W = box.clientWidth || 600;
+  const leaves = []; const order = x => { if (T.kids[x]) { order(T.kids[x][0]); order(T.kids[x][1]); } else leaves.push(x); }; order(T.root);
+  const ang = {}, depth = {}, span = {};
+  leaves.forEach((l, k) => { ang[l] = -Math.PI / 2 + 2 * Math.PI * (k + .5) / leaves.length; span[l] = [ang[l], ang[l]]; });
+  const fill = (x, d) => { depth[x] = d; if (T.kids[x]) { const [a, b] = T.kids[x]; fill(a, d + 1); fill(b, d + 1); span[x] = [span[a][0], span[b][1]]; ang[x] = (span[x][0] + span[x][1]) / 2; } };
+  fill(T.root, 0);
+  const maxD = Math.max(...leaves.map(l => depth[l]));
+  // labels only where they can be read: at least 12.5 px on screen and 8 characters
+  const half = 560, scale = W / (2 * half);
+  let fu = 12.5 / scale, rT = 300, maxChars = Math.floor((half - rT - 18) / (0.56 * fu));
+  const labels = opts.labels && maxChars >= 15;
+  if (!labels) rT = half - 40;
+  const ring = rT / maxD;
+  const xy = x => { const r = depth[x] * ring; return [r * Math.cos(ang[x]), r * Math.sin(ang[x])]; };
+  const svg = el("svg", { viewBox: `${-half} ${-half} ${2 * half} ${2 * half}`, role: "img" }, box);
+  for (let d = 1; d <= maxD; d++) el("circle", { cx: 0, cy: 0, r: d * ring, class: "ring" }, svg);
+  const gE = el("g", {}, svg), gN = el("g", {}, svg), gB = el("g", {}, svg), gL = el("g", {}, svg);
+  const edges = {}, nodes = {}, lbls = {};
+  for (const p in T.kids) for (const c of T.kids[p]) { const [x1, y1] = xy(p), [x2, y2] = xy(c); edges[c] = el("line", { x1, y1, x2, y2, class: "edge" }, gE); }
+  const rOf = x => T.kids[x] ? (x === T.root ? 9 : 5.5) : (opts.small ? 5 : 4) + 3.2 * Math.sqrt(T.wt[x]) * (opts.small ? 1.4 : 1);
+  const all = [T.root]; for (const p in T.kids) all.push(...T.kids[p]);
+  for (const x of all) {
+    const [cx, cy] = xy(x); const inner = !!T.kids[x];
+    const g = el("g", { class: "node" + (inner ? " inner" : ""), tabindex: opts.interactive ? 0 : -1 }, gN);
+    if (opts.interactive) { g.setAttribute("role", "button"); g.setAttribute("aria-label", inner ? `Question node, ${T.codes[x] ?? ""}` : by[x].title); }
+    el("circle", { cx, cy, r: Math.max(rOf(x) + 12, 20), class: "hit" }, g);
+    el("circle", { cx, cy, r: rOf(x), class: "dot" }, g);
+    if (opts.interactive) { g.addEventListener("click", () => opts.onPick(x)); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); opts.onPick(x); } }); }
+    nodes[x] = g;
+  }
+  if (labels) {
+    const fsz = Math.max(fu, 18);
+    maxChars = Math.floor((half - rT - 18) / (0.56 * fsz));
+    for (const l of leaves) {
+      const a = ang[l], deg = a * 180 / Math.PI, left = Math.cos(a) < 0, r = rT + 16;
+      let t = by[l].title; if (t.length > maxChars) { t = t.slice(0, maxChars - 1).replace(/[\s,]+\S*$/, "") + "…"; }
+      const tx = el("text", { x: r * Math.cos(a), y: r * Math.sin(a), class: "lbl", "font-size": fsz.toFixed(1), "dominant-baseline": "central", "text-anchor": left ? "end" : "start",
+        transform: `rotate(${left ? deg + 180 : deg} ${r * Math.cos(a)} ${r * Math.sin(a)})` }, gL);
+      tx.textContent = t; if (opts.interactive) tx.addEventListener("click", () => opts.onPick(l));
+      lbls[l] = tx;
+    }
+  }
+  return { svg, edges, nodes, lbls, xy, gB, depth, scale };
+}
+
+function lightPath(view, T, x, animate) {
+  for (const k in view.edges) view.edges[k].classList.remove("lit");
+  for (const k in view.nodes) view.nodes[k].classList.remove("lit", "sel");
+  for (const k in view.lbls) view.lbls[k].classList.remove("lit");
+  view.gB.innerHTML = "";
+  const chain = []; let y = x; while (T.parent[y]) { chain.unshift(y); y = T.parent[y][0]; }
+  view.nodes[T.root].classList.add("lit");
+  const bitFs = Math.max(13 / view.scale, 16);
+  chain.forEach((c, i) => {
+    const go = () => {
+      view.edges[c].classList.add("lit"); view.nodes[c].classList.add("lit");
+      const [x1, y1] = view.xy(T.parent[c][0]), [x2, y2] = view.xy(c);
+      // the bit sits in the middle of the edge's visible part, so it never lands on a large dot
+      const len = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+      const rd = n => +(view.nodes[n].querySelector(".dot")?.getAttribute("r")) || 0, r1 = rd(T.parent[c][0]), r2 = rd(c);
+      const br = bitFs * .75, t = Math.max(r1 + br, Math.min((r1 + (len - r2)) / 2, len - r2 - br)), mx = x1 + ux * t, my = y1 + uy * t;
+      el("circle", { cx: mx, cy: my, r: bitFs * .75, class: "bitbg" }, view.gB);
+      el("text", { x: mx, y: my, class: "bittx", "font-size": bitFs.toFixed(1) }, view.gB).textContent = T.parent[c][1];
+      if (i === chain.length - 1) { view.nodes[c].classList.add("sel"); if (view.lbls[c]) view.lbls[c].classList.add("lit"); }
+    };
+    if (animate && !reduce) setTimeout(go, 110 * i); else go();
+  });
+  if (!chain.length) view.nodes[T.root].classList.add("sel");
+}
+
+// ---------- load ----------
+const IDEAS = JSON.parse(document.getElementById("ideas-data").textContent);
+try { (D => {
+  const ids = D.nodes.map(n => n.id), by = {}; D.nodes.forEach(n => by[n.id] = n);
+  const routes = Object.values(D.sequences);
+  const w0 = {}; ids.forEach(i => w0[i] = 1 + routes.filter(s => s.includes(i)).length);
+  const T = huffman(ids, w0);
+  const H = entropy(ids.map(i => w0[i])), F = Math.log2(ids.length);
+  document.getElementById("nH").textContent = H.toFixed(3);
+  document.getElementById("nL").textContent = T.L.toFixed(3);
+  document.getElementById("nF").textContent = F.toFixed(3);
+
+  // ---------- hero map ----------
+  const treeBox = document.getElementById("tree");
+  let view, cur = D.root;
+  const leadOf = x => { // heaviest leaf under x, first in tree order on ties
+    let best = null; const go = y => { if (T.kids[y]) { go(T.kids[y][0]); go(T.kids[y][1]); } else if (!best || w0[y] > w0[best]) best = y; }; go(x); return best; };
+  const countOf = x => T.kids[x] ? countOf(T.kids[x][0]) + countOf(T.kids[x][1]) : 1;
+  const addr = x => { if (T.codes[x] != null) return T.codes[x]; let s = ""; let y = x; while (T.parent[y]) { s = T.parent[y][1] + s; y = T.parent[y][0]; } return s; };
+  function render() {
+    view = drawTree(treeBox, T, ids, by, { labels: true, interactive: true, onPick: pick });
+    lightPath(view, T, cur, false);
+  }
+  function pick(x, fromTrail) {
+    cur = x; lightPath(view, T, x, true); panel(x);
+    if (!fromTrail) trailPick(T.kids[x] ? null : x, true);
+  }
+  function panel(x) {
+    const a = addr(x), chips = document.getElementById("chips"); chips.innerHTML = "";
+    for (let i = 0; i <= a.length; i++) chips.appendChild(h("span", { class: "chip" + (i === a.length ? " on" : "") }, i ? a.slice(0, i) : "·"));
+    const pt = document.getElementById("ptitle"), pp = document.getElementById("ppill"), pc = document.getElementById("pclaim"), pm = document.getElementById("pmore"), pb = document.getElementById("pbtns");
+    pt.innerHTML = ""; pm.innerHTML = ""; pb.innerHTML = "";
+    if (!T.kids[x]) {
+      const n = by[x];
+      pt.appendChild(h("span", { class: "mono" }, a)); pt.appendChild(document.createTextNode(n.title));
+      pp.textContent = `${D.pillars[n.pillar].name} · ${a.length} questions · weight ${w0[x]}`;
+      pc.textContent = n.claim;
+      const det = h("details", { class: "more" }); det.appendChild(h("summary", {}, "his part and the credits"));
+      det.appendChild(h("p", { style: "margin:6px 0 0" }, n.mine));
+      const ul = h("ul"); n.borrowed.forEach(([c, note]) => ul.appendChild(h("li", {}, note ? `${c}: ${note}` : c))); det.appendChild(ul);
+      pm.appendChild(det);
+    } else {
+      pt.appendChild(h("span", { class: "mono" }, a || "·")); pt.appendChild(document.createTextNode(a ? `${countOf(x)} ideas below this question` : "Home: all 38 ideas"));
+      pp.textContent = a ? `${a.length} questions asked` : "No questions asked yet";
+      pc.textContent = "The yes/no choice here:";
+      T.kids[x].forEach((c, i) => {
+        const b = h("button", { class: "btn bit", type: "button" }); b.appendChild(h("b", {}, String(i)));
+        b.appendChild(document.createTextNode(T.kids[c] ? `${countOf(c)} ideas, led by ${by[leadOf(c)].title}` : by[c].title));
+        b.onclick = () => pick(c); pb.appendChild(b);
+      });
+    }
+    if (x !== T.root) { const hb = h("button", { class: "btn home", type: "button" }, "⌂ Home"); hb.onclick = () => pick(T.root); pb.appendChild(hb); }
+    if (!T.kids[x] && T.parent[x]) { const up = h("button", { class: "btn", type: "button" }, "Back one question"); up.onclick = () => pick(T.parent[x][0]); pb.appendChild(up); }
+  }
+  render(); panel(cur);
+  let rw = treeBox.clientWidth; new ResizeObserver(() => { if (Math.abs(treeBox.clientWidth - rw) > 30) { rw = treeBox.clientWidth; render(); drawMini(); } }).observe(treeBox);
+
+  // ---------- feel the limit ----------
+  const mini = document.getElementById("mini"), skew = document.getElementById("skew");
+  function drawMini() {
+    const s = +skew.value, w = {}; ids.forEach(i => w[i] = Math.pow(w0[i], s));
+    const Ts = huffman(ids, w), Hs = entropy(ids.map(i => w[i]));
+    const v = drawTree(mini, Ts, ids, by, { labels: false, interactive: false, small: true });
+    lightPath(v, Ts, D.root, false);
+    const pct = x => (x / 6 * 100).toFixed(2) + "%";
+    document.getElementById("bH").textContent = Hs.toFixed(3); document.getElementById("fH").style.width = pct(Hs);
+    document.getElementById("bL").textContent = Ts.L.toFixed(3); document.getElementById("fL").style.width = pct(Ts.L);
+    document.getElementById("bF").textContent = F.toFixed(3); document.getElementById("fF").style.width = pct(F);
+    document.getElementById("skewv").textContent = "s = " + s.toFixed(2);
+    const top = ids.slice().sort((a, b) => Ts.codes[a].length - Ts.codes[b].length || w[b] - w[a])[0];
+    document.getElementById("readout").innerHTML = `The tree asks <b>${Ts.L.toFixed(2)}</b> questions on average, <b>${(Ts.L - Hs).toFixed(2)}</b> above the floor. Closest to the center: <b>${by[top].title}</b>, ${Ts.codes[top].length} questions. The lit path is the root idea.`;
+  }
+  skew.addEventListener("input", drawMini); drawMini();
+
+  // ---------- trail map (same nodes, second lens) ----------
+  const lodge = new Set(["R", "A", "B", "C", "D"]);
+  const climb = {}, needs = {};
+  ids.filter(i => i !== "R").forEach(i => {
+    const seen = new Set(), st = [i];
+    while (st.length) { const x = st.pop(); for (const y of [by[x].parent, ...by[x].deps].filter(Boolean)) if (!seen.has(y)) { seen.add(y); st.push(y); } }
+    const n = [...seen].filter(y => !lodge.has(y) && y !== i); climb[i] = n.length; needs[i] = n;
+  });
+  const level = c => c === 0 ? "green" : c <= 2 ? "blue" : c <= 7 ? "black" : "double black";
+  const LV = { green: "#2fbf71", blue: "#3d8bfd", black: "#efe9dc", "double black": "#efe9dc" };
+  const lifts = ["A", "B", "C", "D"];
+  const liftName = { A: "Atoms lift", B: "Intuition lift", C: "The loop lift", D: "Emergence lift" };
+  const runsOf = l => ids.filter(i => i !== "R" && by[i].pillar === l).sort((a, b) => climb[a] - climb[b] || ids.indexOf(a) - ids.indexOf(b));
+  const tbox = document.getElementById("trailsvg");
+  const TW = 1000, TH = 540, base = [500, 492];
+  const top = { A: [190, 270], B: [360, 140], C: [640, 140], D: [820, 230] };
+  let trailLines = {}, trailSel = null;
+  function drawTrail() {
+    tbox.innerHTML = ""; trailLines = {};
+    const wide = tbox.clientWidth >= 700, sc = tbox.clientWidth / TW, fs = Math.max(13 / sc, 15);
+    const s = el("svg", { viewBox: `0 0 ${TW} ${TH}`, role: "img" }, tbox);
+    const defs = el("defs", {}, s), gr = el("linearGradient", { id: "mt", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el("stop", { offset: 0, "stop-color": "#c9cfdb", "stop-opacity": .9 }, gr); el("stop", { offset: 1, "stop-color": "#2a3042", "stop-opacity": .9 }, gr);
+    el("path", { d: "M20 510 L190 270 L280 300 L360 140 L440 250 L500 60 L560 250 L640 140 L700 260 L820 230 L900 330 L980 510 Z", fill: "url(#mt)" }, s);
+    el("rect", { x: 0, y: 510, width: TW, height: 30, fill: "#0a0c12" }, s);
+    // runs: from their lift down to the snow line, spread under the lift, easiest nearest the lodge side
+    const span = { A: [40, 300], B: [250, 470], C: [530, 760], D: [700, 965] };
+    lifts.forEach(l => {
+      const rs = runsOf(l), [x0, x1] = span[l];
+      rs.forEach((r, k) => {
+        const bx = rs.length === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * k / (rs.length - 1);
+        const lv = level(climb[r]);
+        const ln = el("path", { d: `M${top[l][0]} ${top[l][1]} Q ${(top[l][0] + bx) / 2} ${(top[l][1] + 505) / 2 + 30} ${bx} 505`, fill: "none", stroke: LV[lv], "stroke-width": 2.2, "stroke-dasharray": lv === "double black" ? "7 5" : "none", opacity: .85, style: "cursor:pointer" }, s);
+        const hit = el("path", { d: ln.getAttribute("d"), fill: "none", stroke: "transparent", "stroke-width": 14, style: "cursor:pointer" }, s);
+        hit.addEventListener("click", () => trailPick(r));
+        trailLines[r] = ln;
+      });
+      el("line", { x1: base[0], y1: base[1], x2: top[l][0], y2: top[l][1], stroke: D.pillars[l].color, "stroke-width": 4 }, s);
+      el("circle", { cx: top[l][0], cy: top[l][1], r: 9, fill: D.pillars[l].color, stroke: "#07080c", "stroke-width": 3 }, s);
+      if (wide) { const t = el("text", { x: top[l][0], y: top[l][1] - 22, "text-anchor": "middle", "font-size": fs, fill: "#efe9dc", "font-weight": 600, "font-family": "Avenir Next, -apple-system, sans-serif", "paint-order": "stroke", stroke: "#07080c", "stroke-width": 5 }, s); t.textContent = `${liftName[l]} · ${rs.length}`; }
+    });
+    // gondola: one mechanism at three heights
+    el("line", { x1: 500, y1: 492, x2: 500, y2: 60, stroke: "#ffb54a", "stroke-width": 5 }, s);
+    [["the cell", 400], ["the harness", 300], ["the person", 200]].forEach(([t, y]) => {
+      el("circle", { cx: 500, cy: y, r: 8, fill: "#ffb54a", stroke: "#07080c", "stroke-width": 3 }, s);
+      if (wide) { const tx = el("text", { x: 516, y: y + 5, "font-size": fs, fill: "#ffb54a", "font-weight": 600, "font-family": "Avenir Next, -apple-system, sans-serif", "paint-order": "stroke", stroke: "#07080c", "stroke-width": 5 }, s); tx.textContent = t; }
+    });
+    el("circle", { cx: 500, cy: 60, r: 9, fill: "#ffb54a" }, s);
+    el("rect", { x: base[0] - 12, y: base[1] - 12, width: 24, height: 24, fill: "#ffb54a", stroke: "#07080c", "stroke-width": 3 }, s);
+    if (trailSel) highlightTrail(trailSel);
+  }
+  function highlightTrail(r) {
+    for (const k in trailLines) { const on = k === r, need = r && needs[r].includes(k); trailLines[k].setAttribute("opacity", !r ? .85 : on ? 1 : need ? .95 : .18); trailLines[k].setAttribute("stroke-width", on ? 6 : need ? 3.4 : 2.2); if (on) trailLines[k].setAttribute("stroke", "#ffb54a"); else trailLines[k].setAttribute("stroke", LV[level(climb[k])]); }
+  }
+  const tpanel = document.getElementById("tpanel");
+  function trailPanel(r) {
+    tpanel.innerHTML = "";
+    if (!r) { tpanel.appendChild(h("p", { class: "claim", style: "margin:0" }, "Base lodge: Intention Is All You Need. Pick a run below or on the mountain; its own line turns gold and the runs it needs first stay bright.")); return; }
+    tpanel.appendChild(h("p", { class: "ptitle" }, by[r].title));
+    tpanel.appendChild(h("div", { class: "pill" }, `${liftName[by[r].pillar]} · ${level(climb[r])} · ${climb[r]} other idea${climb[r] === 1 ? "" : "s"} first`));
+    if (needs[r].length) { const b = h("div", { class: "btns" }); needs[r].slice().sort((a, b2) => climb[a] - climb[b2]).forEach(n => { const x = h("button", { class: "btn", type: "button" }, by[n].title); x.onclick = () => trailPick(n); b.appendChild(x); }); tpanel.appendChild(h("div", { class: "pill", style: "margin:8px 0 0" }, "Needs first:")); tpanel.appendChild(b); }
+  }
+  function trailPick(r, fromMap) {
+    trailSel = r; highlightTrail(r); trailPanel(r);
+    document.querySelectorAll(".run").forEach(b => b.classList.toggle("on", b.dataset.id === r));
+    if (!fromMap && r) pick(r, true);
+  }
+  const board = document.getElementById("board");
+  lifts.forEach(l => {
+    const col = h("div", { class: "lift", style: `--c:${D.pillars[l].color}` });
+    const hd = h("h4", {}, liftName[l]); hd.appendChild(h("small", {}, D.pillars[l].name)); col.appendChild(hd);
+    runsOf(l).forEach(r => {
+      const b = h("button", { class: "run", type: "button" }); b.dataset.id = r;
+      const lv = level(climb[r]); b.appendChild(h("i", { class: "mk " + (lv === "double black" ? "dbl" : lv) }));
+      b.appendChild(h("span", { class: "t" }, by[r].title)); b.appendChild(h("span", { class: "c" }, String(climb[r])));
+      b.onclick = () => trailPick(r); col.appendChild(b);
+    });
+    board.appendChild(col);
+  });
+  drawTrail(); trailPanel(null);
+  let tw = tbox.clientWidth; new ResizeObserver(() => { if (Math.abs(tbox.clientWidth - tw) > 30) { tw = tbox.clientWidth; drawTrail(); } }).observe(tbox);
+
+  // ---------- wire test: measured counts as dots (below the fold, so fetched) ----------
+  Promise.all([fetch("data/results-all-recount.json").then(r => r.json()),
+               fetch("data/results-compiled-write.json").then(r => r.json())]).then(([REC, CW]) => {
+  const G = REC.grown, total = REC.before.both_wrong, grow = document.getElementById("grow");
+  grow.max = G.length - 1;
+  function field(cv, left, colorLeft) {
+    const dpr = Math.min(devicePixelRatio || 1, 2), Wc = cv.clientWidth, cols = 40, rows = Math.ceil(total / cols);
+    const cell = Wc / cols, Hc = Math.ceil(rows * cell);
+    cv.width = Math.round(Wc * dpr); cv.height = Math.round(Hc * dpr); cv.style.height = Hc + "px";
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, Wc, Hc);
+    // fixed scatter order, so the dots that stay are spread across the field
+    for (let i = 0; i < total; i++) {
+      const j = (i * 389) % total, x = (j % cols + .5) * cell, y = (Math.floor(j / cols) + .5) * cell;
+      const on = i < left;
+      g.beginPath(); g.arc(x, y, on ? cell * .36 : cell * .2, 0, Math.PI * 2);
+      g.fillStyle = on ? colorLeft : "rgba(239,233,220,.10)"; g.fill();
+    }
+  }
+  function drawWire() {
+    const k = +grow.value, row = G[k];
+    document.getElementById("growp").textContent = row.largest_prime;
+    document.getElementById("grown").textContent = `${row.nodes} of ${G.length} sizes`;
+    const a = row.written_in.both_wrong, b = row.written_in_random_place.both_wrong;
+    document.getElementById("kIn").textContent = fmt(a); document.getElementById("kRand").textContent = fmt(b);
+    field(document.getElementById("cIn"), a, "#ffb54a"); field(document.getElementById("cRand"), b, "#ff6a3d");
+  }
+  grow.addEventListener("input", drawWire); drawWire();
+  let cw0 = document.getElementById("cIn").clientWidth; new ResizeObserver(() => { const c = document.getElementById("cIn").clientWidth; if (Math.abs(c - cw0) > 20) { cw0 = c; drawWire(); } }).observe(document.getElementById("cIn"));
+  const hl = document.getElementById("headline");
+  [[fmt(CW.before.q_wrong) + " / " + fmt(CW.before.f_wrong), "wrong of " + fmt(REC.held_out_numbers) + " before, Qwen / Falcon"],
+   [fmt(CW.before.both_wrong), `wrong in both: ${(REC.before.both_wrong / REC.before.expected_if_independent).toFixed(1)}× what independent mistakes would give`],
+   [fmt(CW.compiled_part_wired_in.both_wrong), "left in both with the Lean-compiled rule wired in, one pass"],
+   [fmt(CW.compiled_part_random_place.both_wrong), "left in both with the same rule in a random place"]].forEach(([n, k]) => {
+    const d = h("div", { class: "stat" }); d.appendChild(h("div", { class: "n" }, n)); d.appendChild(h("div", { class: "k" }, k)); hl.appendChild(d);
+  });
+  }).catch(e => { document.getElementById("kIn").textContent = "not loaded"; console.error(e); });
+})(IDEAS); } catch (e) { document.getElementById("pclaim").textContent = "The map did not draw. The same files are on GitHub."; console.error(e); }
+
+// ---------- reading depth ----------
+const body = document.getElementById("essaybody");
+document.querySelectorAll(".depth button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".depth button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  body.className = "essay d-" + b.dataset.d;
+}));
+})();
+</script>
+</body>
+</html>

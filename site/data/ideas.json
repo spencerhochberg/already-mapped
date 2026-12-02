@@ -1,0 +1,994 @@
+{
+ "audiences": {
+  "ai": "AI and tech",
+  "math": "Mathematicians",
+  "me": "Spencer first (intuition)",
+  "public": "The public"
+ },
+ "from": "map/idea-topology.json",
+ "kinds": {
+  "borrowed": "mostly borrowed, credited",
+  "combo": "his combination of borrowed parts",
+  "move": "his new movement (a coinage or image with no close precedent found yet)"
+ },
+ "nodes": [
+  {
+   "borrowed": [
+    [
+     "Vaswani et al., 2017, 'Attention Is All You Need'",
+     "the title shape he inverts"
+    ],
+    [
+     "Norbert Wiener, Cybernetics, 1948 (recall)",
+     "closed-loop control toward a goal"
+    ],
+    [
+     "Calculus: limits and monotone convergence",
+     "you approach without arriving"
+    ]
+   ],
+   "claim": "You never finish the atom; you converge on your intention. Every pursuit shows the atom is not done yet, and that is the steady state, not a failure.",
+   "deps": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "id": "R",
+   "kind": "combo",
+   "mine": "Treating intention (not attention) as the target signal of one closed loop that works for a person and for a society at once, with intuition as its ingredient and convergence, not completion, as the definition of done.",
+   "parent": null,
+   "pillar": "R",
+   "title": "Intention Is All You Need"
+  },
+  {
+   "borrowed": [
+    [
+     "W. Brian Arthur, The Nature of Technology, 2009 (recall)",
+     "technologies are combinations of earlier technologies"
+    ],
+    [
+     "Arthur Koestler, The Act of Creation, 1964 (recall)",
+     "bisociation: creation as joining two frames"
+    ]
+   ],
+   "claim": "Ideas are atoms made of atoms. Understanding is seeing the parts, utilizing is combining them, creating is the rare new part.",
+   "deps": [],
+   "id": "A",
+   "kind": "combo",
+   "mine": "The three verbs as one ladder, and the atom that is never finished but keeps getting wrapped into one bigger atom.",
+   "parent": "R",
+   "pillar": "A",
+   "title": "Understanding, Utilizing and Creating the Atomic Unit"
+  },
+  {
+   "borrowed": [
+    [
+     "Dan Heaton (per Spencer)",
+     "roll tricks as the spawn of a new area"
+    ],
+    [
+     "The unicycling community's trick lineage",
+     "the crank flip as a new movement (who first landed it not checked)"
+    ]
+   ],
+   "claim": "Most new unicycle tricks are new combinations of existing movements. Every so often someone makes a new movement and a whole area opens; the next generation sees it first.",
+   "deps": [
+    "A2"
+   ],
+   "id": "A1",
+   "kind": "combo",
+   "mine": "His own lived case: Dan Heaton opened roll tricks, Spencer's generation combined them, the next generation called that an atom. Knowing from the inside what the start of a lineage feels like.",
+   "parent": "A",
+   "pillar": "A",
+   "title": "No New Tricks, Almost"
+  },
+  {
+   "borrowed": [
+    [
+     "Bernard of Chartres via Newton, 'shoulders of giants'",
+     "standing on prior work"
+    ],
+    [
+     "Kirby Ferguson, Everything Is a Remix (recall)",
+     "copy, transform, combine"
+    ]
+   ],
+   "claim": "Every connection he holds is his because he curated it, and almost none are his because they are other people's parts. Credit is the honest record of both.",
+   "deps": [],
+   "id": "A2",
+   "kind": "combo",
+   "mine": "Foraging as a method: rediscover others' connections, stack them, and keep the provenance visible like trick credits.",
+   "parent": "A",
+   "pillar": "A",
+   "title": "All Mine and None Mine"
+  },
+  {
+   "borrowed": [
+    [
+     "Charles and Ray Eames, Powers of Ten, 1977",
+     "the camera that keeps scaling"
+    ],
+    [
+     "'Turtles all the way down' (folk)",
+     "infinite nesting"
+    ]
+   ],
+   "claim": "A snow globe is a format, not a thing: an anything-ball for one idea, nestable, giftable, and a vehicle of compression like a word. Everyone has one, mostly built by accident.",
+   "deps": [
+    "A2"
+   ],
+   "id": "A3",
+   "kind": "move",
+   "mine": "The globe as the universal container, particles that resolve into globes up close, and empathy at scale by looking into others' globes from inside your own.",
+   "parent": "A",
+   "pillar": "A",
+   "title": "Snow Globes All the Way Down"
+  },
+  {
+   "borrowed": [
+    [
+     "Michael Crichton, 'Gell-Mann amnesia'",
+     "trusting the news outside your field"
+    ],
+    [
+     "Word embeddings and latent space (recall)",
+     "meaning as geometry"
+    ]
+   ],
+   "claim": "Each field's atoms are opaque to outsiders. Everyone feels this in their own field and cannot imagine it applying elsewhere. Words form a space where compression and teleportation apply.",
+   "deps": [],
+   "id": "A4",
+   "kind": "combo",
+   "mine": "Naming language itself as a topological space mathematicians already know how to walk.",
+   "parent": "A",
+   "pillar": "A",
+   "title": "Opaque Atoms"
+  },
+  {
+   "borrowed": [
+    [
+     "K. Anders Ericsson, deliberate practice (recall)",
+     "time and feedback build skill"
+    ],
+    [
+     "Simulated annealing",
+     "explore hot, settle cold"
+    ]
+   ],
+   "claim": "Intention is built on intuition, intuition is built by exploring, and exploring improves with iteration rate and time spent.",
+   "deps": [],
+   "id": "B",
+   "kind": "combo",
+   "mine": "The dependency chain itself: if intention is all you need, intuition is an ingredient, so the first audience is himself.",
+   "parent": "R",
+   "pillar": "B",
+   "title": "Intuition Before Intention"
+  },
+  {
+   "borrowed": [
+    [
+     "William Thurston, 'On Proof and Progress in Mathematics', 1994 (recall)",
+     "understanding over results"
+    ]
+   ],
+   "claim": "Math is a trail. A trail is interesting for the trail, not its height above a far sea. Asking a mathematician what it is really about is asking a hiker their elevation.",
+   "deps": [
+    "A4"
+   ],
+   "id": "B1",
+   "kind": "move",
+   "mine": "The trail picture, aimed at mathematicians; exploring is inventing, curating and discovering at once.",
+   "parent": "B",
+   "pillar": "B",
+   "title": "The Elevation Doesn't Matter"
+  },
+  {
+   "borrowed": [
+    [
+     "Alyssa Liu (public story; facts not checked this pass)",
+     "the example"
+    ],
+    [
+     "Deci and Ryan, self-determination theory (recall)",
+     "intrinsic motivation"
+    ]
+   ],
+   "claim": "Alyssa Liu models both extremes in one life: trained hard as a child, then freedom, then freedom as the superpower. Both work; the experience differs.",
+   "deps": [],
+   "id": "B2",
+   "kind": "combo",
+   "mine": "Reading her story as a single proof-by-example that freedom plus early training beats either alone, and that she communicates it authentically.",
+   "parent": "B",
+   "pillar": "B",
+   "title": "Carrot and Stick in One Skater"
+  },
+  {
+   "borrowed": [
+    [
+     "Plato, the cave",
+     "shadows as partial views"
+    ],
+    [
+     "Mitra and Pauly, Shadow Art, 2009",
+     "one volume, a different shadow per viewpoint (graft library)"
+    ]
+   ],
+   "claim": "He sees by a headlamp, so he never sees his own shadows, and knows they exist. He cannot map the space for you; he can show you how to explore, and we add up to the same room.",
+   "deps": [
+    "A2"
+   ],
+   "id": "B3",
+   "kind": "move",
+   "mine": "The headlamp twist: the explorer's own light is why the shadows are invisible to him, so teach the method, not the map.",
+   "parent": "B",
+   "pillar": "B",
+   "title": "The Headlamp Has No Shadows"
+  },
+  {
+   "borrowed": [
+    [
+     "Control theory and feedback",
+     "closed loops"
+    ],
+    [
+     "Linux kernel maintainer model",
+     "the right to say no"
+    ]
+   ],
+   "claim": "Convergence on intention needs a closed loop: inference proposes, deterministic code accepts or rejects, humans steer and only tap.",
+   "deps": [],
+   "id": "C",
+   "kind": "combo",
+   "mine": "Raptor's rule as a general claim: put inference only where meaning must be read; everything else is plumbing you can prove.",
+   "parent": "R",
+   "pillar": "C",
+   "title": "Close the Loop"
+  },
+  {
+   "borrowed": [
+    [
+     "Warren Weaver, 1949, intro to Shannon's theory",
+     "levels A (technical), B (semantic), C (effect)"
+    ],
+    [
+     "Marwick and boyd, 2011, context collapse",
+     "every frame reads at once"
+    ],
+    [
+     "H. P. Grice, implicature",
+     "said vs meant"
+    ]
+   ],
+   "claim": "Phones are portals with error correction on the bits, not the idea. Communication needs correction at the level of intended meaning.",
+   "deps": [
+    "A4"
+   ],
+   "id": "C1",
+   "kind": "combo",
+   "mine": "Building the correction loop for Weaver's level B: carry the intent, check 'is this what you meant?', count repeats as the loss.",
+   "parent": "C",
+   "pillar": "C",
+   "title": "Error-Correcting Meaning"
+  },
+  {
+   "borrowed": [
+    [
+     "Marshall McLuhan, 'the medium is the message', 1964",
+     ""
+    ],
+    [
+     "Levent Alpöge, remark.pdf (alpo.ge/remark.pdf)",
+     "four plain pages of narrative"
+    ],
+    [
+     "'Always Clean' interactive post by Nick (author and URL not checked)",
+     "the interactive white paper"
+    ],
+    [
+     "Distill.pub (recall)",
+     "interactive research articles"
+    ]
+   ],
+   "claim": "Format choice is a statement of priorities: Alpöge's plain remark.pdf, an interactive explainer, a Marvel film. Formats form a volume, not a line; yes-and every community in the form it wants.",
+   "deps": [
+    "B3"
+   ],
+   "id": "C2",
+   "kind": "combo",
+   "mine": "Style transfer of one idea across the whole volume, by default, instead of fighting a community's norms.",
+   "parent": "C1",
+   "pillar": "C",
+   "title": "The Format Is the Priority"
+  },
+  {
+   "borrowed": [
+    [
+     "Gas dynamics: Mach cone and zone of silence",
+     "disturbances cannot travel upstream in supersonic flow"
+    ]
+   ],
+   "claim": "The wave reaches you before the warning can. By the time you face your trolley problem it is often already too late.",
+   "deps": [],
+   "id": "C3",
+   "kind": "move",
+   "mine": "Using supersonic flow as a lens on history and decisions: the remedy is upstream design, not braver choices at the moment.",
+   "parent": "C",
+   "pillar": "C",
+   "title": "Supersonic Tsunami"
+  },
+  {
+   "borrowed": [
+    [
+     "Shigeo Shingo, poka-yoke",
+     "mistake-proofing"
+    ],
+    [
+     "Titanic binocular locker key (historical account; details not checked)",
+     ""
+    ]
+   ],
+   "claim": "Titanic's lookouts lacked binoculars over a locker key. Designed with foresight, you weld them where they are needed so that human error cannot occur that way.",
+   "deps": [
+    "C3"
+   ],
+   "id": "C4",
+   "kind": "combo",
+   "mine": "Pairing the Titanic with the supersonic tsunami: since warnings lose the race, make the failure unreachable in advance.",
+   "parent": "C",
+   "pillar": "C",
+   "title": "Weld the Binoculars"
+  },
+  {
+   "borrowed": [
+    [
+     "Aircraft control surfaces",
+     "small surfaces steer big things"
+    ],
+    [
+     "Deterministic valve policy (his draft, not deployed)",
+     ""
+    ]
+   ],
+   "claim": "Steering happens at the output valve: nothing leaves without a deterministic check and, at consequence gates, his tap. Grounded means nothing is published, posted or sent.",
+   "deps": [
+    "C4"
+   ],
+   "id": "C5",
+   "kind": "combo",
+   "mine": "Treating the release valve, not the model, as the place where control lives.",
+   "parent": "C",
+   "pillar": "C",
+   "title": "The Valve Is the Control Surface"
+  },
+  {
+   "borrowed": [
+    [
+     "Automotive clay modelling",
+     "clay for the sculptor, surfaced CAD for production"
+    ],
+    [
+     "Ford, Parsons and Kua, fitness functions",
+     "automated architecture checks"
+    ]
+   ],
+   "claim": "Prototype in clay with any tool; only typed rows enter the sheet; code accepts or rejects; the maintainer may only subtract.",
+   "deps": [
+    "C5"
+   ],
+   "id": "C6",
+   "kind": "combo",
+   "mine": "The whole loop as Spencer's working method: mess is welcome in clay and never ships.",
+   "parent": "C",
+   "pillar": "C",
+   "title": "Clay In, Clean Sheet Out"
+  },
+  {
+   "borrowed": [
+    [
+     "DO-178C software levels",
+     "checks scale with consequence"
+    ],
+    [
+     "Separation of duties, four-eyes",
+     ""
+    ]
+   ],
+   "claim": "Cheap iteration runs solo; anything crossing a consequence door runs as a crew of specialists where no role accepts its own work.",
+   "deps": [
+    "C8"
+   ],
+   "id": "C7",
+   "kind": "combo",
+   "mine": "Stakes set the mode per job by a pure function, so the same work can be a garage project or a film crew.",
+   "parent": "C",
+   "pillar": "C",
+   "title": "Hire the Spencer or Hire the Crew"
+  },
+  {
+   "borrowed": [
+    [
+     "Yao et al., 2024, tau-bench pass^k (arXiv 2406.12045)",
+     "consistency metric"
+    ],
+    [
+     "Battle formats in freestyle competition",
+     ""
+    ]
+   ],
+   "claim": "A release is proven by passing the frozen gate set k times in a row, not by one lucky run. One miss resets the count.",
+   "deps": [
+    "A1"
+   ],
+   "id": "C8",
+   "kind": "combo",
+   "mine": "Bringing the competition battle format from unicycle and dance battles into software release.",
+   "parent": "C",
+   "pillar": "C",
+   "title": "Battle Format"
+  },
+  {
+   "borrowed": [
+    [
+     "P. W. Anderson, 'More Is Different', 1972",
+     "emergence"
+    ],
+    [
+     "Mechanism design (recall)",
+     "incentives that align"
+    ]
+   ],
+   "claim": "Incubate people, let them pursue what they want, align their vectors through incentives, and emergence is good. Fighting still produces emergence, just not the kind you want.",
+   "deps": [
+    "C"
+   ],
+   "id": "D",
+   "kind": "combo",
+   "mine": "Society as an emergence engine you steer with incentives, shown through visualizations people can apply to themselves.",
+   "parent": "R",
+   "pillar": "D",
+   "title": "Emergence on Purpose"
+  },
+  {
+   "borrowed": [
+    [
+     "Disney, Fantasia, 1940",
+     "the Sorcerer's Apprentice"
+    ],
+    [
+     "Runions et al., 2007, space colonization",
+     "branching growth"
+    ]
+   ],
+   "claim": "Not recreating nature, doing what nature did with our own atoms: a lighting rig that grows out of the ground like a plant, fixtures blooming like flowers.",
+   "deps": [
+    "A3"
+   ],
+   "id": "D1",
+   "kind": "combo",
+   "mine": "Technology grown like nature as the visual answer to tools-as-weapons.",
+   "parent": "D",
+   "pillar": "D",
+   "title": "Grown, Not Built"
+  },
+  {
+   "borrowed": [
+    [
+     "Judy Singer, 'neurodiversity', 1998 (recall)",
+     ""
+    ],
+    [
+     "Anthropic logo shape (his visual reference)",
+     ""
+    ]
+   ],
+   "claim": "People are shaped like the Anthropic logo, then pushed through one round hole until they are sad spheres. Maybe the DSM is a menu of superpowers.",
+   "deps": [
+    "B2"
+   ],
+   "id": "D2",
+   "kind": "move",
+   "mine": "The blob versus sphere image and the DSM-as-menu reframe.",
+   "parent": "D",
+   "pillar": "D",
+   "title": "Thriving Blobs, Not Sad Spheres"
+  },
+  {
+   "borrowed": [
+    [
+     "Lean and Mathlib",
+     "the judge"
+    ],
+    [
+     "Levent Alpöge",
+     "remark.pdf"
+    ]
+   ],
+   "claim": "Unicycling had gravity as its judge so nobody had to be trusted; mathematics now has Lean. Give flowers for good work and add people's lights together.",
+   "deps": [
+    "A2",
+    "B1"
+   ],
+   "id": "D3",
+   "kind": "combo",
+   "mine": "The rover move aimed at mathematics, and curation as adding lights.",
+   "parent": "D",
+   "pillar": "D",
+   "title": "Flowers for the Weird"
+  },
+  {
+   "borrowed": [
+    [
+     "The sum of great engineering achievements",
+     "the shape of the work ahead"
+    ]
+   ],
+   "claim": "Tools are dual-use; bigger tools on each other get scary. We are launching tomorrow with no avionics team. You cannot succeed by accident; you build the new atom on purpose.",
+   "deps": [
+    "C3",
+    "C5"
+   ],
+   "id": "D4",
+   "kind": "combo",
+   "mine": "The new atom: the best of humanity plus the control system to make sense of it, closed-loop.",
+   "parent": "D",
+   "pillar": "D",
+   "title": "Succeed on Purpose"
+  },
+  {
+   "borrowed": [
+    [
+     "Claude Shannon, 1937 master's thesis (recall)",
+     "Boolean logic as switching circuits"
+    ],
+    [
+     "Photoshop blend modes",
+     "darken/lighten as per-pixel min/max"
+    ],
+    [
+     "Convex and star-body geometry: radial functions (recall)",
+     "intersection takes the min radius, union the max"
+    ],
+    [
+     "Red pill or blue pill; the two-buttons meme",
+     "the choice image"
+    ]
+   ],
+   "claim": "Stack every person as a blobby Claude-logo shape around one center and push the stack through a gate. AND (intersection) keeps only what everyone shares; OR (union) keeps everyone. Both round toward a sphere, one small and one big. Intention picks the gate.",
+   "deps": [
+    "D2",
+    "A2"
+   ],
+   "id": "D5",
+   "kind": "move",
+   "mine": "The whole stack as one image: thriving blobs, sad spheres, Shannon's gates and intention in one picture. Candidate root visual. The big sphere is OR, the union; AND is the cut-to-fit sad sphere.",
+   "parent": "D",
+   "pillar": "D",
+   "title": "AND Gate or OR Gate on Humanity"
+  },
+  {
+   "borrowed": [
+    [
+     "Juice WRLD, 'Empty Out Your Pockets' music video (director and credits not checked)",
+     "the spiral and the flight"
+    ],
+    [
+     "Donald Glover",
+     "movement reference"
+    ],
+    [
+     "Kanye West's sampling",
+     "sampling as method"
+    ],
+    [
+     "Tesla FSD disengagement reports",
+     "every failure is a labeled example"
+    ]
+   ],
+   "claim": "His avatar, styled as he wants and moving like Donald Glover, is thrust up a spiral like Juice WRLD in 'Empty Out Your Pockets': helped and hurt by his heroes, sprinting, needing solid structure at height. The sum of his influences, keeping the good and using the bad as the feedback signal.",
+   "deps": [
+    "D5",
+    "C"
+   ],
+   "id": "D6",
+   "kind": "combo",
+   "mine": "Sampling a video's motion and metaphor without showing it, and reading every failure as an FSD disengagement that becomes a deterministic fix.",
+   "parent": "D",
+   "pillar": "D",
+   "title": "Sprint Up the Spiral"
+  },
+  {
+   "borrowed": [
+    [
+     "Expedition base camps",
+     "a shared point to return to"
+    ],
+    [
+     "Free-range childhood (cultural memory; no data checked)",
+     "freedom with a curfew"
+    ]
+   ],
+   "claim": "The OR gate makes a clean big sphere only if everyone shares one center; misaligned, you get a blurry sphere. A shared frame of truth is base camp: agree where home is, then roam as far as you like and come home before dinner.",
+   "deps": [
+    "C1"
+   ],
+   "id": "D7",
+   "kind": "move",
+   "mine": "Turning the geometric precondition into the social one: alignment on base reality is what makes more freedom safe, like the free-range childhood many people remember losing.",
+   "parent": "D5",
+   "pillar": "D",
+   "title": "Base Camp"
+  },
+  {
+   "borrowed": [
+    [
+     "Launch cost per kilogram to orbit, before and after Falcon 9 (data source to cite; not checked this pass)",
+     ""
+    ],
+    [
+     "NASA COTS program (recall)",
+     "public funding that also shaped the before and after"
+    ]
+   ],
+   "claim": "Some arguments end at a graph: SpaceX and mass to orbit has a clear before and after. Stack enough indisputable data and lies lose their power, because everyone knows the right thing.",
+   "deps": [
+    "D7"
+   ],
+   "id": "D8",
+   "kind": "combo",
+   "mine": "Using data inflection points as the answers to a stack of obviously answerable questions.",
+   "parent": "D5",
+   "pillar": "D",
+   "title": "Before and After"
+  },
+  {
+   "borrowed": [
+    [
+     "Sugiyama et al., 2008, traffic jams without bottlenecks (recall)",
+     "waves from nothing"
+    ],
+    [
+     "Stern et al., 2018, one automated car damping waves (recall)",
+     "a few calm drivers smooth everyone"
+    ]
+   ],
+   "claim": "Braking too hard without a control system makes waves that travel back through traffic: you are stuck in it and causing it. A society in crisis does the same, so it needs enough diversity that some people stay calm.",
+   "deps": [
+    "C3"
+   ],
+   "id": "D9",
+   "kind": "combo",
+   "mine": "Calm people as the dampers of a society, and diversity as robustness, not decoration.",
+   "parent": "D5",
+   "pillar": "D",
+   "title": "Phantom Traffic Waves"
+  },
+  {
+   "borrowed": [
+    [
+     "Eliyahu Goldratt, theory of constraints",
+     "work the bottleneck"
+    ],
+    [
+     "The NBA draft",
+     "a draft people want to be picked in"
+    ]
+   ],
+   "claim": "Swarm the society's critical bottleneck with the best people through a draft like the NBA's, where everyone wants the chance, never a wartime draft. Who do you want saving you, someone reluctant or someone who made it their life's mission?",
+   "deps": [
+    "D7",
+    "C7"
+   ],
+   "id": "D10",
+   "kind": "combo",
+   "mine": "Volunteer drafting onto the current bottleneck as the default way to meet the permanent emergency.",
+   "parent": "D5",
+   "pillar": "D",
+   "title": "Draft Day for the Bottleneck"
+  },
+  {
+   "borrowed": [
+    [
+     "C. S. Peirce, fallibilism and the community of inquiry (recall)",
+     "truth as what inquiry converges on"
+    ],
+    [
+     "Sensor fusion: a shared reference frame before estimation",
+     "frames first, then the estimate"
+    ]
+   ],
+   "claim": "Aligning everyone's frame gives consensus, not truth: necessary, not sufficient. The aligned sphere is not in the right place yet; it is the input a closed-loop control system can then steer toward truth.",
+   "deps": [
+    "C",
+    "R"
+   ],
+   "id": "D11",
+   "kind": "combo",
+   "mine": "Placing consensus as the measurement the loop needs, not the answer it gives.",
+   "parent": "D7",
+   "pillar": "D",
+   "title": "Consensus Is Not Truth"
+  },
+  {
+   "borrowed": [
+    [
+     "Proportional navigation (missile guidance)",
+     "aim where the target will be"
+    ],
+    [
+     "W. Ross Ashby, law of requisite variety, 1956",
+     "a controller needs at least the variety of what it controls"
+    ]
+   ],
+   "claim": "Existential risk is a competence race: to catch a drone that is running away you must outperform it physically and conceptually, accelerating into where it will be, which takes very good models.",
+   "deps": [
+    "C3",
+    "D11"
+   ],
+   "id": "D12",
+   "kind": "combo",
+   "mine": "Framing what comes next as interception: prediction and control must beat the thing being chased.",
+   "parent": "D5",
+   "pillar": "D",
+   "title": "Intercept the Drone"
+  },
+  {
+   "borrowed": [
+    [
+     "Kenneth Arrow, impossibility theorem, 1951",
+     "the stacked paradoxes of voting"
+    ],
+    [
+     "Jason Brennan, Against Democracy, 2016 (recall)",
+     "epistocracy"
+    ],
+    [
+     "Liquid (delegative) democracy",
+     "each person chooses whom to defer to, per topic"
+    ]
+   ],
+   "claim": "Aggregate every person's intention with weights, closed-loop, instead of compressing a probability cloud into a binary vote. Defer to people who studied a domain without disenfranchising anyone.",
+   "deps": [
+    "C1"
+   ],
+   "id": "D13",
+   "kind": "combo",
+   "mine": "Democracy steering by what it is trying to do, not what it ends up doing, as an information problem.",
+   "parent": "D11",
+   "pillar": "D",
+   "title": "Weighted Intention, Not Binary Votes"
+  },
+  {
+   "borrowed": [
+    [
+     "Fluid dynamics: vortices in turbulent flow",
+     ""
+    ],
+    [
+     "Protected research labs and tenure (recall)",
+     "insulated time"
+    ]
+   ],
+   "claim": "In a turbulent world, a vortex can be an insulated bubble that keeps people safe while chaos goes on around it. A colony of such bubbles, always growing, raises the next problem-solvers before we know what we need.",
+   "deps": [
+    "D7"
+   ],
+   "id": "D14",
+   "kind": "combo",
+   "mine": "Protected bubbles as the training ground for unknown future problems.",
+   "parent": "D9",
+   "pillar": "D",
+   "title": "Vortices That Keep People Safe"
+  },
+  {
+   "borrowed": [
+    [
+     "Benoit Mandelbrot, 'How Long Is the Coast of Britain?', 1967",
+     "length depends on the ruler"
+    ],
+    [
+     "Lewis Fry Richardson, coastline measurements",
+     ""
+    ]
+   ],
+   "claim": "History branches into dead ends (Neanderthals, dinosaurs), and counting them is like measuring a coastline: the number depends on how close you look. Keep growing problem-solvers or become one of the dead ends.",
+   "deps": [
+    "D14"
+   ],
+   "id": "D15",
+   "kind": "combo",
+   "mine": "Dead ends as a fractal, and continual incubation as how not to be one.",
+   "parent": "D",
+   "pillar": "D",
+   "title": "Cul-de-Sacs of History"
+  },
+  {
+   "borrowed": [
+    [
+     "John Rawls, veil of ignorance, 1971",
+     "agree on the rules before knowing your place"
+    ],
+    [
+     "Kenneth Arrow, 1951, and Gibbard-Satterthwaite (recall)",
+     "limits: no aggregation rule meets every fairness criterion"
+    ],
+    [
+     "Bug bounties and red teaming",
+     "paid, invited attack makes systems stronger"
+    ],
+    [
+     "Eric Raymond, 'given enough eyeballs, all bugs are shallow', 1999",
+     "open-source review"
+    ],
+    [
+     "Tomography (CT, MRI)",
+     "more projections, better reconstruction"
+    ]
+   ],
+   "claim": "No one decides who is right. The control algorithm carries no morality, like an elevator's deceleration curve or a Raptor whose thrust is its proof. Everyone agrees on the frames it must satisfy before applying their own, anyone can add frames to stress-test it, and it gets better under attack, like an MRI of concept space where more frames mean more error correction.",
+   "deps": [
+    "D13",
+    "C6",
+    "C8",
+    "C1"
+   ],
+   "id": "D16",
+   "kind": "combo",
+   "mine": "Answering 'so you write the algorithm and become king?' by making the algorithm's tests the shared, open, growing part, and treating attacks as error correction.",
+   "parent": "D13",
+   "pillar": "D",
+   "title": "No King, Just Frames"
+  },
+  {
+   "borrowed": [
+    [
+     "Bug bounty programs",
+     "paid, invited attack"
+    ],
+    [
+     "F. A. Hayek, 'The Use of Knowledge in Society', 1945 (recall)",
+     "coordination without a coordinator"
+    ],
+    [
+     "Stigmergy (recall)",
+     "agents coordinate through shared traces, not a boss"
+    ]
+   ],
+   "claim": "The claim that survives is explicit, open to challenge and hardened by attack: invite the most competent people to find the worst failure modes, because that is another way to plan. Planners plan and discoverers discover, and neither is punished for not being the other. Nobody is the coordinator: shared principles make everyone the coordinator of their own situation, with no maintainer of humanity's code base.",
+   "deps": [
+    "D16",
+    "C6"
+   ],
+   "id": "D17",
+   "kind": "combo",
+   "mine": "Planning as failure-hunting, both temperaments kept, and coordination by principles instead of by a person.",
+   "parent": "D16",
+   "pillar": "D",
+   "title": "A Bug Bounty for Society"
+  },
+  {
+   "borrowed": [
+    [
+     "Robin Hanson, futarchy, 2000 (recall)",
+     "'vote on values, bet on beliefs'"
+    ],
+    [
+     "Polis and vTaiwan; X Community Notes bridging (recall)",
+     "rank what is agreed across groups that usually disagree"
+    ],
+    [
+     "Buterin, Hitzig and Weyl, quadratic funding, 2018; Gitcoin (recall)",
+     "many small voices outweigh one large one"
+    ],
+    [
+     "IETF, 'rough consensus and running code' (RFC 7282)",
+     "objections addressed, not votes counted; working code as proof"
+    ],
+    [
+     "Nakamoto consensus (Bitcoin, 2008)",
+     "Sybil resistance: weight must be costly to fake"
+    ],
+    [
+     "The DAO hack and Ethereum hard fork, 2016 (recall)",
+     "code-is-law failed; people overrode it, and the fork let both sides exit"
+    ]
+   ],
+   "claim": "Draft proposal from decentralized-trust practice: everyone gets an equal voice on values, found by bridging consensus. Beliefs about what works are weighted by track record, not credentials. Frames are filed as tests, bounty-style. Changes ship by rough consensus and running code. Forking stays possible as the last check.",
+   "deps": [
+    "D13",
+    "C8"
+   ],
+   "id": "D18",
+   "kind": "combo",
+   "mine": "Splitting values from beliefs answers 'who sets the weights': the record sets them, and only for questions of fact.",
+   "parent": "D17",
+   "pillar": "D",
+   "title": "Values Vote, Beliefs Bet"
+  }
+ ],
+ "pillars": {
+  "A": {
+   "color": "#2a78d6",
+   "name": "Atoms: what ideas are made of"
+  },
+  "B": {
+   "color": "#eb6834",
+   "name": "Intuition: how you come to know what you want"
+  },
+  "C": {
+   "color": "#1baf7a",
+   "name": "The loop: how convergence is kept honest"
+  },
+  "D": {
+   "color": "#eda100",
+   "name": "Emergence: why it matters at scale"
+  },
+  "R": {
+   "color": "#52514e",
+   "name": "Root"
+  }
+ },
+ "root": "R",
+ "sequences": {
+  "ai": [
+   "R",
+   "C1",
+   "C2",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "C4",
+   "C3",
+   "D4",
+   "D13",
+   "D16",
+   "D17",
+   "D18"
+  ],
+  "math": [
+   "B1",
+   "A1",
+   "C8",
+   "D5",
+   "D7",
+   "C6",
+   "C3",
+   "R",
+   "D3"
+  ],
+  "me": [
+   "R",
+   "B",
+   "B3",
+   "B2",
+   "A",
+   "A1",
+   "A2",
+   "A3",
+   "C",
+   "C1",
+   "D",
+   "D2",
+   "D5",
+   "D7",
+   "D11"
+  ],
+  "public": [
+   "D2",
+   "D5",
+   "D7",
+   "D11",
+   "D8",
+   "D9",
+   "D14",
+   "D10",
+   "D12",
+   "D13",
+   "D16",
+   "D17",
+   "D6",
+   "R"
+  ]
+ }
+}

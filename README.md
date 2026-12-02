@@ -1,42 +1,28 @@
 # Already Mapped
 
-**Already mapped. Always true.**
+**Any of 38 ideas in about five yes/no questions.** By Spencer Hochberg.
 
-By Spencer Hochberg
+## [Explore it at already-mapped.spencerhochberg.com](https://already-mapped.spencerhochberg.com)
 
-## One idea
+[![The map: 38 ideas joined into a binary tree. Battle Format is picked, and its five yes/no answers, 10010, are lit from the center out.](images/map.png)](https://already-mapped.spencerhochberg.com)
 
-**A system can get better at what it does. It only finds out whether that is what you meant when a check enters at the place where it decides.**
+**The map.** Tap any idea and its yes/no questions light up from the center out; the answers are its address.
 
-The same mechanism, built three times at three sizes:
+[![Feel the limit: bars for H, the tree's average questions and a flat list, a demand slider, and the tree rebuilt for that demand.](images/limit.png)](https://already-mapped.spencerhochberg.com/#limit)
 
-| Size | Where the check enters | What happened | Open it |
-|---|---|---|---|
-| **The cell** | A proved rule, wired into the place a model answers | Two models shared 1,172 wrong answers on "is n prime" (of 11,994). Wired in: 28. The same rule in a random place: 1,127. | [ground/wire-test/FINDINGS.md](ground/wire-test/FINDINGS.md) |
-| **The harness** | A record of every step, so anyone can check what happened | Each idea, test and file traces back to its source; the numbers below rerun from one script. | [SOURCES.md](SOURCES.md), [map/](map/) |
-| **The person** | Your one bit (Plus One), entering where the next cut is made | Two edits of a trick are both fine picks; his third choice names what both missed, and the next cut lands the way he meant. | [ground/STORY.md](ground/STORY.md) |
+**The limit.** Make some ideas far more wanted and the floor drops. Entropy (Shannon 1948) and Huffman's tree (1952) are recomputed on every move.
 
-Learn it once at the cell; recognize it at the harness and at the person. Everything else in this repository sits behind these three.
+[![The trail map: 38 ideas as a ski resort, with four lifts, runs rated green to double black, and a gold gondola through the cell, the harness and the person.](images/trail.png)](https://already-mapped.spencerhochberg.com/#trail)
 
-## The trail map
+**The trail map.** The same 38 ideas as a ski resort. Each run is rated by how many other ideas you need first; start on the greens.
 
-![The trail map: 38 ideas as a ski resort. A base lodge, four lifts, 37 runs rated green to double black by how many other ideas each needs first, and a gondola through the three sizes.](trail.png)
+[![The wire test: 1,172 shared mistakes as dots. Written in at the answer, 29 are left; the same rule in a random place leaves 1,128.](images/wire.png)](https://already-mapped.spencerhochberg.com/#wire)
 
-Know the shape before you go. Each run is rated by how many other ideas you need first; start on the greens. Nothing here is hard: even a double black, you can slide down on your butt. ([map/TRAIL.md](map/TRAIL.md); rebuild with `python3 map/trail.py`)
+**The wire test.** Two models shared 1,172 wrong answers on "is n prime" (of 11,994). The proved rule, grown to full size and written in where each model decides, leaves 29; the same rule in a random place leaves 1,128 (28 and 1,127 with the Lean-compiled rule wired in one pass). [FINDINGS.md](ground/wire-test/FINDINGS.md) has every row and its check.
 
-## Where everything is
+The films are coming.
 
-![The map: 38 ideas joined into a binary tree. Each ring out from the center is one yes/no question.](map.png)
-
-Any of these 38 ideas in about five yes/no questions: the Spencer limit is 5.17.
-
-| Part | Direction | What it is | Folder |
-|---|---|---|---|
-| **Already Clean** | top down | the essay: the claim stated whole | [clean/](clean/) |
-| **The map** | bottom up | the field guide: 38 ideas, each with its address, and the math of the limit | [map/](map/) |
-| **The ground** | in the world | the films and the measured tests (the wire test) | [ground/](ground/) |
-
-Also here: [plan/](plan/) (the plan being implemented, and the page that draws the map above) and [specs/](specs/) (the build specs behind it). [SOURCES.md](SOURCES.md) lists where every file came from.
+---
 
 ## The numbers
 
@@ -46,12 +32,8 @@ Also here: [plan/](plan/) (the plan being implemented, and the page that draws t
 | L, the map's tree (Huffman 1952; always within one question of H) | 5.222 |
 | A flat list (log₂ 38, every idea equal) | 5.248 |
 
-Weight per idea = 1 + how many of the four audience reading routes include it. That is a provisional demand proxy until real visit data exists, so today's weights are nearly flat and the tree beats a flat list by only a little. With uneven weights the tree can beat a flat list by more.
+Weight per idea = 1 + how many of the four audience reading routes include it, a provisional demand proxy until real visit data exists. Check them with `python3 map/spencer_limit.py && python3 map/test_spencer_limit.py` (Python 3 standard library only).
 
-## How to check the numbers
+## What is here
 
-```
-python3 map/spencer_limit.py && python3 map/test_spencer_limit.py
-```
-
-Python 3 standard library only. It reads [map/idea-topology.json](map/idea-topology.json) and prints H, L, log₂ 38 and L/H. `python3 plan/build.py` rebuilds the map page from the same file; it reproduces [plan/index.html](plan/index.html) byte for byte.
+[clean/](clean/) the essay · [map/](map/) the 38 ideas and the math of the limit · [ground/](ground/) the measured tests · [site/](site/) the page above, rebuilt with `python3 site/build.py` · [plan/](plan/) · [specs/](specs/) · [SOURCES.md](SOURCES.md) lists where every file came from.
