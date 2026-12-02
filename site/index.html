@@ -205,10 +205,221 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .essay .math{font-size:var(--f13)}
   .treebox{max-height:none}
 }
+/* meet: the proved tree rising to meet the grown net (hero) */
+.meet{position:relative;padding:18px 0 0;background:var(--bg)}
+.meet-q{max-width:760px;margin:0 auto;padding:0 16px;text-align:center;font:500 var(--f22)/1.3 var(--sans);color:var(--ink);letter-spacing:-.005em}
+.meet-c{position:relative;width:100%;height:clamp(440px,62vh,620px);margin-top:6px}
+.meet-c canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.meet .honest{max-width:820px;margin:4px auto 0;padding:0 16px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+
+<div class="meet" id="meet">
+  <p class="meet-q">How do I make a binary tree from first principles… all the way up?</p>
+  <div class="meet-c"><canvas id="meetc" role="img" aria-label="A proved binary tree, warm, rises from the bottom: the digits of a number feed four exact pieces (divisible by 2, 3, 5, 7) that join pairwise into one. A learned lattice, lilac, grows down from the top. They meet at layer 14 of 28, and each node lights its wire with the measured result: 100%, 100%, 95%, 87%, and 99% for all four at once."></canvas></div>
+  <p class="honest"><b>Measured numbers, drawn picture.</b> Each number: how often Qwen2.5-7B’s answer follows the proved tree when the tree’s value is written into that wire (layer 14 of 28, held-out numbers, weaker direction; a random place: 0 to 18%). The joins, layout and lattice are drawn. Sources: <a href="https://github.com/spencerhochberg/already-mapped/blob/main/ground/wire-test/results-digit-splice.json">results-digit-splice.json</a>, <a href="https://github.com/spencerhochberg/already-mapped/blob/main/ground/wire-test/results-digit-joint.json">results-digit-joint.json</a>.</p>
+</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('meetc'); if(!cv||!cv.getContext) return;
+var ctx=cv.getContext('2d');
+/* Measured, ground/wire-test/results-digit-splice.json (splice.counterfactual.D*.crafted_value) and
+   results-digit-joint.json (joint.arms.joint_das_32d_pattern): Qwen2.5-7B, layer 14, last-digit position.
+   a = made composite, b = made prime; shown: the weaker of the two. k = size of the learned place. */
+var WIRES=[{p:2,a:1,b:1,k:8},{p:3,a:1,b:1,k:8},{p:5,a:1,b:0.9533,k:8},{p:7,a:1,b:0.8733,k:8}];
+var ALL={a:1,b:0.99,k:32};
+var LAYERS=28, MEET=14;
+var NS=[1766,1131,1091,1800,1367,1296,1754,1811,1170,277]; /* the tree is computed here exactly: n mod p */
+var AM='255,181,74', LI='196,178,255', LI2='155,123,255', BG='#07080c';
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var qs=new URLSearchParams(location.search), fixedT=qs.has('meet-t')?+qs.get('meet-t'):null;
+var T0=3900, C=2800; /* intro ends, loop cycle (ms) */
+var W,H,dpr,L,lat,cache=null;
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function cl(x){return x<0?0:x>1?1:x;}
+function ramp(t,a,b){return cl((t-a)/(b-a));}
+function ease(x){x=cl(x);return x*x*(3-2*x);}
+function layout(){
+  var r=cv.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  var phone=W<560, tw=Math.min(W-32,720), x0=(W-tw)/2;
+  var top=phone?34:40, M=Math.round(H*0.47), sp=H-M;
+  L={phone:phone,top:top,M:M,rootY:M+sp*0.17,orY:M+sp*0.40,leafY:M+sp*0.63,digY:H-22,cx:W/2,
+     leaves:[0,1,2,3].map(function(i){return x0+tw*(i+0.5)/4;})};
+  L.ors=[(L.leaves[0]+L.leaves[1])/2,(L.leaves[2]+L.leaves[3])/2];
+  L.sockets=L.leaves.concat([L.cx]);
+  var R=rng(20261201), g=phone?12:15, rows=LAYERS-MEET+1;
+  lat={rows:[],down:[]};
+  for(var ri=0;ri<rows;ri++){
+    var y=top+(M-top)*ri/(rows-1), n=Math.floor(W/g)+1, off=(W-(n-1)*g)/2, row=[];
+    for(var i=0;i<n;i++){
+      var x=off+i*g+(R()-0.5)*g*0.7, yy=y+(ri===rows-1?0:(R()-0.5)*3);
+      var near=false; if(ri===rows-1) for(var s=0;s<5;s++) if(Math.abs(x-L.sockets[s])<12) near=true;
+      row.push({x:x,y:yy,a:(0.3+R()*0.5)*fade(x),s:0.7+R()*0.9,hide:near});
+    }
+    lat.rows.push(row);
+  }
+  for(ri=1;ri<rows;ri++){
+    var A=lat.rows[ri-1],B=lat.rows[ri],dn=[];
+    for(i=0;i<A.length;i++){
+      var m=2+(R()<0.35?1:0),list=[];
+      for(var j=0;j<m;j++){var k=Math.max(0,Math.min(B.length-1,Math.round(i*B.length/A.length+(R()-0.5)*7)));
+        if(!B[k].hide) list.push({k:k,w:(0.03+Math.pow(R(),2)*0.22)*Math.min(fade(A[i].x),fade(B[k].x))});}
+      dn.push(list);
+    }
+    lat.down.push(dn);
+  }
+  cache=null;
+}
+function fade(x){var e=W*0.1;return cl(Math.min(x/e,(W-x)/e));}
+function drawLattice(c,t){
+  var rows=lat.rows.length;
+  c.lineWidth=0.8;
+  for(var ri=1;ri<rows;ri++){
+    var tr=120+ri*110, u=ease(ramp(t,tr-110,tr)); if(u<=0) continue;
+    var A=lat.rows[ri-1],B=lat.rows[ri],dn=lat.down[ri-1];
+    for(var i=0;i<A.length;i++) for(var j=0;j<dn[i].length;j++){
+      var e=dn[i][j],b=B[e.k],a=A[i];
+      c.strokeStyle='rgba('+LI+','+e.w.toFixed(3)+')';
+      c.beginPath();c.moveTo(a.x,a.y);c.lineTo(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u);c.stroke();
+    }
+  }
+  for(ri=0;ri<rows;ri++){
+    var v=ease(ramp(t,120+ri*110,320+ri*110)); if(v<=0) continue;
+    var row=lat.rows[ri];
+    for(var q=0;q<row.length;q++){var p=row[q]; if(p.hide) continue;
+      c.fillStyle='rgba('+LI+','+(p.a*v).toFixed(3)+')';
+      c.beginPath();c.arc(p.x,p.y,p.s,0,6.2832);c.fill();}
+  }
+}
+function lattice(t){
+  if(t<1900){drawLattice(ctx,t);return;}
+  if(!cache){cache=document.createElement('canvas');cache.width=cv.width;cache.height=cv.height;
+    var c2=cache.getContext('2d');c2.setTransform(dpr,0,0,dpr,0,0);drawLattice(c2,1e9);}
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(cache,0,0);ctx.restore();
+}
+/* a lilac packet descends the lattice into socket s; its path is drawn from the socket upward */
+function netPath(s,seed){
+  var R=rng(seed),rows=lat.rows.length,x=L.sockets[s],pts=[{x:x,y:L.M}];
+  for(var ri=rows-2;ri>=0;ri--){var row=lat.rows[ri],best=row[0],bd=1e9,tx=x+(R()-0.5)*(L.phone?40:60);
+    for(var i=0;i<row.length;i++){var d=Math.abs(row[i].x-tx);if(d<bd){bd=d;best=row[i];}}
+    x=best.x;pts.push({x:best.x,y:best.y});}
+  return pts.reverse();
+}
+function along(pts,u){var f=cl(u)*(pts.length-1),i=Math.min(pts.length-2,Math.floor(f)),r=f-i;
+  return {x:pts[i].x+(pts[i+1].x-pts[i].x)*r,y:pts[i].y+(pts[i+1].y-pts[i].y)*r};}
+function dot(x,y,r,col,a,glow){
+  if(glow){var gr=ctx.createRadialGradient(x,y,0,x,y,r*4);gr.addColorStop(0,'rgba('+col+','+(0.5*a).toFixed(3)+')');gr.addColorStop(1,'rgba('+col+',0)');
+    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,r*4,0,6.2832);ctx.fill();}
+  ctx.fillStyle='rgba('+col+','+a.toFixed(3)+')';ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();
+}
+function seg(x1,y1,x2,y2,u,col,a,w){if(u<=0)return;ctx.strokeStyle='rgba('+col+','+a.toFixed(3)+')';ctx.lineWidth=w;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1+(x2-x1)*u,y1+(y2-y1)*u);ctx.stroke();}
+var placed=[];
+function label(txt,x,y,align,col,font,raise){
+  ctx.font=font;var w=ctx.measureText(txt).width,h=parseInt(font.match(/(\d+)px/)[1],10)+6,pad=5;
+  var x0=align==='right'?x-w:align==='center'?x-w/2:x, r={x:x0-pad,y:y-h/2,w:w+pad*2,h:h};
+  for(var k=0;k<6;k++){var hit=false;for(var i=0;i<placed.length;i++){var o=placed[i];
+      if(r.x<o.x+o.w+3&&o.x<r.x+r.w+3&&r.y<o.y+o.h+3&&o.y<r.y+r.h+3){hit=true;break;}}
+    if(!hit||!raise)break; r.y-=h+4;}
+  placed.push(r);
+  ctx.fillStyle='rgba(7,8,12,.86)';ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(r.x,r.y,r.w,r.h,5);else ctx.rect(r.x,r.y,r.w,r.h);ctx.fill();
+  ctx.fillStyle=col;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,r.x+pad,r.y+r.h/2+0.5);
+}
+function nAt(t){return t<T0?NS[0]:NS[Math.floor((t-T0)/C)%NS.length];}
+function frame(t){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+  ctx.lineCap='round';
+  lattice(t);
+  var n=nAt(t),loop=t>=T0,ph=loop?(t-T0)%C:0;
+  var lit=WIRES.map(function(w){return n%w.p===0;});
+  var orl=[lit[0]||lit[1],lit[2]||lit[3]],rootl=orl[0]||orl[1];
+  /* glow levels for this cycle */
+  var on=loop?ease(ramp(ph,700,900))*(1-0.65*ease(ramp(ph,2300,2800))):1;
+  var onOr=loop?ease(ramp(ph,1150,1250))*(1-0.65*ease(ramp(ph,2300,2800))):1;
+  var onRoot=loop?ease(ramp(ph,1450,1550))*(1-0.65*ease(ramp(ph,2300,2800))):1;
+  /* the meeting line: layer 14 */
+  var mv=ease(ramp(t,1500,2000));
+  if(mv>0){var gl=ctx.createLinearGradient(0,0,W,0);gl.addColorStop(0,'rgba('+LI+',0)');gl.addColorStop(.5,'rgba('+LI+','+(0.28*mv).toFixed(3)+')');gl.addColorStop(1,'rgba('+LI+',0)');
+    ctx.strokeStyle=gl;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,L.M);ctx.lineTo(W,L.M);ctx.stroke();}
+  /* net packets descending into the wires */
+  if(t>1900){for(var j=0;j<10;j++){var life=2600,off=j*life/10,cyc=Math.floor((t+off)/life),u=((t+off)%life)/life,s=(j+cyc)%5;
+    var pts=netPath(s,cyc*31+j*7+1),pa=along(pts,ease(u)),aa=0.85*Math.sin(Math.PI*cl(u*1.05))*ramp(t,1900,2400);
+    for(var tr=1;tr<=4;tr++){var pb=along(pts,ease(u-tr*0.02));dot(pb.x,pb.y,1.6-tr*0.25,LI,aa*(1-tr*0.22),false);}
+    dot(pa.x,pa.y,1.9,LI,aa,true);}}
+  /* tree: bottom-up. digits -> four exact pieces -> pairwise joins -> one */
+  var dg=ease(ramp(t,0,300)),leafA=ease(ramp(t,200,500)),e1=ease(ramp(t,500,800)),orA=ease(ramp(t,750,950)),e2=ease(ramp(t,950,1250)),rootA=ease(ramp(t,1200,1400));
+  var by=L.digY-14;
+  for(var i=0;i<4;i++){var lx=L.leaves[i];
+    seg(L.cx,by,lx,L.leafY+7,dg*leafA,AM,0.07+(lit[i]?0.22*on:0),1);
+    seg(lx,L.leafY,L.ors[i>>1],L.orY,e1,AM,0.45+(lit[i]?0.45*onOr:0),lit[i]?2.2:1.4);}
+  for(i=0;i<2;i++) seg(L.ors[i],L.orY,L.cx,L.rootY,e2,AM,0.45+(orl[i]?0.45*onRoot:0),orl[i]?2.4:1.5);
+  /* wires: each matched node threads up into its place in layer 14 */
+  var nodes=L.leaves.map(function(x){return {x:x,y:L.leafY};}).concat([{x:L.cx,y:L.rootY}]);
+  var specs=WIRES.concat([ALL]);
+  for(i=0;i<5;i++){var st=1800+i*220,th=ease(ramp(t,st,st+380)),nd=nodes[i];
+    if(th<=0) continue;
+    var gt=ctx.createLinearGradient(0,nd.y,0,L.M);gt.addColorStop(0,'rgba('+AM+',.55)');gt.addColorStop(1,'rgba('+LI+',.75)');
+    ctx.strokeStyle=gt;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(nd.x,nd.y-7);ctx.lineTo(nd.x,nd.y-7+(L.M-nd.y+7)*th);ctx.stroke();
+  }
+  /* amber packets rising */
+  if(loop){
+    for(i=0;i<4;i++) if(lit[i]){var lx2=L.leaves[i];
+      var u1=ramp(ph,300,700);if(u1>0&&u1<1)dot(L.cx+(lx2-L.cx)*ease(u1),by+(L.leafY-by)*ease(u1),2.2,AM,0.95,true);
+      var u2=ramp(ph,900,1400);if(u2>0&&u2<1)dot(lx2,L.leafY-7+(L.M-L.leafY+7)*ease(u2),2.2,AM,0.95,true);
+      var u3=ramp(ph,900,1200);if(u3>0&&u3<1){var ox=L.ors[i>>1];dot(lx2+(ox-lx2)*ease(u3),L.leafY+(L.orY-L.leafY)*ease(u3),2,AM,0.9,true);}}
+    for(i=0;i<2;i++) if(orl[i]){var u4=ramp(ph,1200,1500);if(u4>0&&u4<1)dot(L.ors[i]+(L.cx-L.ors[i])*ease(u4),L.orY+(L.rootY-L.orY)*ease(u4),2,AM,0.9,true);}
+    if(rootl){var u5=ramp(ph,1500,1750);if(u5>0&&u5<1)dot(L.cx,L.rootY-7+(L.M-L.rootY+7)*ease(u5),2.2,AM,0.95,true);}
+  }
+  /* nodes */
+  function node(x,y,r,a,litv){if(a<=0)return;
+    if(litv>0.01){dot(x,y,r,AM,a*litv,true);}
+    ctx.lineWidth=1.5;ctx.strokeStyle='rgba('+AM+','+(a*0.9).toFixed(3)+')';ctx.fillStyle='rgba(7,8,12,'+(a*(1-litv)).toFixed(3)+')';
+    ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();ctx.stroke();}
+  for(i=0;i<4;i++) node(L.leaves[i],L.leafY,6.5,leafA,lit[i]?on:0);
+  for(i=0;i<2;i++) node(L.ors[i],L.orY,5,orA,orl[i]?onOr:0);
+  node(L.cx,L.rootY,7.5,rootA,rootl?onRoot:0);
+  /* sockets: the learned place, k dots (8 per node, 32 for all four) */
+  for(i=0;i<5;i++){var sp_=specs[i],st2=1800+i*220+380,sa=ease(ramp(t,st2,st2+300));if(sa<=0)continue;
+    var sx=L.sockets[i],k=sp_.k,rr=k>8?11:7.5;
+    var arr=loop?(i<4?(lit[i]?ramp(ph,1400,1401)*(1-ramp(ph,1400,2100)):0):(rootl?ramp(ph,1750,1751)*(1-ramp(ph,1750,2450)):0)):(1-ramp(t,st2,st2+900));
+    dot(sx,L.M,rr*0.55,AM,0.35+0.6*arr,true);
+    for(var d=0;d<k;d++){var an=d/k*6.2832-1.5708*(1-sa);dot(sx+Math.cos(an)*rr*sa,L.M+Math.sin(an)*rr*sa,k>8?1.05:1.35,LI,0.9*sa,false);}
+  }
+  /* words last, on plates: never behind anything */
+  placed=[];
+  var mono=(L.phone?14:15)+'px ui-monospace,"SF Mono",Menlo,Consolas,monospace';
+  var monoB='600 '+mono;
+  var sans13='600 12px "Avenir Next",Avenir,-apple-system,"Segoe UI",Roboto,sans-serif';
+  if(dg>0){ctx.globalAlpha=dg;label(String(n),L.cx,L.digY,'center','rgba('+AM+',1)',monoB,false);ctx.globalAlpha=1;}
+  if(leafA>0){ctx.globalAlpha=leafA;for(i=0;i<4;i++){var right=i<2;label('÷'+WIRES[i].p,L.leaves[i]+(right?-13:13),L.leafY,right?'right':'left',lit[i]&&on>0.5?'rgba('+AM+',1)':'rgba(239,233,220,.82)',mono,false);}ctx.globalAlpha=1;}
+  if(rootA>0){ctx.globalAlpha=rootA;label('all four',L.cx+14,L.rootY-12,'left','rgba(239,233,220,.82)','500 13px "Avenir Next",Avenir,-apple-system,"Segoe UI",Roboto,sans-serif',false);ctx.globalAlpha=1;}
+  for(i=0;i<5;i++){var st3=1800+i*220+380+150,cv_=ease(ramp(t,st3,st3+450));if(cv_<=0)continue;
+    var shown=Math.round(Math.min(specs[i].a,specs[i].b)*100); /* the measured value only: no count-up through numbers that were never measured */
+    ctx.globalAlpha=cv_;label(shown+'%',L.sockets[i],L.M-(specs[i].k>8?11:7.5)-15,'center','rgba(239,233,220,1)',monoB,true);ctx.globalAlpha=1;}
+  ctx.globalAlpha=ease(ramp(t,600,1200));label('LEARNED',16,L.top-20,'left','rgba('+LI+',1)',sans13,false);ctx.globalAlpha=1;
+  ctx.globalAlpha=dg;label('PROVED',16,L.digY,'left','rgba('+AM+',1)',sans13,false);ctx.globalAlpha=1;
+  if(mv>0){ctx.font=sans13;var lw=ctx.measureText('LAYER 14 OF 28').width+10;
+    if(W-16-lw>L.leaves[3]+18){ctx.globalAlpha=mv;label('LAYER 14 OF 28',W-16,L.M+16,'right','rgba('+LI+',1)',sans13,false);ctx.globalAlpha=1;}}
+  window.__meet={state:function(){return {dataset:['ground/wire-test/results-digit-splice.json','ground/wire-test/results-digit-joint.json'],model:'Qwen/Qwen2.5-7B',layer:MEET,of:LAYERS,
+    stage:t<1500?'tree rises, net descends':t<T0?'nodes find their wires':'signals meet at the wires',n:n,divides:WIRES.filter(function(w,i){return lit[i];}).map(function(w){return w.p;}),
+    wires:specs.map(function(s,i){return {node:i<4?'D'+s.p:'all four',shown_pct:Math.round(Math.min(s.a,s.b)*100),k:s.k};}),t:Math.round(t)};}};
+}
+layout();
+var start=performance.now(),raf=0,vis=true,still=reduce||fixedT!==null;
+function tick(now){raf=0;frame(now-start);if(vis&&!document.hidden)raf=requestAnimationFrame(tick);}
+function go(){if(still){frame(fixedT!==null?fixedT:T0+1900);return;} if(!raf)raf=requestAnimationFrame(tick);}
+go();
+if('IntersectionObserver' in window&&!still) new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)go();}).observe(cv);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});
+var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var r=cv.getBoundingClientRect();if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return;layout();if(still)go();},150);});
+})();
+</script>
 
 <header class="wrap hero" id="top">
   <div class="top"><span>Spencer Hochberg</span><a href="https://github.com/spencerhochberg/already-mapped">GitHub</a></div>
