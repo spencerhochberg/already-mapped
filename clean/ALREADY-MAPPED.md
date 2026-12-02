@@ -75,10 +75,3 @@ Record (not for his reply): A_π as written mixes attention kinds without a unit
 
 Kept: the name stands, in the family of named working measures (the idiot index is a finished part's cost over its raw materials' cost). The pairing gives a ratio for free: **actual questions (or attention) spent ÷ the Spencer limit**, how many times the floor a system costs. The map today: 5.22 ÷ 5.17 = 1.01. Layer 2 gets its ratio once the per-ask timer measures attention per request.
 
-### "It equals 1" (Spencer, 2026-12-01 about 21:25Z)
-
-"I think the 1.01 ratio is kind of like the ultimate validation of the whole thing ... I just invented like 10,000 things, and I'm saying, haha, Spencer limit divided by idiot index, lol, and it equals 1. What?"
-
-Kept: the map sits at its floor, and that is a theorem, not luck. Any Huffman tree lands within one question of the limit (H ≤ L < H + 1), so a well-built map always scores close to 1. The serendipity worth chasing is the system ratio (layer 2): attention actually spent per request ÷ the limit, unmeasured, likely far above 1, where the idiot index bites.
-
-Record (not for his reply): 1.01 is guaranteed here by construction: near-flat weights over 38 ideas give H ≈ log₂ 38, and even a flat list scores 5.248 ÷ 5.168 = 1.015. It validates the tree's construction, not the thesis. The ratio is questions spent ÷ the limit, not the limit ÷ an idiot index.
